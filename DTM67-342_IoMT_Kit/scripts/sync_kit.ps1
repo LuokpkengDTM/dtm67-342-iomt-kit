@@ -1,0 +1,389 @@
+﻿<#
+.SYNOPSIS
+  DTM67-342 IoMT Offline Exam Kit — Zero-CORS Bundle Generator & Audit Script (PowerShell 5.1 UTF-8 Safe)
+
+.DESCRIPTION
+  1. Scans sibling DTM67-342_Lab*_IoMT folders and data/labs/labXX.js metadata files.
+  2. Generates data/labs/labXX_bundle.js (Reference Markdown, .ino sketches, PDF/DOCX list, 3D guide flag).
+  3. Runs Offline Readiness Audit on Kit HTML files and all Lab 3D Wiring Guides.
+  4. Runs Arduino Library Audit across all Lab .ino files and arduino_toolbox sketches.
+  5. Syncs compile-verified arduino_toolbox .ino code into data/labs_manifest.js.
+  6. Updates <!-- IOMT_LAB_SCRIPTS_START --> ... <!-- IOMT_LAB_SCRIPTS_END --> in index.html & cheat_sheet_print.html.
+#>
+[CmdletBinding()]
+param()
+
+$ErrorActionPreference = 'Stop'
+
+$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+function Read-Utf8Text([string]$Path) {
+  return [System.IO.File]::ReadAllText($Path, [System.Text.Encoding]::UTF8)
+}
+function Write-Utf8Text([string]$Path, [string]$Content) {
+  $dir = Split-Path -Parent $Path
+  if ($dir -and -not (Test-Path $dir)) {
+    New-Item -ItemType Directory -Path $dir -Force | Out-Null
+  }
+  [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+}
+function ConvertTo-SafeJsJson($Object, [int]$Depth = 6) {
+  $json = $Object | ConvertTo-Json -Depth $Depth
+  # Prevent accidental </script> termination inside classic <script> files
+  $json = $json -replace '</script>', '<\/script>'
+  $json = $json -replace '</SCRIPT>', '<\/SCRIPT>'
+  return $json
+}
+
+$KitRoot       = Split-Path -Parent $PSScriptRoot
+$WorkspaceRoot = Split-Path -Parent $KitRoot
+$DataRoot      = Join-Path $KitRoot 'data'
+$LabsDataRoot  = Join-Path $DataRoot 'labs'
+$ToolboxRoot   = Join-Path $KitRoot 'arduino_toolbox'
+$LibrariesRoot = Join-Path $WorkspaceRoot 'libraries'
+
+if (-not (Test-Path $LabsDataRoot)) {
+  New-Item -ItemType Directory -Path $LabsDataRoot -Force | Out-Null
+}
+
+Write-Host "=== DTM67-342 IoMT Kit Sync ===" -ForegroundColor Cyan
+Write-Host "Kit Root      : $KitRoot"
+Write-Host "Workspace Root: $WorkspaceRoot"
+
+# ---------------------------------------------------------------------------
+# 1. Discover Lab folders (DTM67-342_Lab*_IoMT) and data/labs/labXX.js files
+# ---------------------------------------------------------------------------
+$labFolderMap = @{}
+Get-ChildItem -Path $WorkspaceRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+  if ($_.Name -match '^DTM67-342_Lab(\d+)_IoMT$') {
+    $id = [int]$Matches[1]
+    $labFolderMap[$id] = $_
+  }
+}
+
+$labMetaMap = @{}
+Get-ChildItem -Path $LabsDataRoot -Filter 'lab*.js' -File -ErrorAction SilentlyContinue | ForEach-Object {
+  if ($_.Name -match '^lab(\d{2})\.js$') {
+    $id = [int]$Matches[1]
+    $labMetaMap[$id] = $_
+  }
+}
+
+$allDiscoveredIds = @($labFolderMap.Keys + $labMetaMap.Keys | Sort-Object -Unique)
+$completedLabIds  = New-Object System.Collections.ArrayList
+$bundleGenerated  = @{}
+$allInoFiles      = New-Object System.Collections.ArrayList
+
+foreach ($id in $allDiscoveredIds) {
+  $padId = '{0:D2}' -f $id
+  $folder = $labFolderMap[$id]
+  $hasFolder = ($null -ne $folder)
+
+  $has3DGuide = $false
+  $refMarkdown = ''
+  $sketches = New-Object System.Collections.ArrayList
+  $reports  = New-Object System.Collections.ArrayList
+
+  if ($hasFolder) {
+    $folderName = $folder.Name
+    $guide3dPath = Join-Path $folder.FullName ("Lab{0}_3D_Wiring_Guide.html" -f $id)
+    if (Test-Path $guide3dPath) { $has3DGuide = $true }
+
+    $refPath = Join-Path $folder.FullName ("Lab{0}_Reference_Guide.md" -f $id)
+    if (Test-Path $refPath) {
+      $refMarkdown = Read-Utf8Text $refPath
+    }
+
+    $inoList = Get-ChildItem -Path $folder.FullName -Filter '*.ino' -Recurse -File -ErrorAction SilentlyContinue | Sort-Object FullName
+    foreach ($ino in $inoList) {
+      [void]$allInoFiles.Add($ino)
+      $relInside = $ino.FullName.Substring($folder.FullName.Length).TrimStart('\', '/') -replace '\\', '/'
+      $relFromKit = "../$folderName/$relInside"
+      [void]$sketches.Add([ordered]@{
+        name    = $ino.Name
+        relPath = $relFromKit
+        code    = (Read-Utf8Text $ino.FullName)
+      })
+    }
+
+    $docList = Get-ChildItem -Path $folder.FullName -File -ErrorAction SilentlyContinue |
+      Where-Object { ($_.Extension -in @('.pdf', '.docx')) -and (-not $_.Name.StartsWith('~$')) } |
+      Sort-Object Extension, Name
+    foreach ($doc in $docList) {
+      $relFromKit = "../$folderName/$($doc.Name)"
+      [void]$reports.Add([ordered]@{
+        name    = $doc.Name
+        relPath = $relFromKit
+        ext     = $doc.Extension.TrimStart('.').ToLowerInvariant()
+      })
+    }
+
+    $bundleObj = [ordered]@{
+      id                = $id
+      has3DGuide        = $has3DGuide
+      referenceMarkdown = $refMarkdown
+      sketches          = @($sketches)
+      reports           = @($reports)
+    }
+
+    $bundleJson = ConvertTo-SafeJsJson $bundleObj 6
+    $bundleJs = @"
+/*
+ * Auto-generated by scripts/sync_kit.ps1 — DO NOT EDIT MANUALLY
+ * Lab $id Zero-CORS Bundle (Reference Markdown, .ino Sketches, Reports)
+ */
+(function () {
+  'use strict';
+  if (!window.IOMT_KIT || !window.IOMT_KIT.registerLabBundle) return;
+  window.IOMT_KIT.registerLabBundle($bundleJson);
+})();
+"@
+    $bundlePath = Join-Path $LabsDataRoot ("lab{0}_bundle.js" -f $padId)
+    Write-Utf8Text $bundlePath $bundleJs
+    $bundleGenerated[$id] = $true
+    Write-Host ("  [OK] Generated data/labs/lab{0}_bundle.js ({1} sketches, {2} reports, 3D={3})" -f $padId, $sketches.Count, $reports.Count, $has3DGuide) -ForegroundColor Green
+  }
+
+  if ($labMetaMap.ContainsKey($id) -or $hasFolder) {
+    [void]$completedLabIds.Add($id)
+  }
+}
+
+# ---------------------------------------------------------------------------
+# 2. Offline Readiness Audit (Zero external CDN in <script>/<link>/importmap)
+# ---------------------------------------------------------------------------
+$htmlFilesToAudit = New-Object System.Collections.ArrayList
+Get-ChildItem -Path $KitRoot -Filter '*.html' -File -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object {
+  [void]$htmlFilesToAudit.Add($_)
+}
+$templatesDir = Join-Path $KitRoot 'templates'
+if (Test-Path $templatesDir) {
+  Get-ChildItem -Path $templatesDir -Filter '*.html' -File -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object {
+    [void]$htmlFilesToAudit.Add($_)
+  }
+}
+foreach ($id in ($labFolderMap.Keys | Sort-Object)) {
+  $f = $labFolderMap[$id]
+  Get-ChildItem -Path $f.FullName -Filter '*3D_Wiring_Guide.html' -File -ErrorAction SilentlyContinue | ForEach-Object {
+    [void]$htmlFilesToAudit.Add($_)
+  }
+}
+
+$offlineIssues = New-Object System.Collections.ArrayList
+$tagUrlPattern = '(?is)<(?:script|link)\b[^>]*\b(?:src|href)\s*=\s*["''](https?://[^"'']+)["'']'
+$importMapPattern = '(?is)<script\b[^>]*type\s*=\s*["'']importmap["''][^>]*>(.*?)</script>'
+
+foreach ($hf in $htmlFilesToAudit) {
+  $html = Read-Utf8Text $hf.FullName
+  $relDisplay = $hf.FullName.Substring($WorkspaceRoot.Length).TrimStart('\', '/') -replace '\\', '/'
+
+  foreach ($m in [regex]::Matches($html, $tagUrlPattern)) {
+    $url = $m.Groups[1].Value
+    if ($url -eq 'http://www.w3.org/2000/svg' -or $url -eq 'https://www.w3.org/2000/svg') { continue }
+    [void]$offlineIssues.Add([ordered]@{
+      file  = $relDisplay
+      match = $url
+    })
+  }
+
+  foreach ($m in [regex]::Matches($html, $importMapPattern)) {
+    $body = $m.Groups[1].Value
+    foreach ($um in [regex]::Matches($body, 'https?://[^\s"'']+')) {
+      [void]$offlineIssues.Add([ordered]@{
+        file  = $relDisplay
+        match = ('importmap: ' + $um.Value)
+      })
+    }
+  }
+}
+
+$offlineAudit = [ordered]@{
+  passed       = ($offlineIssues.Count -eq 0)
+  filesScanned = $htmlFilesToAudit.Count
+  issues       = @($offlineIssues)
+}
+
+if ($offlineAudit.passed) {
+  Write-Host ("  [OK] Offline Audit PASSED ({0} HTML files scanned, 0 external CDN refs)" -f $offlineAudit.filesScanned) -ForegroundColor Green
+} else {
+  Write-Host ("  [WARN] Offline Audit found {0} external reference(s) across {1} HTML files!" -f $offlineIssues.Count, $offlineAudit.filesScanned) -ForegroundColor Yellow
+  foreach ($iss in $offlineIssues) {
+    Write-Host ("    - {0}: {1}" -f $iss.file, $iss.match) -ForegroundColor Yellow
+  }
+}
+
+# ---------------------------------------------------------------------------
+# 3. Arduino Library Audit (Lab .ino + arduino_toolbox .ino)
+# ---------------------------------------------------------------------------
+$toolboxCodeMap = [ordered]@{}
+if (Test-Path $ToolboxRoot) {
+  $tbInos = Get-ChildItem -Path $ToolboxRoot -Filter '*.ino' -Recurse -File -ErrorAction SilentlyContinue | Sort-Object FullName
+  foreach ($ino in $tbInos) {
+    [void]$allInoFiles.Add($ino)
+    $relFromKit = $ino.FullName.Substring($KitRoot.Length).TrimStart('\', '/') -replace '\\', '/'
+    $toolboxCodeMap[$relFromKit] = (Read-Utf8Text $ino.FullName)
+  }
+}
+
+$builtinHeaders = @(
+  'Arduino.h', 'Wire.h', 'SPI.h', 'EEPROM.h', 'Servo.h', 'Ticker.h',
+  'string.h', 'stdint.h', 'stdbool.h', 'math.h', 'stdlib.h', 'stdio.h', 'ctype.h', 'limits.h', 'pgmspace.h',
+  'ESP8266WiFi.h', 'ESP8266HTTPClient.h', 'ESP8266WebServer.h', 'ESP8266mDNS.h',
+  'WiFiClient.h', 'WiFiClientSecure.h', 'WiFiUdp.h', 'DNSServer.h', 'FS.h', 'LittleFS.h'
+)
+
+$knownLibs = @{
+  'DHT.h'               = @{ name = 'DHT sensor library';      author = 'Adafruit' }
+  'Adafruit_Sensor.h'   = @{ name = 'Adafruit Unified Sensor'; author = 'Adafruit' }
+  'Adafruit_SSD1306.h'  = @{ name = 'Adafruit SSD1306';        author = 'Adafruit' }
+  'Adafruit_GFX.h'      = @{ name = 'Adafruit GFX Library';    author = 'Adafruit' }
+  'Adafruit_I2CDevice.h'= @{ name = 'Adafruit BusIO';          author = 'Adafruit' }
+  'LiquidCrystal_I2C.h' = @{ name = 'LiquidCrystal_I2C';       author = 'Martin Kubovcik / Frank de Brabander' }
+  'PubSubClient.h'      = @{ name = 'PubSubClient';            author = 'Nick O''Leary' }
+  'ArduinoJson.h'       = @{ name = 'ArduinoJson';             author = 'Benoit Blanchon' }
+}
+
+$headerUsage = @{}
+foreach ($ino in $allInoFiles) {
+  $src = Read-Utf8Text $ino.FullName
+  $rel = $ino.FullName.Substring($WorkspaceRoot.Length).TrimStart('\', '/') -replace '\\', '/'
+  foreach ($m in [regex]::Matches($src, '(?m)^\s*#include\s*<([^>]+)>')) {
+    $hdr = $m.Groups[1].Value.Trim()
+    if ($builtinHeaders -contains $hdr) { continue }
+    if (-not $headerUsage.ContainsKey($hdr)) {
+      $headerUsage[$hdr] = New-Object System.Collections.ArrayList
+    }
+    if (-not ($headerUsage[$hdr] -contains $rel)) {
+      [void]$headerUsage[$hdr].Add($rel)
+    }
+  }
+}
+
+$libAuditItems = New-Object System.Collections.ArrayList
+$missingCount = 0
+
+foreach ($hdr in ($headerUsage.Keys | Sort-Object)) {
+  $foundFolder = $null
+  if (Test-Path $LibrariesRoot) {
+    $matchFile = Get-ChildItem -Path $LibrariesRoot -Filter $hdr -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($matchFile) {
+      $relLib = $matchFile.FullName.Substring($LibrariesRoot.Length).TrimStart('\', '/')
+      $foundFolder = ($relLib -split '[\\/]')[0]
+    }
+  }
+
+  $meta = $knownLibs[$hdr]
+  $libName = if ($meta) { $meta.name } else { [System.IO.Path]::GetFileNameWithoutExtension($hdr) }
+  $author  = if ($meta) { $meta.author } else { 'External Arduino Library' }
+  $status  = if ($foundFolder) { 'PRESENT' } else { 'MISSING' }
+  if ($status -eq 'MISSING') { $missingCount++ }
+
+  [void]$libAuditItems.Add([ordered]@{
+    header      = $hdr
+    libraryName = $libName
+    author      = $author
+    status      = $status
+    folder      = $foundFolder
+    usedIn      = @($headerUsage[$hdr] | Sort-Object)
+  })
+}
+
+$libraryAudit = [ordered]@{
+  librariesPath = $LibrariesRoot
+  allPresent    = ($missingCount -eq 0)
+  presentCount  = ($libAuditItems.Count - $missingCount)
+  missingCount  = $missingCount
+  items         = @($libAuditItems)
+}
+
+Write-Host ("  [INFO] Arduino Library Audit: {0} PRESENT, {1} MISSING (in {2})" -f $libraryAudit.presentCount, $libraryAudit.missingCount, $LibrariesRoot) -ForegroundColor Cyan
+foreach ($item in $libAuditItems) {
+  $color = if ($item.status -eq 'PRESENT') { 'Green' } else { 'Yellow' }
+  $loc = if ($item.folder) { "-> $($item.folder)" } else { "-> INSTALL VIA LIBRARY MANAGER" }
+  Write-Host ("    [{0}] {1} ({2}) {3}" -f $item.status, $item.header, $item.libraryName, $loc) -ForegroundColor $color
+}
+
+# ---------------------------------------------------------------------------
+# 4. Generate data/labs_manifest.js (+ live sync toolbox recipe code)
+# ---------------------------------------------------------------------------
+$slots = New-Object System.Collections.ArrayList
+for ($slotId = 1; $slotId -le 10; $slotId++) {
+  $hasMeta   = $labMetaMap.ContainsKey($slotId)
+  $hasBundle = $bundleGenerated.ContainsKey($slotId)
+  [void]$slots.Add([ordered]@{
+    id        = $slotId
+    status    = if ($hasMeta -or $hasBundle) { 'completed' } else { 'planned' }
+    hasMeta   = $hasMeta
+    hasBundle = $hasBundle
+  })
+}
+
+$manifestObj = [ordered]@{
+  syncedAt        = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+  completedLabIds = @($completedLabIds | Sort-Object -Unique)
+  offlineAudit    = $offlineAudit
+  libraryAudit    = $libraryAudit
+  slots           = @($slots)
+}
+
+$manifestJson = ConvertTo-SafeJsJson $manifestObj 6
+$toolboxCodeJson = ConvertTo-SafeJsJson $toolboxCodeMap 4
+
+$manifestJs = @"
+/*
+ * Auto-generated by scripts/sync_kit.ps1 — DO NOT EDIT MANUALLY
+ * Provides window.IOMT_KIT.manifest and syncs compile-verified arduino_toolbox .ino code.
+ */
+(function () {
+  'use strict';
+  if (!window.IOMT_KIT) return;
+
+  window.IOMT_KIT.manifest = $manifestJson;
+
+  // Sync live compile-verified .ino files from arduino_toolbox/ into toolbox recipes
+  var syncedToolboxCode = $toolboxCodeJson;
+  if (window.IOMT_KIT.toolbox && Array.isArray(window.IOMT_KIT.toolbox.recipes)) {
+    window.IOMT_KIT.toolbox.recipes.forEach(function (recipe) {
+      if (recipe && recipe.relPath && syncedToolboxCode[recipe.relPath]) {
+        recipe.code = syncedToolboxCode[recipe.relPath];
+      }
+    });
+  }
+})();
+"@
+
+$manifestPath = Join-Path $DataRoot 'labs_manifest.js'
+Write-Utf8Text $manifestPath $manifestJs
+Write-Host ("  [OK] Generated data/labs_manifest.js ({0} toolbox sketches synced)" -f $toolboxCodeMap.Count) -ForegroundColor Green
+
+# ---------------------------------------------------------------------------
+# 5. Update <!-- IOMT_LAB_SCRIPTS_START --> ... <!-- IOMT_LAB_SCRIPTS_END -->
+# ---------------------------------------------------------------------------
+$scriptLines = New-Object System.Collections.ArrayList
+foreach ($id in ($completedLabIds | Sort-Object -Unique)) {
+  $padId = '{0:D2}' -f $id
+  if ($labMetaMap.ContainsKey($id)) {
+    [void]$scriptLines.Add(("  <script src=""data/labs/lab{0}.js""></script>" -f $padId))
+  }
+  if ($bundleGenerated.ContainsKey($id)) {
+    [void]$scriptLines.Add(("  <script src=""data/labs/lab{0}_bundle.js""></script>" -f $padId))
+  }
+}
+
+$replacementBlock = "<!-- IOMT_LAB_SCRIPTS_START -->`r`n" + ($scriptLines -join "`r`n") + "`r`n  <!-- IOMT_LAB_SCRIPTS_END -->"
+$markerRegex = '(?s)<!--\s*IOMT_LAB_SCRIPTS_START\s*-->.*?<!--\s*IOMT_LAB_SCRIPTS_END\s*-->'
+
+foreach ($targetName in @('index.html', 'cheat_sheet_print.html')) {
+  $targetPath = Join-Path $KitRoot $targetName
+  if (Test-Path $targetPath) {
+    $html = Read-Utf8Text $targetPath
+    if ([regex]::IsMatch($html, $markerRegex)) {
+      $updated = [regex]::Replace($html, $markerRegex, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $replacementBlock })
+      Write-Utf8Text $targetPath $updated
+      Write-Host ("  [OK] Updated lab script tags in {0}" -f $targetName) -ForegroundColor Green
+    } else {
+      Write-Host ("  [INFO] {0} found (markers not present yet, skipped)" -f $targetName) -ForegroundColor DarkGray
+    }
+  }
+}
+
+Write-Host "=== Sync Complete ===" -ForegroundColor Cyan

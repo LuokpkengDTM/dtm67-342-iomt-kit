@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <title>DTM67-342 IoMT Lab 2: 3D Step-by-Step Wiring Guide &amp; Live Simulator</title>
+  <script>if (window.self !== window.top) document.documentElement.classList.add('in-iframe');</script>
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/tokens.css" />
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/guide3d.css" />
+  <script src="../DTM67-342_IoMT_Kit/assets/theme.js"></script>
+  <style>
+    .pin-chip.rose {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <header class="g3d-header">
+    <div class="g3d-brand">
+      <a class="hub-back-link" href="../DTM67-342_IoMT_Kit/index.html" title="กลับหน้าหลัก DTM67-342 IoMT Offline Exam Kit">← IoMT Hub</a>
+      <span class="brand-badge">LAB 2</span>
+      <h1>คู่มือต่อวงจร 3D: Push Button, LED &amp; Nurse Call</h1>
+    </div>
+
+    <nav class="g3d-modes" id="modeTabs" aria-label="เลือกวงจร Lab 2">
+      <button type="button" class="g3d-mode-btn active" data-mode="m21"><span class="tab-code">2.1 / 2.2</span> Button + LED</button>
+      <button type="button" class="g3d-mode-btn" data-mode="m23"><span class="tab-code">2.3</span> Nurse Call (+ Buzzer D0)</button>
+    </nav>
+
+    <div class="g3d-actions">
+      <button type="button" class="g3d-icon-btn" id="resetCamBtn" aria-label="รีเซ็ตมุมกล้องกลับค่าเริ่มต้น" title="รีเซ็ตมุมกล้องกลับค่าเริ่มต้น">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>รีเซ็ตกล้อง</span>
+      </button>
+
+      <button type="button" class="g3d-icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดสี สว่าง/มืด" title="สลับเป็นโหมดมืด">
+        <span data-theme-icon="light" style="display:none" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+        <span data-theme-icon="dark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+        <span data-theme-label>โหมดมืด</span>
+      </button>
+
+      <div class="g3d-popover-wrap">
+        <button type="button" class="g3d-icon-btn" id="optionsBtn" aria-label="ตัวเลือกการแสดงผล 3D" aria-expanded="false" aria-controls="optionsPopover">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+          <span>ตัวเลือก</span>
+        </button>
+        <div class="g3d-popover" id="optionsPopover" hidden>
+          <div class="g3d-popover-title">ตัวเลือกการแสดงผล 3D</div>
+          <label class="g3d-check-row" title="เลื่อนมุมกล้องไปยังตำแหน่งของขั้นตอนปัจจุบันอัตโนมัติ">
+            <span>โฟกัสกล้องอัตโนมัติ</span>
+            <input type="checkbox" id="autoFocusToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="แสดงแถบเรืองแสงแนวเชื่อมต่อภายใน Breadboard">
+            <span>แนวเชื่อม Breadboard</span>
+            <input type="checkbox" id="traceToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="แสดง/ซ่อนป้ายชื่อขาและสายไฟในฉาก 3 มิติ">
+            <span>ป้ายชื่อ 3D</span>
+            <input type="checkbox" id="labelToggle" checked />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: 3D Interactive Workbench -->
+    <section class="viewport-wrap">
+      <canvas id="canvas3d"></canvas>
+
+      <div class="hud-top-left">
+        <div class="hud-pill">
+          <span class="step-dot-live"></span>
+          <span id="hudStepText">2.1/2.2 • STEP 0 / 6 • เตรียมอุปกรณ์</span>
+        </div>
+        <div class="legend-toggle-wrap">
+          <button type="button" class="legend-toggle-btn" id="legendBtn" aria-expanded="false" aria-controls="legendPopover">? สีสายไฟ</button>
+          <div class="legend-popover" id="legendPopover" hidden>
+            <span class="legend-item"><i class="swatch" style="background:#1e293b"></i>GND (-)</span>
+            <span class="legend-item"><i class="swatch" style="background:#ea580c"></i>D5 (SW INPUT_PULLUP)</span>
+            <span class="legend-item"><i class="swatch" style="background:#e11d48"></i>D6 (LED แดง)</span>
+            <span class="legend-item"><i class="swatch" style="background:#059669"></i>D7 (LED เขียว)</span>
+            <span class="legend-item"><i class="swatch" style="background:#0891b2"></i>D0 (Active Buzzer)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Digital I/O, Interrupt & Nurse Call Simulator Dock -->
+      <div class="sim-dock" id="simDock">
+        <div class="sim-head">
+          <div class="sim-title">
+            <span class="sim-live-dot" id="simLiveDot"></span>
+            <span>จำลองปุ่มกด &amp; Nurse Call 3D</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <div class="sim-lab-switch" role="group" aria-label="เลือกโหมดโค้ดจำลอง">
+              <button class="sim-lab-btn active" data-simlab="21" id="simLab21Btn">2.1</button>
+              <button class="sim-lab-btn" data-simlab="22" id="simLab22Btn">2.2 IRQ</button>
+              <button class="sim-lab-btn" data-simlab="23" id="simLab23Btn">2.3 Call</button>
+            </div>
+            <button class="sim-collapse-btn" id="simCollapseBtn" title="ย่อ/ขยายแผงจำลอง">–</button>
+          </div>
+        </div>
+
+        <div class="sim-body">
+          <div class="sim-action-grid">
+            <button class="push-btn-sim" id="simPushBtn">กดปุ่ม SW (D5 → GND)</button>
+            <button class="bounce-btn-sim" id="simBounceBtn" title="จำลองหน้าสัมผัสปุ่มสั่นกระเด้ง 5 ครั้งภายใน 80 ms">⚡ Bounce 5× (80ms)</button>
+          </div>
+
+          <div class="serial-cmd-row" id="simSerialRow" style="display:none;">
+            <button class="cmd-chip-btn" id="cmdSBtn">ส่ง S (Status)</button>
+            <button class="cmd-chip-btn ack" id="cmdABtn">ส่ง A (ACK)</button>
+            <button class="cmd-chip-btn" id="audioToggleBtn" title="เปิด/ปิดเสียง Buzzer ผ่าน Web Audio">🔇 เสียง</button>
+          </div>
+
+          <div class="sim-status-bar">
+            <span id="simPinReadout">D5=HIGH(1) | Count=0</span>
+            <span class="sim-state-badge ready" id="simStateBadge">READY</span>
+          </div>
+
+          <div class="sim-console" id="simConsole"></div>
+
+          <div class="sim-note" id="simExplainText">
+            <strong>Lab 2.1 Polling:</strong> กดปุ่มค้างไว้เพื่อดูไฟแดงติด/ไฟเขียวดับ และปล่อยปุ่มเพื่อกลับสู่สถานะปกติ
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-center">
+        <button class="cam-btn active" data-cam="overview">ภาพรวม</button>
+        <button class="cam-btn" data-cam="top">มองด้านบน</button>
+        <button class="cam-btn" data-cam="focus">ซูมปุ่มกด &amp; LED</button>
+        <button class="cam-btn" data-cam="nodemcu">ซูม NodeMCU</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: Dynamic 2D Schematic + Stepper Panel -->
+    <aside class="side-panel">
+      <div class="schematic-section">
+        <div class="section-label">
+          <span id="schematicTitle">ผังวงจร 2D • โหมด 2.1 / 2.2 (ปุ่มกด + LED)</span>
+          <span class="sync-badge">ซิงก์กับ 3D</span>
+        </div>
+        <div class="schematic-card">
+          <svg id="schematic-svg" viewBox="0 0 390 205" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <div class="step-content" id="stepContent"></div>
+
+      <div class="step-footer">
+        <div class="dots-bar" id="dotsBar"></div>
+        <div class="nav-row">
+          <button class="nav-btn" id="prevBtn">← ย้อนกลับ</button>
+          <button class="nav-btn primary" id="nextBtn">ขั้นถัดไป →</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../DTM67-342_IoMT_Kit/vendor/three.bundle.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const THREE = window.THREE;
+      const OrbitControls = window.OrbitControls;
+
+    // =========================================================================
+    // 1. THREE.JS STUDIO SETUP
+    // =========================================================================
+    const canvas = document.getElementById('canvas3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    const scene = new THREE.Scene();
+    const SCENE_BG_LIGHT = 0xf3f5f9;
+    const SCENE_BG_DARK = 0x131720;
+    scene.background = new THREE.Color(SCENE_BG_LIGHT);
+
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 140);
+    camera.position.set(-0.6, 11.4, 12.6);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 4.0;
+    controls.maxDistance = 34;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    controls.target.set(-0.6, 0.65, 0.4);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.18));
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    dirLight.position.set(10, 18, 12);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(2048, 2048);
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 48;
+    const dShadow = 16;
+    dirLight.shadow.camera.left = -dShadow;
+    dirLight.shadow.camera.right = dShadow;
+    dirLight.shadow.camera.top = dShadow;
+    dirLight.shadow.camera.bottom = -dShadow;
+    dirLight.shadow.bias = -0.0005;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.50);
+    fillLight.position.set(-12, 9, -8);
+    scene.add(fillLight);
+
+    const desk = new THREE.Mesh(
+      new THREE.PlaneGeometry(56, 44),
+      new THREE.MeshStandardMaterial({ color: 0xe6edf5, roughness: 0.92 })
+    );
+    desk.rotation.x = -Math.PI / 2;
+    desk.receiveShadow = true;
+    scene.add(desk);
+
+    const grid = new THREE.GridHelper(40, 40, 0xcbd5e1, 0xdbe4ee);
+    grid.position.y = 0.005;
+    scene.add(grid);
+
+    function applySceneTheme(theme) {
+      const isDark = theme === 'dark';
+      scene.background = new THREE.Color(isDark ? SCENE_BG_DARK : SCENE_BG_LIGHT);
+      desk.material.color.setHex(isDark ? 0x1a202c : 0xe6edf5);
+      if (grid.material) {
+        grid.material.color.setHex(isDark ? 0x2d3748 : 0xffffff);
+      }
+    }
+    applySceneTheme(window.IOMT_THEME ? window.IOMT_THEME.get() : (document.documentElement.getAttribute('data-theme') || 'light'));
+    window.addEventListener('iomt-theme-change', (e) => {
+      applySceneTheme(e?.detail?.theme || 'light');
+    });
+
+    const allLabelSprites = [];
+    let labelsEnabled = true;
+
+    function makeLabelSprite(text, bgColor = '#0f172a', textColor = '#ffffff', scale = 1.0) {
+      const c = document.createElement('canvas');
+      c.width = 480;
+      c.height = 84;
+      const ctx = c.getContext('2d');
+      ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      const w = Math.min(460, Math.max(112, ctx.measureText(text).width + 44));
+      const x = (480 - w) / 2;
+
+      ctx.fillStyle = bgColor;
+      ctx.beginPath();
+      ctx.roundRect(x, 14, w, 54, 14);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 240, 42);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+      const sp = new THREE.Sprite(mat);
+      sp.scale.set(2.55 * scale, 0.45 * scale, 1);
+      sp.renderOrder = 22;
+      sp.visible = labelsEnabled;
+      allLabelSprites.push(sp);
+      return sp;
+    }
+
+    // =========================================================================
+    // 2. NODEMCU ESP8266 LOLIN
+    // =========================================================================
+    const MCU_X = -4.35;
+    const MCU_Y = 0.52;
+    const PIN_PITCH = 0.28;
+    const LEFT_PINS = ['A0','GND','VV','S3','S2','S1','SC','S0','SK','GND','3V3','EN','RST','GND','Vin'];
+    const RIGHT_PINS = ['D0','D1','D2','D3','D4','3V3','GND','D5','D6','D7','D8','RX','TX','GND','3V3'];
+    const pinWorldPos = {};
+
+    function buildNodeMCU() {
+      const group = new THREE.Group();
+      group.position.set(MCU_X, MCU_Y, 0);
+
+      const boardW = 3.1;
+      const boardL = 5.4;
+      const boardH = 0.16;
+
+      const pcbCanvas = document.createElement('canvas');
+      pcbCanvas.width = 512;
+      pcbCanvas.height = 896;
+      const ctx = pcbCanvas.getContext('2d');
+      ctx.fillStyle = '#102a4c';
+      ctx.fillRect(0, 0, 512, 896);
+
+      ctx.strokeStyle = '#183d6e';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 15; i++) {
+        const y = 118 + i * 46;
+        ctx.beginPath(); ctx.moveTo(46, y); ctx.lineTo(140, y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(372, y); ctx.lineTo(466, y); ctx.stroke();
+      }
+
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < 15; i++) {
+        const y = 118 + i * 46;
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'left';
+        ctx.fillText(LEFT_PINS[i], 64, y);
+
+        let rCol = '#cbd5e1';
+        if (i === 0) rCol = '#67e8f9';      // D0 Buzzer
+        else if (i === 6) rCol = '#e2e8f0'; // GND
+        else if (i === 7) rCol = '#fdba74'; // D5 SW
+        else if (i === 8) rCol = '#fda4af'; // D6 RED LED
+        else if (i === 9) rCol = '#6ee7b7'; // D7 GREEN LED
+        ctx.fillStyle = rCol;
+        ctx.textAlign = 'right';
+        ctx.fillText(RIGHT_PINS[i], 448, y);
+      }
+
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = '700 21px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NodeMCU LoLin', 256, 792);
+
+      ctx.strokeStyle = '#e5b84b';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(155, 84);
+      ctx.lineTo(155, 34); ctx.lineTo(195, 34); ctx.lineTo(195, 74);
+      ctx.lineTo(235, 74); ctx.lineTo(235, 34); ctx.lineTo(275, 34);
+      ctx.lineTo(275, 74); ctx.lineTo(315, 74); ctx.lineTo(315, 34);
+      ctx.lineTo(355, 34); ctx.lineTo(355, 84);
+      ctx.stroke();
+
+      const pcbTex = new THREE.CanvasTexture(pcbCanvas);
+      pcbTex.colorSpace = THREE.SRGBColorSpace;
+      const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x0d223d, roughness: 0.5 });
+      const pcbTopMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.42, metalness: 0.1 });
+      const pcb = new THREE.Mesh(
+        new THREE.BoxGeometry(boardW, boardH, boardL),
+        [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]
+      );
+      pcb.castShadow = true;
+      pcb.receiveShadow = true;
+      group.add(pcb);
+
+      const footMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+      for (const sx of [-1.2, 1.2]) {
+        for (const sz of [-2.3, 2.3]) {
+          const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, MCU_Y - boardH / 2, 12), footMat);
+          foot.position.set(sx, -(MCU_Y / 2), sz);
+          group.add(foot);
+        }
+      }
+
+      const sc = document.createElement('canvas');
+      sc.width = 256; sc.height = 256;
+      const sctx = sc.getContext('2d');
+      sctx.fillStyle = '#cfd6de'; sctx.fillRect(0, 0, 256, 256);
+      sctx.strokeStyle = '#94a3b8'; sctx.lineWidth = 8; sctx.strokeRect(10, 10, 236, 236);
+      sctx.fillStyle = '#334155'; sctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      sctx.textAlign = 'center';
+      sctx.fillText('ESP-12E', 128, 112);
+      sctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      sctx.fillText('Wi-Fi 2.4G', 128, 148);
+      const shieldTex = new THREE.CanvasTexture(sc);
+      shieldTex.colorSpace = THREE.SRGBColorSpace;
+      const shield = new THREE.Mesh(
+        new THREE.BoxGeometry(1.55, 0.28, 1.65),
+        new THREE.MeshStandardMaterial({ map: shieldTex, metalness: 0.72, roughness: 0.28 })
+      );
+      shield.position.set(0, boardH / 2 + 0.14, -1.15);
+      shield.castShadow = true;
+      group.add(shield);
+
+      const ic = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.12, 0.68), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 }));
+      ic.position.set(0, boardH / 2 + 0.06, 0.75);
+      group.add(ic);
+
+      const reg = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.14, 0.32), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 }));
+      reg.position.set(-0.62, boardH / 2 + 0.07, 1.45);
+      group.add(reg);
+
+      const usb = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.26, 0.56), new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.85, roughness: 0.22 }));
+      usb.position.set(0, boardH / 2 + 0.13, boardL / 2 - 0.15);
+      usb.castShadow = true;
+      group.add(usb);
+
+      const btnBaseMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.6, roughness: 0.3 });
+      const btnCapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+      for (const bx of [-0.68, 0.68]) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.12, 0.24), btnBaseMat);
+        b.position.set(bx, boardH / 2 + 0.06, 2.12);
+        group.add(b);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 12), btnCapMat);
+        cap.position.set(bx, boardH / 2 + 0.14, 2.12);
+        group.add(cap);
+      }
+
+      const headerMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+      const pinMetalMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.85, roughness: 0.25 });
+
+      const leftBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+      leftBar.position.set(-1.32, boardH / 2 + 0.08, 0);
+      group.add(leftBar);
+
+      const rightBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+      rightBar.position.set(1.32, boardH / 2 + 0.08, 0);
+      group.add(rightBar);
+
+      for (let i = 0; i < 15; i++) {
+        const pz = (i - 7) * PIN_PITCH;
+        for (const side of [-1, 1]) {
+          const px = side * 1.32;
+          const pin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.36, 0.06), pinMetalMat);
+          pin.position.set(px, boardH / 2 + 0.22, pz);
+          group.add(pin);
+
+          if (side === 1) {
+            const wPos = new THREE.Vector3(MCU_X + px, MCU_Y + boardH / 2 + 0.34, pz);
+            if (i === 0) pinWorldPos['D0'] = wPos;
+            if (i === 6) pinWorldPos['GND'] = wPos;
+            if (i === 7) pinWorldPos['D5'] = wPos;
+            if (i === 8) pinWorldPos['D6'] = wPos;
+            if (i === 9) pinWorldPos['D7'] = wPos;
+          }
+        }
+      }
+
+      const pinRings = {};
+      const pinLabels = {};
+      const ringGeo = new THREE.RingGeometry(0.13, 0.22, 24);
+      const pinMeta = {
+        'D0':  { hex: 0x0891b2, bg: '#0e7490', text: 'D0 BUZZ', dx: -0.95, dy: 0.56, dz: -0.18 },
+        'GND': { hex: 0x0f172a, bg: '#0f172a', text: 'GND',     dx: -0.82, dy: 0.48, dz:  0.00 },
+        'D5':  { hex: 0xea580c, bg: '#c2410c', text: 'D5 SW',   dx: -0.95, dy: 0.54, dz:  0.10 },
+        'D6':  { hex: 0xe11d48, bg: '#be123c', text: 'D6 RED',  dx: -0.95, dy: 0.52, dz:  0.16 },
+        'D7':  { hex: 0x059669, bg: '#047857', text: 'D7 GRN',  dx: -0.95, dy: 0.50, dz:  0.22 }
+      };
+
+      for (const [key, m] of Object.entries(pinMeta)) {
+        const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: m.hex, side: THREE.DoubleSide }));
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pinWorldPos[key].x, MCU_Y + boardH / 2 + 0.18, pinWorldPos[key].z);
+        ring.visible = false;
+        scene.add(ring);
+        pinRings[key] = ring;
+
+        const lbl = makeLabelSprite(m.text, m.bg, '#ffffff', 0.56);
+        lbl.position.set(pinWorldPos[key].x + m.dx, pinWorldPos[key].y + m.dy, pinWorldPos[key].z + m.dz);
+        lbl.userData.isPinLabel = true;
+        scene.add(lbl);
+        pinLabels[key] = lbl;
+      }
+
+      scene.add(group);
+      return { group, pinRings, pinLabels };
+    }
+
+    const mcuObj = buildNodeMCU();
+
+    // =========================================================================
+    // 3. SHARED 400-POINT BREADBOARD
+    // =========================================================================
+    const BB_X = 0.95;
+    const BB_H = 0.72;
+    const BB_PITCH = 0.26;
+    const BB_ROWS = 30;
+    const BB_W = 4.6;
+    const BB_L = 8.4;
+
+    const COL_OFFSETS = {
+      a: -1.30, b: -1.04, c: -0.78, d: -0.52, e: -0.26,
+      f:  0.26, g:  0.52, h:  0.78, i:  1.04, j:  1.30
+    };
+
+    function holePos(col, row) {
+      return new THREE.Vector3(BB_X + COL_OFFSETS[col], BB_H, (row - 15.5) * BB_PITCH);
+    }
+
+    function railPos(side, polarity, row) {
+      let rx = 0;
+      if (side === 'L') rx = polarity === '+' ? -1.93 : -1.73;
+      else rx = polarity === '+' ? 1.73 : 1.93;
+      return new THREE.Vector3(BB_X + rx, BB_H, (row - 15.5) * BB_PITCH);
+    }
+
+    const rowTraceMeshes = {};
+    const railTraceMeshes = {};
+
+    function buildBreadboard() {
+      const group = new THREE.Group();
+
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1860;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fafaf8';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+      const toPxX = (relX) => ((relX + BB_W / 2) / BB_W) * c.width;
+      const toPxY = (relZ) => ((relZ + BB_L / 2) / BB_L) * c.height;
+
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(-2.07), 78); ctx.lineTo(toPxX(-2.07), c.height - 78); ctx.stroke();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(-1.60), 78); ctx.lineTo(toPxX(-1.60), c.height - 78); ctx.stroke();
+
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(1.60), 78); ctx.lineTo(toPxX(1.60), c.height - 78); ctx.stroke();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(2.07), 78); ctx.lineTo(toPxX(2.07), c.height - 78); ctx.stroke();
+
+      ctx.font = '700 30px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#dc2626';
+      ctx.fillText('+', toPxX(-1.93), 42); ctx.fillText('+', toPxX(1.73), 42);
+      ctx.fillText('+', toPxX(-1.93), c.height - 38); ctx.fillText('+', toPxX(1.73), c.height - 38);
+      ctx.fillStyle = '#2563eb';
+      ctx.fillText('-', toPxX(-1.73), 42); ctx.fillText('-', toPxX(1.93), 42);
+      ctx.fillText('-', toPxX(-1.73), c.height - 38); ctx.fillText('-', toPxX(1.93), c.height - 38);
+
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fillRect(toPxX(-0.13), 36, toPxX(0.13) - toPxX(-0.13), c.height - 72);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      for (const [col, ox] of Object.entries(COL_OFFSETS)) {
+        const px = toPxX(ox);
+        ctx.fillText(col, px, 38);
+        ctx.fillText(col, px, c.height - 34);
+      }
+
+      const labRows = new Set([2, 5, 10, 12, 16, 20, 22, 24, 28, 30]);
+      const showRows = new Set([1, 2, 5, 10, 12, 16, 20, 22, 24, 28, 30]);
+      for (let r = 1; r <= BB_ROWS; r++) {
+        const py = toPxY((r - 15.5) * BB_PITCH);
+        if (showRows.has(r)) {
+          const hi = labRows.has(r);
+          ctx.fillStyle = hi ? '#0284c7' : '#64748b';
+          ctx.font = hi ? '700 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif' : '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+          ctx.fillText(String(r), toPxX(-1.46), py);
+          ctx.fillText(String(r), toPxX(1.46), py);
+        }
+      }
+
+      for (let r = 1; r <= BB_ROWS; r++) {
+        const py = toPxY((r - 15.5) * BB_PITCH);
+        for (const ox of Object.values(COL_OFFSETS)) {
+          const px = toPxX(ox);
+          ctx.fillStyle = '#334155'; ctx.fillRect(px - 10, py - 10, 20, 20);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 6, py - 6, 12, 12);
+        }
+        if (r >= 2 && r <= 30) {
+          for (const rx of [-1.93, -1.73, 1.73, 1.93]) {
+            const px = toPxX(rx);
+            ctx.fillStyle = '#475569'; ctx.fillRect(px - 9, py - 9, 18, 18);
+          }
+        }
+      }
+
+      const bbTex = new THREE.CanvasTexture(c);
+      bbTex.colorSpace = THREE.SRGBColorSpace;
+      bbTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+      const sideMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f0, roughness: 0.65 });
+      const topMat = new THREE.MeshStandardMaterial({ map: bbTex, roughness: 0.55 });
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(BB_W, BB_H, BB_L),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+      );
+      body.position.set(BB_X, BB_H / 2, 0);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      group.add(body);
+
+      const rowColors = {
+        2: 0x0891b2, 5: 0x334155,
+        10: 0xea580c, 12: 0x334155,
+        16: 0xe11d48, 20: 0xf43f5e, 22: 0x334155,
+        24: 0x059669, 28: 0x10b981, 30: 0x334155
+      };
+      for (const [rStr, colHex] of Object.entries(rowColors)) {
+        const r = Number(rStr);
+        const bar = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.34, 0.22),
+          new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 0.36, side: THREE.DoubleSide })
+        );
+        bar.rotation.x = -Math.PI / 2;
+        bar.position.set(BB_X - 0.78, BB_H + 0.008, (r - 15.5) * BB_PITCH);
+        bar.visible = false;
+        group.add(bar);
+        rowTraceMeshes[r] = bar;
+      }
+
+      const strip = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.18, 7.6),
+        new THREE.MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.32, side: THREE.DoubleSide })
+      );
+      strip.rotation.x = -Math.PI / 2;
+      strip.position.set(BB_X - 1.73, BB_H + 0.009, 0.13);
+      strip.visible = false;
+      group.add(strip);
+      railTraceMeshes['L-'] = strip;
+
+      scene.add(group);
+      return group;
+    }
+
+    const breadboardGroup = buildBreadboard();
+
+    // =========================================================================
+    // 4. PROCEDURAL 3D COMPONENT BUILDERS
+    // =========================================================================
+
+    function createJumperWire(startPt, endPt, midCtrlPts, wireHex, labelText, labelBg, startIsBreadboard = false, endIsBreadboard = true) {
+      const g = new THREE.Group();
+      const dupontMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+      const wireMat = new THREE.MeshStandardMaterial({ color: wireHex, roughness: 0.36, metalness: 0.05 });
+
+      const addEnd = (pt, isBB) => {
+        const h = new THREE.Mesh(new THREE.BoxGeometry(0.145, isBB ? 0.34 : 0.36, 0.145), dupontMat);
+        h.position.set(pt.x, pt.y + (isBB ? 0.20 : 0.10), pt.z);
+        h.castShadow = true;
+        g.add(h);
+
+        if (isBB) {
+          const tip = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.024, 0.024, 0.16, 8),
+            new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.2 })
+          );
+          tip.position.set(pt.x, pt.y + 0.02, pt.z);
+          g.add(tip);
+
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.072, 0.128, 18),
+            new THREE.MeshBasicMaterial({ color: wireHex, side: THREE.DoubleSide })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(pt.x, pt.y + 0.014, pt.z);
+          g.add(ring);
+        }
+      };
+
+      addEnd(startPt, startIsBreadboard);
+      addEnd(endPt, endIsBreadboard);
+
+      const pts = [
+        new THREE.Vector3(startPt.x, startPt.y + (startIsBreadboard ? 0.36 : 0.26), startPt.z),
+        ...midCtrlPts,
+        new THREE.Vector3(endPt.x, endPt.y + (endIsBreadboard ? 0.36 : 0.26), endPt.z)
+      ];
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 44, 0.050, 12, false), wireMat);
+      tube.castShadow = true;
+      g.add(tube);
+
+      if (labelText) {
+        const midPt = curve.getPoint(0.5);
+        const lbl = makeLabelSprite(labelText, labelBg, '#ffffff', 0.56);
+        lbl.position.set(midPt.x, midPt.y + 0.34, midPt.z);
+        g.add(lbl);
+      }
+      return g;
+    }
+
+    // 4B. 4-Pin Tactile Push Button (Straddling Breadboard center gap at e10/f10 and e12/f12)
+    function createTactileButton(rowTop, rowBot) {
+      const g = new THREE.Group();
+      const pET = holePos('e', rowTop);
+      const pFT = holePos('f', rowTop);
+      const pEB = holePos('e', rowBot);
+      const pFB = holePos('f', rowBot);
+      const cx = (pET.x + pFT.x) / 2;
+      const cz = (pET.z + pEB.z) / 2;
+
+      const legMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.9, roughness: 0.2 });
+      [
+        [pET, 0xea580c],
+        [pFT, 0xea580c],
+        [pEB, 0x0f172a],
+        [pFB, 0x0f172a]
+      ].forEach(([pt, ringHex]) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.28, 0.035), legMat);
+        leg.position.set(pt.x, BB_H + 0.11, pt.z);
+        g.add(leg);
+
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.068, 0.118, 16),
+          new THREE.MeshBasicMaterial({ color: ringHex, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pt.x, BB_H + 0.014, pt.z);
+        g.add(ring);
+      });
+
+      // Dark molded housing
+      const housing = new THREE.Mesh(
+        new THREE.BoxGeometry(0.64, 0.28, 0.64),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 })
+      );
+      housing.position.set(cx, BB_H + 0.24, cz);
+      housing.castShadow = true;
+      g.add(housing);
+
+      // Brushed metal top faceplate
+      const plate = new THREE.Mesh(
+        new THREE.BoxGeometry(0.60, 0.05, 0.60),
+        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.78, roughness: 0.28 })
+      );
+      plate.position.set(cx, BB_H + 0.405, cz);
+      g.add(plate);
+
+      // 4 Corner black rivets
+      const rivetMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
+      for (const rx of [-0.22, 0.22]) {
+        for (const rz of [-0.22, 0.22]) {
+          const rv = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.07, 10), rivetMat);
+          rv.position.set(cx + rx, BB_H + 0.42, cz + rz);
+          g.add(rv);
+        }
+      }
+
+      // Movable orange-capped tactical plunger (depresses when pressed in simulator!)
+      const plungerBaseY = BB_H + 0.55;
+      const plungerMat = new THREE.MeshStandardMaterial({
+        color: 0xf97316,
+        emissive: 0xea580c,
+        emissiveIntensity: 0.12,
+        roughness: 0.35
+      });
+      const plunger = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.19, 0.24, 24), plungerMat);
+      plunger.position.set(cx, plungerBaseY, cz);
+      plunger.castShadow = true;
+      g.add(plunger);
+
+      const lbl = makeLabelSprite('SW Button (e10-e12)', '#c2410c', '#ffffff', 0.60);
+      lbl.position.set(cx + 0.45, BB_H + 1.15, cz);
+      g.add(lbl);
+
+      function setPressed(isDown) {
+        plunger.position.y = isDown ? plungerBaseY - 0.095 : plungerBaseY;
+        plungerMat.emissiveIntensity = isDown ? 0.95 : 0.12;
+      }
+
+      return { group: g, setPressed };
+    }
+
+    function createResistor(col, rowA, rowB, bandHexes, labelText, labelColor) {
+      const g = new THREE.Group();
+      const p1 = holePos(col, rowA);
+      const p2 = holePos(col, rowB);
+      const midZ = (p1.z + p2.z) / 2;
+      const bodyY = BB_H + 0.38;
+
+      const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.88, roughness: 0.22 });
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(p1.x, BB_H - 0.05, p1.z),
+        new THREE.Vector3(p1.x, bodyY, p1.z),
+        new THREE.Vector3(p1.x, bodyY, p2.z),
+        new THREE.Vector3(p2.x, BB_H - 0.05, p2.z)
+      ], false, 'catmullrom', 0.08);
+      const leadMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.026, 8, false), leadMat);
+      leadMesh.castShadow = true;
+      g.add(leadMesh);
+
+      const bodyLen = Math.abs(p2.z - p1.z) * 0.64;
+      const bodyGeo = new THREE.CylinderGeometry(0.105, 0.105, bodyLen, 20);
+      bodyGeo.rotateX(Math.PI / 2);
+      const body = new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ color: 0xe6cfa3, roughness: 0.52 }));
+      body.position.set(p1.x, bodyY, midZ);
+      body.castShadow = true;
+      g.add(body);
+
+      const bandPos = [-0.28, -0.11, 0.06, 0.26];
+      bandHexes.forEach((hex, idx) => {
+        const bGeo = new THREE.CylinderGeometry(0.111, 0.111, bodyLen * 0.11, 20);
+        bGeo.rotateX(Math.PI / 2);
+        const bMesh = new THREE.Mesh(bGeo, new THREE.MeshStandardMaterial({
+          color: hex, roughness: 0.35, metalness: idx === 3 ? 0.65 : 0.05
+        }));
+        bMesh.position.set(p1.x, bodyY, midZ + bandPos[idx] * bodyLen);
+        g.add(bMesh);
+      });
+
+      for (const pt of [p1, p2]) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.064, 0.112, 16),
+          new THREE.MeshBasicMaterial({ color: labelColor, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pt.x, BB_H + 0.012, pt.z);
+        g.add(ring);
+      }
+
+      const lbl = makeLabelSprite(labelText, labelColor, '#ffffff', 0.58);
+      lbl.position.set(p1.x + 0.68, bodyY + 0.44, midZ);
+      g.add(lbl);
+      return g;
+    }
+
+    function createLED(col, rowAnode, rowCathode, baseHex, emissiveHex, labelText, labelBg) {
+      const g = new THREE.Group();
+      const pA = holePos(col, rowAnode);
+      const pK = holePos(col, rowCathode);
+      const midZ = (pA.z + pK.z) / 2;
+      const baseY = BB_H + 0.36;
+
+      const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.9, roughness: 0.2 });
+      const legA = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 8), leadMat);
+      legA.position.set(pA.x, BB_H + 0.18, pA.z);
+      g.add(legA);
+
+      const legK = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 8), leadMat);
+      legK.position.set(pK.x, BB_H + 0.18, pK.z);
+      g.add(legK);
+
+      const leadBridge = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, Math.abs(pK.z - pA.z)), leadMat);
+      leadBridge.position.set(pA.x, baseY - 0.02, midZ);
+      g.add(leadBridge);
+
+      const rA = new THREE.Mesh(new THREE.RingGeometry(0.068, 0.118, 16), new THREE.MeshBasicMaterial({ color: baseHex, side: THREE.DoubleSide }));
+      rA.rotation.x = -Math.PI / 2; rA.position.set(pA.x, BB_H + 0.014, pA.z); g.add(rA);
+
+      const rK = new THREE.Mesh(new THREE.RingGeometry(0.068, 0.118, 16), new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide }));
+      rK.rotation.x = -Math.PI / 2; rK.position.set(pK.x, BB_H + 0.014, pK.z); g.add(rK);
+
+      const ledMat = new THREE.MeshStandardMaterial({
+        color: baseHex, emissive: emissiveHex, emissiveIntensity: 0.18,
+        roughness: 0.18, metalness: 0.05, transparent: true, opacity: 0.88
+      });
+
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.07, 20), ledMat);
+      rim.position.set(pA.x, baseY + 0.035, midZ); rim.castShadow = true; g.add(rim);
+
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.26, 20), ledMat);
+      shaft.position.set(pA.x, baseY + 0.20, midZ); shaft.castShadow = true; g.add(shaft);
+
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.175, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), ledMat);
+      dome.position.set(pA.x, baseY + 0.33, midZ); g.add(dome);
+
+      const ptLight = new THREE.PointLight(emissiveHex, 0, 3.2, 2);
+      ptLight.position.set(pA.x, baseY + 0.55, midZ); g.add(ptLight);
+
+      const hc = document.createElement('canvas');
+      hc.width = 128; hc.height = 128;
+      const hctx = hc.getContext('2d');
+      const grad = hctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+      const colCss = '#' + emissiveHex.toString(16).padStart(6, '0');
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.28, colCss);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      hctx.fillStyle = grad;
+      hctx.fillRect(0, 0, 128, 128);
+      const haloMat = new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(hc),
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0
+      });
+      const halo = new THREE.Sprite(haloMat);
+      halo.position.set(pA.x, baseY + 0.34, midZ);
+      halo.scale.set(1.25, 1.25, 1);
+      g.add(halo);
+
+      const lbl = makeLabelSprite(labelText, labelBg, '#ffffff', 0.58);
+      lbl.position.set(pA.x - 0.10, baseY + 0.92, midZ);
+      g.add(lbl);
+
+      function setLit(isOn) {
+        ledMat.emissiveIntensity = isOn ? 2.4 : 0.12;
+        ptLight.intensity = isOn ? 2.6 : 0;
+        haloMat.opacity = isOn ? 0.85 : 0;
+      }
+
+      return { group: g, setLit };
+    }
+
+    function createActiveBuzzer(col, rowPlus, rowMinus) {
+      const g = new THREE.Group();
+      const pP = holePos(col, rowPlus);
+      const pM = holePos(col, rowMinus);
+      const midZ = (pP.z + pM.z) / 2;
+
+      const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.9, roughness: 0.2 });
+      for (const [pt, ringHex] of [[pP, 0x0891b2], [pM, 0x0f172a]]) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.26, 8), leadMat);
+        leg.position.set(pt.x, BB_H + 0.08, pt.z);
+        g.add(leg);
+
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.072, 0.128, 16),
+          new THREE.MeshBasicMaterial({ color: ringHex, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pt.x, BB_H + 0.014, pt.z);
+        g.add(ring);
+      }
+
+      const bc = document.createElement('canvas');
+      bc.width = 256; bc.height = 256;
+      const bctx = bc.getContext('2d');
+      bctx.fillStyle = '#18181b';
+      bctx.fillRect(0, 0, 256, 256);
+      bctx.strokeStyle = '#3f3f46';
+      bctx.lineWidth = 10;
+      bctx.beginPath(); bctx.arc(128, 128, 118, 0, Math.PI * 2); bctx.stroke();
+
+      bctx.fillStyle = '#f8fafc';
+      bctx.font = '700 48px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+      bctx.fillText('+', 128, 52);
+
+      bctx.fillStyle = '#94a3b8';
+      bctx.font = '700 38px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      bctx.fillText('-', 128, 206);
+
+      bctx.fillStyle = '#09090b';
+      bctx.beginPath(); bctx.arc(128, 128, 30, 0, Math.PI * 2); bctx.fill();
+      bctx.strokeStyle = '#52525b'; bctx.lineWidth = 4; bctx.stroke();
+
+      const topTex = new THREE.CanvasTexture(bc);
+      topTex.colorSpace = THREE.SRGBColorSpace;
+      const cylH = 0.62;
+      const bodySide = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.36, metalness: 0.15 });
+      const bodyTop  = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.35 });
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.43, cylH, 32), [bodySide, bodyTop, bodySide]);
+      cyl.position.set(pP.x, BB_H + 0.16 + cylH / 2, midZ);
+      cyl.castShadow = true;
+      g.add(cyl);
+
+      const waves = [];
+      for (let i = 0; i < 3; i++) {
+        const wMat = new THREE.MeshBasicMaterial({
+          color: 0xf59e0b, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false
+        });
+        const wRing = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.26, 28), wMat);
+        wRing.rotation.x = -Math.PI / 2;
+        wRing.position.set(pP.x, BB_H + 0.16 + cylH + 0.12, midZ);
+        wRing.visible = false;
+        g.add(wRing);
+        waves.push({ mesh: wRing, mat: wMat, phase: i / 3 });
+      }
+
+      const lbl = makeLabelSprite('Buzzer (+d2/-d5)', '#0e7490', '#ffffff', 0.62);
+      lbl.position.set(pP.x + 0.55, BB_H + 1.32, midZ);
+      g.add(lbl);
+
+      function updateBuzz(isBeeping, nowMs) {
+        waves.forEach((w) => {
+          if (!isBeeping) { w.mesh.visible = false; return; }
+          w.mesh.visible = true;
+          const p = ((nowMs * 0.004) + w.phase) % 1;
+          const sc = 0.7 + p * 2.4;
+          w.mesh.scale.set(sc, sc, 1);
+          w.mesh.position.y = BB_H + 0.16 + cylH + 0.08 + p * 0.85;
+          w.mat.opacity = (1 - p) * 0.85;
+        });
+      }
+
+      return { group: g, updateBuzz };
+    }
+
+    // =========================================================================
+    // 5. BUILD SHARED CIRCUIT HARDWARE (Used cleanly across 2.1/2.2 and 2.3!)
+    // =========================================================================
+    const R330_BANDS = [0xf97316, 0xf97316, 0x78350f, 0xd4af37]; // Orange-Orange-Brown-Gold
+
+    // Shared hardware refs driven live by the simulator in BOTH modes
+    const hw = {};
+
+    const stepGroupBase = new THREE.Group();
+    scene.add(stepGroupBase);
+
+    // Base Steps 1..6 (Mode 2.1 / 2.2)
+    const sBase = {};
+
+    // Step 1: Common GND NodeMCU -> L-
+    sBase[1] = new THREE.Group();
+    sBase[1].add(createJumperWire(
+      pinWorldPos['GND'], railPos('L', '-', 13),
+      [new THREE.Vector3(-2.35, 1.70, -0.35), new THREE.Vector3(-1.25, 1.50, -0.58)],
+      0x1e293b, 'GND → L-', '#1e293b', false, true
+    ));
+    stepGroupBase.add(sBase[1]);
+
+    // Step 2: Push Button (e10/f10 - e12/f12) + D5 -> a10 + a12 -> L-
+    sBase[2] = new THREE.Group();
+    hw.button = createTactileButton(10, 12);
+    sBase[2].add(hw.button.group);
+    sBase[2].add(createJumperWire(
+      pinWorldPos['D5'], holePos('a', 10),
+      [new THREE.Vector3(-2.10, 2.22, -0.42), new THREE.Vector3(-0.98, 1.98, -1.28)],
+      0xea580c, 'D5 → SW (a10)', '#c2410c', false, true
+    ));
+    sBase[2].add(createJumperWire(
+      holePos('a', 12), railPos('L', '-', 12),
+      [new THREE.Vector3(BB_X - 1.52, BB_H + 0.48, (12 - 15.5) * BB_PITCH)],
+      0x1e293b, null, '#1e293b', true, true
+    ));
+    stepGroupBase.add(sBase[2]);
+
+    // Step 3: R1 (330 Ω) d16 -> d20 + D6 -> a16
+    sBase[3] = new THREE.Group();
+    sBase[3].add(createResistor('d', 16, 20, R330_BANDS, 'R1 330Ω (d16-d20)', '#b45309'));
+    sBase[3].add(createJumperWire(
+      pinWorldPos['D6'], holePos('a', 16),
+      [new THREE.Vector3(-2.10, 2.10, 0.25), new THREE.Vector3(-0.95, 1.88, 0.14)],
+      0xe11d48, 'D6 → R1 (a16)', '#be123c', false, true
+    ));
+    stepGroupBase.add(sBase[3]);
+
+    // Step 4: Red LED (b20 +, b22 -) + a22 -> L-
+    sBase[4] = new THREE.Group();
+    hw.redLed = createLED('b', 20, 22, 0xef4444, 0xff2222, 'LED แดง (+b20/-b22)', '#dc2626');
+    sBase[4].add(hw.redLed.group);
+    sBase[4].add(createJumperWire(
+      holePos('a', 22), railPos('L', '-', 22),
+      [new THREE.Vector3(BB_X - 1.52, BB_H + 0.46, (22 - 15.5) * BB_PITCH)],
+      0x1e293b, null, '#1e293b', true, true
+    ));
+    stepGroupBase.add(sBase[4]);
+
+    // Step 5: R2 (330 Ω) d24 -> d28 + D7 -> a24
+    sBase[5] = new THREE.Group();
+    sBase[5].add(createResistor('d', 24, 28, R330_BANDS, 'R2 330Ω (d24-d28)', '#b45309'));
+    sBase[5].add(createJumperWire(
+      pinWorldPos['D7'], holePos('a', 24),
+      [new THREE.Vector3(-2.05, 2.05, 1.25), new THREE.Vector3(-0.95, 1.85, 2.02)],
+      0x059669, 'D7 → R2 (a24)', '#047857', false, true
+    ));
+    stepGroupBase.add(sBase[5]);
+
+    // Step 6: Green LED (b28 +, b30 -) + a30 -> L-
+    sBase[6] = new THREE.Group();
+    hw.greenLed = createLED('b', 28, 30, 0x22c55e, 0x22ff55, 'LED เขียว (+b28/-b30)', '#15803d');
+    sBase[6].add(hw.greenLed.group);
+    sBase[6].add(createJumperWire(
+      holePos('a', 30), railPos('L', '-', 30),
+      [new THREE.Vector3(BB_X - 1.52, BB_H + 0.46, (30 - 15.5) * BB_PITCH)],
+      0x1e293b, null, '#1e293b', true, true
+    ));
+    stepGroupBase.add(sBase[6]);
+
+    // Extra Step for Mode 2.3: Active Buzzer (d2 +, d5 -) + D0 -> a2 + a5 -> L-
+    const sBuzzer = new THREE.Group();
+    hw.buzzer = createActiveBuzzer('d', 2, 5);
+    sBuzzer.add(hw.buzzer.group);
+    sBuzzer.add(createJumperWire(
+      pinWorldPos['D0'], holePos('a', 2),
+      [new THREE.Vector3(-2.10, 2.30, -2.55), new THREE.Vector3(-0.95, 2.08, -3.40)],
+      0x0891b2, 'D0 → Buzzer (+a2)', '#0e7490', false, true
+    ));
+    sBuzzer.add(createJumperWire(
+      holePos('a', 5), railPos('L', '-', 5),
+      [new THREE.Vector3(BB_X - 1.52, BB_H + 0.48, (5 - 15.5) * BB_PITCH)],
+      0x1e293b, null, '#1e293b', true, true
+    ));
+    scene.add(sBuzzer);
+
+    // =========================================================================
+    // 6. 2D SYNCED SVG SCHEMATICS
+    // =========================================================================
+    const SCHEMATICS = {
+      m21: `
+        <g id="sch-mcu" class="sch-item">
+          <rect x="14" y="18" width="96" height="168" rx="9" fill="#0f294a" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="62" y="38" text-anchor="middle" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="10" font-weight="700">NodeMCU</text>
+          <text x="62" y="51" text-anchor="middle" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8">ESP8266</text>
+          <text x="102" y="74" text-anchor="end" fill="#fdba74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">D5 (SW)</text>
+          <text x="102" y="110" text-anchor="end" fill="#fda4af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">D6 (RED)</text>
+          <text x="102" y="144" text-anchor="end" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">D7 (GRN)</text>
+          <text x="102" y="174" text-anchor="end" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">GND</text>
+          <circle cx="110" cy="70" r="3" fill="#ea580c"/>
+          <circle cx="110" cy="106" r="3" fill="#e11d48"/>
+          <circle cx="110" cy="140" r="3" fill="#059669"/>
+          <circle cx="110" cy="170" r="3" fill="#1e293b"/>
+        </g>
+
+        <g id="sch-gnd" class="sch-item">
+          <path class="sch-wire" d="M 110 170 L 352 170 L 352 70" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+          <text x="236" y="186" text-anchor="middle" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5" font-weight="700">Common GND Rail (L-)</text>
+        </g>
+
+        <g id="sch-sw" class="sch-item">
+          <path class="sch-wire" d="M 110 70 L 210 70" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+          <circle cx="210" cy="70" r="3.5" fill="#ea580c"/>
+          <line x1="210" y1="70" x2="248" y2="54" stroke="#c2410c" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="252" cy="70" r="3.5" fill="#1e293b"/>
+          <path class="sch-wire" d="M 252 70 L 352 70" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+          <text x="232" y="45" text-anchor="middle" fill="#c2410c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5" font-weight="700">SW (INPUT_PULLUP)</text>
+        </g>
+
+        <g id="sch-r1" class="sch-item">
+          <path class="sch-wire" d="M 110 106 L 178 106" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+          <rect x="178" y="99" width="44" height="14" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+          <text x="200" y="109" text-anchor="middle" fill="#78350f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8" font-weight="700">330Ω</text>
+        </g>
+
+        <g id="sch-led-r" class="sch-item">
+          <path class="sch-wire" d="M 222 106 L 268 106" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+          <polygon points="268,97 268,115 288,106" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+          <line x1="288" y1="97" x2="288" y2="115" stroke="#b91c1c" stroke-width="2.2"/>
+          <path class="sch-wire" d="M 288 106 L 352 106" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+          <text x="278" y="92" text-anchor="middle" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8" font-weight="700">RED</text>
+        </g>
+
+        <g id="sch-r2" class="sch-item">
+          <path class="sch-wire" d="M 110 140 L 178 140" fill="none" stroke="#059669" stroke-width="2.5"/>
+          <rect x="178" y="133" width="44" height="14" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+          <text x="200" y="143" text-anchor="middle" fill="#78350f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8" font-weight="700">330Ω</text>
+        </g>
+
+        <g id="sch-led-g" class="sch-item">
+          <path class="sch-wire" d="M 222 140 L 268 140" fill="none" stroke="#059669" stroke-width="2.2"/>
+          <polygon points="268,131 268,149 288,140" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+          <line x1="288" y1="131" x2="288" y2="149" stroke="#15803d" stroke-width="2.2"/>
+          <path class="sch-wire" d="M 288 140 L 352 140" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+          <text x="278" y="126" text-anchor="middle" fill="#15803d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8" font-weight="700">GREEN</text>
+        </g>
+      `,
+      m23: `
+        <g id="sch-mcu" class="sch-item">
+          <rect x="14" y="14" width="96" height="176" rx="9" fill="#0f294a" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="62" y="32" text-anchor="middle" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="10" font-weight="700">NodeMCU</text>
+          <text x="102" y="54" text-anchor="end" fill="#67e8f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">D0 (BUZZ)</text>
+          <text x="102" y="88" text-anchor="end" fill="#fdba74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">D5 (SW)</text>
+          <text x="102" y="120" text-anchor="end" fill="#fda4af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">D6 (RED)</text>
+          <text x="102" y="150" text-anchor="end" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">D7 (GRN)</text>
+          <text x="102" y="178" text-anchor="end" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">GND</text>
+          <circle cx="110" cy="50" r="3" fill="#0891b2"/>
+          <circle cx="110" cy="84" r="3" fill="#ea580c"/>
+          <circle cx="110" cy="116" r="3" fill="#e11d48"/>
+          <circle cx="110" cy="146" r="3" fill="#059669"/>
+          <circle cx="110" cy="174" r="3" fill="#1e293b"/>
+        </g>
+
+        <g id="sch-base" class="sch-item">
+          <path d="M 110 174 L 352 174 L 352 50" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+          <path d="M 110 84 L 210 84 M 252 84 L 352 84" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+          <circle cx="210" cy="84" r="3" fill="#ea580c"/>
+          <line x1="210" y1="84" x2="248" y2="70" stroke="#c2410c" stroke-width="2.4"/>
+          <circle cx="252" cy="84" r="3" fill="#1e293b"/>
+          <text x="232" y="66" text-anchor="middle" fill="#c2410c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="7.5" font-weight="700">SW</text>
+
+          <path d="M 110 116 L 176 116 M 220 116 L 268 116 M 288 116 L 352 116" fill="none" stroke="#e11d48" stroke-width="2"/>
+          <rect x="176" y="110" width="44" height="12" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+          <text x="198" y="119" text-anchor="middle" fill="#78350f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="7.5" font-weight="700">330Ω</text>
+          <polygon points="268,108 268,124 288,116" fill="#ef4444" stroke="#b91c1c" stroke-width="1.3"/>
+          <line x1="288" y1="108" x2="288" y2="124" stroke="#b91c1c" stroke-width="2"/>
+
+          <path d="M 110 146 L 176 146 M 220 146 L 268 146 M 288 146 L 352 146" fill="none" stroke="#059669" stroke-width="2"/>
+          <rect x="176" y="140" width="44" height="12" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+          <text x="198" y="149" text-anchor="middle" fill="#78350f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="7.5" font-weight="700">330Ω</text>
+          <polygon points="268,138 268,154 288,146" fill="#22c55e" stroke="#15803d" stroke-width="1.3"/>
+          <line x1="288" y1="138" x2="288" y2="154" stroke="#15803d" stroke-width="2"/>
+        </g>
+
+        <g id="sch-buzz" class="sch-item">
+          <path class="sch-wire" d="M 110 50 L 236 50" fill="none" stroke="#0891b2" stroke-width="2.8"/>
+          <circle cx="256" cy="50" r="18" fill="#18181b" stroke="#0891b2" stroke-width="2"/>
+          <text x="256" y="47" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="7.5" font-weight="700">BUZZ</text>
+          <text x="256" y="58" text-anchor="middle" fill="#67e8f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="7.5">+ / -</text>
+          <path class="sch-wire" d="M 274 50 L 352 50" fill="none" stroke="#1e293b" stroke-width="2.6"/>
+          <text x="174" y="42" text-anchor="middle" fill="#0e7490" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5" font-weight="700">D0 → Buzzer (1.5s)</text>
+        </g>
+      `
+    };
+
+    // =========================================================================
+    // 7. STEP DEFINITIONS
+    // =========================================================================
+    const MODES = {
+      m21: {
+        schTitle: 'ผังวงจร 2D • โหมด 2.1 / 2.2 (ปุ่มกด + LED แดง/เขียว)',
+        allSchIds: ['sch-mcu', 'sch-gnd', 'sch-sw', 'sch-r1', 'sch-led-r', 'sch-r2', 'sch-led-g'],
+        camPresets: {
+          overview: { pos: [-0.6, 11.4, 12.6], target: [-0.6, 0.65, 0.5] },
+          top:      { pos: [-0.6, 14.5, 0.01], target: [-0.6, 0.65, 0.5] },
+          focus:    { pos: [1.6, 6.2, 6.2], target: [0.4, 0.9, 1.0] },
+          nodemcu:  { pos: [-4.5, 6.4, 6.2], target: [-4.1, 0.7, 0.0] }
+        },
+        steps: [
+          {
+            id: 0,
+            badge: '2.1/2.2 • STEP 0 / 6 • เตรียมอุปกรณ์และตัดไฟก่อนต่อสาย',
+            title: 'ถอดสาย USB ออกก่อน แล้วเตรียมปุ่มกด, LED 2 ดวง และตัวต้านทาน 330 Ω',
+            desc: 'ใน Lab 2.1 และ 2.2 เราจะต่อปุ่มกดที่ D5 (INPUT_PULLUP) และหลอด LED แดง/เขียวที่ D6/D7 โดยยังไม่ต่อ Active Buzzer เพื่อทดสอบ Polling และ External Interrupt อย่างปลอดภัย',
+            coords: [
+              { label: 'ขาที่ใช้งาน', value: 'D5 (SW), D6 (RED), D7 (GRN), GND', tone: 'blue' },
+              { label: 'ขาที่หลีกเลี่ยง', value: 'D3/D4/D8 (Boot), D0 (ห้าม IRQ)', tone: 'amber' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>ความปลอดภัย:</strong> ถอดสาย USB ทุกครั้งก่อนต่อหรือย้ายสาย และ <strong>ห้ามต่อ LED ตรงเข้า GPIO</strong> โดยไม่ผ่านตัวต้านทาน 220–330 Ω เด็ดขาด!'
+            },
+            camPos: [-0.6, 11.4, 12.6],
+            camTarget: [-0.6, 0.65, 0.5],
+            activePins: ['GND', 'D5', 'D6', 'D7'],
+            activeRows: [],
+            activeRails: [],
+            schActive: ['sch-mcu'],
+            schDone: []
+          },
+          {
+            id: 1,
+            badge: '2.1/2.2 • STEP 1 / 6 • ต่อกราวด์ร่วม (Common GND)',
+            title: 'ต่อสายสีดำจาก NodeMCU GND ไปยังรางน้ำเงิน L- ของ Breadboard',
+            desc: 'เนื่องจากปุ่มกดใช้ตัวต้านทานดึงไฟขึ้นภายในชิป (INPUT_PULLUP) จึงไม่จำเป็นต้องต่อสาย 3V3 มายังรางไฟ โดยใช้เพียงรางกราวด์ร่วม L- สำหรับปุ่มกดและขาลบของ LED ทั้ง 2 ดวง',
+            coords: [
+              { label: 'สายกราวด์ร่วม (ดำ)', value: 'NodeMCU GND → รางน้ำเงิน L-', tone: 'black' }
+            ],
+            camPos: [-2.1, 7.6, 8.2],
+            camTarget: [-2.1, 0.8, -0.5],
+            activePins: ['GND'],
+            activeRows: [],
+            activeRails: ['L-'],
+            schActive: ['sch-gnd'],
+            schDone: ['sch-mcu']
+          },
+          {
+            id: 2,
+            badge: '2.1/2.2 • STEP 2 / 6 • ปุ่มกด Push Button (D5 → GND)',
+            title: 'วางปุ่มกดคร่อมร่องกลางที่ e10/f10–e12/f12 แล้วต่อ D5 → a10 และ a12 → L-',
+            desc: 'เสียบปุ่มกด 4 ขาคร่อมร่องกลาง Breadboard เพื่อให้แถว 10 กับแถว 12 เชื่อมต่อกันเฉพาะตอนกดปุ่ม จากนั้นต่อสายส้มจาก D5 (GPIO14) เข้า a10 และสายดำจาก a12 ลงราง L-',
+            coords: [
+              { label: 'ปุ่มกด SW (4 ขา)', value: 'คร่อมร่องกลาง e10/f10 & e12/f12', tone: 'orange' },
+              { label: 'สายสัญญาณปุ่ม (ส้ม)', value: 'NodeMCU D5 → รู a10', tone: 'orange' },
+              { label: 'สายกราวด์ปุ่ม (ดำ)', value: 'รู a12 → รางน้ำเงิน L-', tone: 'black' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>ระวังเสียบปุ่มหมุนผิด 90°!</strong> หากหมุนผิดด้าน ขาที่เชื่อมถึงกันภายในจะช็อต D5 ลง GND ตลอดเวลา ทำให้ยังไม่ได้กดก็ขึ้น <code>PRESSED</code> ตลอด จึงต้องให้ขาที่งองุ้มหันคร่อมร่องกลางเสมอ'
+            },
+            camPos: [1.5, 5.4, 3.8],
+            camTarget: [0.55, 0.9, -1.0],
+            activePins: ['D5'],
+            activeRows: [10, 12],
+            activeRails: ['L-'],
+            schActive: ['sch-sw'],
+            schDone: ['sch-mcu', 'sch-gnd']
+          },
+          {
+            id: 3,
+            badge: '2.1/2.2 • STEP 3 / 6 • ตัวต้านทาน R1 (330 Ω) และสายขา D6',
+            title: 'เสียบตัวต้านทาน R1 (330 Ω) ที่ d16→d20 และต่อสาย D6 เข้า a16',
+            desc: 'เสียบตัวต้านทาน R1 ลงคอลัมน์ d แถว 16 ถึง 20 เพื่อจำกัดกระแสชุดไฟแจ้งเตือนสีแดง แล้วโยงสายสีแดง/ชมพูจาก NodeMCU D6 (GPIO12) มายังรู a16',
+            coords: [
+              { label: 'ตัวต้านทาน R1 (330 Ω)', value: 'รู d16 → รู d20', tone: 'amber' },
+              { label: 'สายควบคุม RED_PIN', value: 'NodeMCU D6 → รู a16', tone: 'rose' }
+            ],
+            resistor: {
+              title: 'R1 = 330 Ω (หรือ 220 Ω ใช้ได้)',
+              detail: 'แถบสี 330 Ω: ส้ม – ส้ม – น้ำตาล – ทอง • 220 Ω: แดง – แดง – น้ำตาล – ทอง (จำกัดกระแสไม่ให้เกินพิกัด GPIO)',
+              bands: ['#f97316', '#f97316', '#78350f', '#d4af37']
+            },
+            camPos: [-0.8, 6.4, 7.6],
+            camTarget: [-0.4, 0.85, 0.7],
+            activePins: ['D6'],
+            activeRows: [16, 20],
+            activeRails: [],
+            schActive: ['sch-r1'],
+            schDone: ['sch-mcu', 'sch-gnd', 'sch-sw']
+          },
+          {
+            id: 4,
+            badge: '2.1/2.2 • STEP 4 / 6 • หลอด LED สีแดง (แจ้งเตือน/เหตุการณ์)',
+            title: 'เสียบ LED สีแดงที่ b20 (+) → b22 (-) และต่อสายกราวด์ a22 → L-',
+            desc: 'เสียบ LED สีแดงให้ ขายาว (Anode +) ลงรู b20 (เชื่อมกับ R1 ที่ d20) และ ขาสั้น/ด้านฐานเรียบ (Cathode -) ลงรู b22 จากนั้นเชื่อมสายดำจาก a22 ไปรางน้ำเงิน L-',
+            coords: [
+              { label: 'LED แดง ขายาว (+)', value: 'รู b20 (ร่วมแถว R1 d20)', tone: 'red' },
+              { label: 'LED แดง ขาสั้น (-)', value: 'รู b22', tone: 'black' },
+              { label: 'สายกราวด์ (ดำ)', value: 'รู a22 → รางน้ำเงิน L-', tone: 'black' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>ตรวจขั้ว LED ทุกครั้ง:</strong> ขายาว (+) ต่อด้านตัวต้านทาน ขาสั้น (-) ต่อลง GND หากเสียบกลับด้าน LED จะไม่สว่างแม้โค้ดทำงานถูกต้อง'
+            },
+            camPos: [0.9, 5.6, 6.4],
+            camTarget: [0.2, 0.9, 1.4],
+            activePins: [],
+            activeRows: [20, 22],
+            activeRails: ['L-'],
+            schActive: ['sch-led-r'],
+            schDone: ['sch-mcu', 'sch-gnd', 'sch-sw', 'sch-r1']
+          },
+          {
+            id: 5,
+            badge: '2.1/2.2 • STEP 5 / 6 • ตัวต้านทาน R2 (330 Ω) และสายขา D7',
+            title: 'เสียบตัวต้านทาน R2 (330 Ω) ที่ d24→d28 และต่อสาย D7 เข้า a24',
+            desc: 'เสียบตัวต้านทาน R2 ลงคอลัมน์ d แถว 24 ถึง 28 สำหรับชุด LED สีเขียว (สถานะ READY) แล้วต่อสายสีเขียวจาก NodeMCU D7 (GPIO13) มายังรู a24',
+            coords: [
+              { label: 'ตัวต้านทาน R2 (330 Ω)', value: 'รู d24 → รู d28', tone: 'amber' },
+              { label: 'สายควบคุม GREEN_PIN', value: 'NodeMCU D7 → รู a24', tone: 'green' }
+            ],
+            resistor: {
+              title: 'R2 = 330 Ω (หรือ 220 Ω ใช้ได้)',
+              detail: 'แถบสี 330 Ω: ส้ม – ส้ม – น้ำตาล – ทอง • ป้องกันกระแสเกินให้ขา D7',
+              bands: ['#f97316', '#f97316', '#78350f', '#d4af37']
+            },
+            camPos: [-0.8, 6.6, 9.0],
+            camTarget: [-0.4, 0.85, 2.4],
+            activePins: ['D7'],
+            activeRows: [24, 28],
+            activeRails: [],
+            schActive: ['sch-r2'],
+            schDone: ['sch-mcu', 'sch-gnd', 'sch-sw', 'sch-r1', 'sch-led-r']
+          },
+          {
+            id: 6,
+            badge: '2.1/2.2 • STEP 6 / 6 • หลอด LED สีเขียว & พร้อมจำลอง 2.1/2.2!',
+            title: 'เสียบ LED สีเขียวที่ b28 (+) → b30 (-) และต่อสายกราวด์ a30 → L-',
+            desc: 'เสียบ LED สีเขียวให้ขายาว (+) ลงรู b28 และขาสั้น (-) ลงรู b30 พร้อมสายกราวด์ดำจาก a30 → L- เสร็จสมบูรณ์พร้อมทดลองทั้ง Lab 2.1 (Polling) และ Lab 2.2 (Interrupt + Debouncing)',
+            coords: [
+              { label: 'LED เขียว ขายาว (+)', value: 'รู b28 (ร่วมแถว R2 d28)', tone: 'green' },
+              { label: 'LED เขียว ขาสั้น (-)', value: 'รู b30 → สายดำ a30 → L-', tone: 'black' }
+            ],
+            checklist: [
+              'ตรวจว่าปุ่มกดไม่ช็อตค้าง (สถานะปล่อยปุ่ม LED เขียวต้องติด, D5 อ่านได้ HIGH)',
+              'ลองกดปุ่ม SW และปุ่ม Bounce 5× ในแผง Simulator มุมล่างขวา เพื่อดูความต่างระหว่าง 2.1 และ 2.2!',
+              'เมื่อพร้อมทำ Lab 2.3 ให้สลับแท็บด้านบนเป็น 2.3 เพื่อเสียบ Active Buzzer เพิ่ม'
+            ],
+            callout: {
+              type: 'ok',
+              html: '<strong>วงจร Lab 2.1 &amp; 2.2 สมบูรณ์แล้ว!</strong> ลองกดปุ่ม <strong>กดปุ่ม SW</strong> และ <strong>⚡ Bounce 5×</strong> ที่แผง Simulator มุมล่างขวาเพื่อทดสอบการกรองสัญญาณกระเด้ง <code>DEBOUNCE_MS = 150</code> ได้เลยครับ'
+            },
+            camPos: [-0.4, 11.4, 12.6],
+            camTarget: [-0.4, 0.75, 0.6],
+            activePins: ['GND', 'D5', 'D6', 'D7'],
+            activeRows: [10, 12, 16, 20, 22, 24, 28, 30],
+            activeRails: ['L-'],
+            schActive: ['sch-led-g'],
+            schDone: ['sch-mcu', 'sch-gnd', 'sch-sw', 'sch-r1', 'sch-led-r', 'sch-r2']
+          }
+        ]
+      },
+      m23: {
+        schTitle: 'ผังวงจร 2D • โหมด 2.3 (Nurse Call + Active Buzzer)',
+        allSchIds: ['sch-mcu', 'sch-base', 'sch-buzz'],
+        camPresets: {
+          overview: { pos: [-0.4, 11.6, 12.8], target: [-0.4, 0.75, 0.2] },
+          top:      { pos: [-0.4, 14.8, 0.01], target: [-0.4, 0.75, 0.2] },
+          focus:    { pos: [1.5, 5.4, 3.2], target: [0.4, 0.9, -2.5] },
+          nodemcu:  { pos: [-4.5, 6.4, 6.2], target: [-4.1, 0.7, -0.4] }
+        },
+        steps: [
+          {
+            id: 0,
+            badge: '2.3 • STEP 0 / 1 • คงวงจรเดิมจาก Lab 2.1 / 2.2 ไว้ครบ',
+            title: 'ถอดสาย USB ตัดไฟก่อน เพื่อต่อ Active Buzzer เพิ่มเข้าวงจรเดิม',
+            desc: 'ระบบ Nurse Call ใน Lab 2.3 ใช้วงจรปุ่มกด (D5) และ LED แดง/เขียว (D6/D7) เดิมทั้งหมด โดยเพียงเพิ่ม Active Buzzer เข้าที่โซนบนของ Breadboard (แถว 2 และ 5) เท่านั้น ไม่ต้องรื้อสายเก่า!',
+            coords: [
+              { label: 'วงจรฐานเดิม', value: 'SW (D5) + RED (D6) + GRN (D7)', tone: 'green' },
+              { label: 'อุปกรณ์ที่เพิ่ม', value: 'Active Buzzer → ขา D0 (GPIO16)', tone: 'cyan' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>ข้อควรระวัง Buzzer (ใบแลปหน้า 3):</strong> หากใช้ Active Buzzer 2 ขาที่ไม่ทราบกระแสขับ ควรตรวจสอบพิกัดกระแสหรือใช้โมดูลขับ 3.3 V ที่ผู้สอนเตรียมไว้ก่อนต่อตรงเข้าขา D0'
+            },
+            camPos: [-0.4, 11.6, 12.8],
+            camTarget: [-0.4, 0.75, 0.2],
+            activePins: ['D0', 'GND', 'D5', 'D6', 'D7'],
+            activeRows: [10, 12, 16, 20, 22, 24, 28, 30],
+            activeRails: ['L-'],
+            schActive: ['sch-base'],
+            schDone: ['sch-mcu']
+          },
+          {
+            id: 1,
+            badge: '2.3 • STEP 1 / 1 • Active Buzzer (D0) & พร้อมจำลอง!',
+            title: 'เสียบ Active Buzzer ที่ d2 (+) / d5 (-) แล้วต่อ D0 → a2 และ a5 → L-',
+            desc: 'เสียบ Active Buzzer 2 ขาที่โซนบนของ Breadboard (d2 = ขาบวก +, d5 = ขาลบ -) จากนั้นต่อสายสีฟ้าอมเขียวจาก NodeMCU D0 เข้า a2 และสายดำจาก a5 ลงราง L- (ตำแหน่งเดียวกับ Lab 5!)',
+            coords: [
+              { label: 'Active Buzzer ขาบวก (+)', value: 'รู d2 ← สายจาก NodeMCU D0 (a2)', tone: 'cyan' },
+              { label: 'Active Buzzer ขาลบ (-)', value: 'รู d5 → สายดำ a5 → ราง L-', tone: 'black' },
+              { label: 'คำสั่ง Serial Monitor', value: 'ส่ง S (Status) / ส่ง A (ACK)', tone: 'blue' }
+            ],
+            checklist: [
+              'กดปุ่มเรียกครั้งที่ 1 → CALL,id=1, LED แดงกะพริบทุก 500 ms, Buzzer ดัง 1.5 วินาทีแรก',
+              'ปล่อยปุ่มหรือกดซ้ำ → สถานะยังคง WAITING_FOR_ACK ไม่เพิ่ม CALL ID ใหม่',
+              'กดปุ่ม "ส่ง S" แล้วกด "ส่ง A (ACK)" ใน Simulator มุมล่างขวาเพื่อรีเซ็ตกลับ READY!'
+            ],
+            callout: {
+              type: 'ok',
+              html: '<strong>Prototype Nurse Call สมบูรณ์ครบทุกจุด!</strong> ลองกด <strong>กดปุ่ม SW</strong> → <strong>ส่ง S</strong> → <strong>ส่ง A (ACK)</strong> และเปิดปุ่ม <strong>🔊 เสียง</strong> เพื่อทดสอบการทำงานเต็มรูปแบบบน 3D ได้เลยครับ'
+            },
+            camPos: [-0.4, 11.6, 12.8],
+            camTarget: [-0.4, 0.75, 0.0],
+            activePins: ['D0', 'GND', 'D5', 'D6', 'D7'],
+            activeRows: [2, 5, 10, 12, 16, 20, 22, 24, 28, 30],
+            activeRails: ['L-'],
+            schActive: ['sch-buzz'],
+            schDone: ['sch-mcu', 'sch-base']
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 8. LIVE SIMULATOR ENGINE (Exact Lab 2.1, 2.2, 2.3 Firmware Logic + Web Audio)
+    // =========================================================================
+    const DEBOUNCE_MS = 150;
+    const EVENT_LED_MS = 400;
+    const RED_BLINK_MS = 500;
+    const BUZZER_ON_MS = 1500;
+    const HEARTBEAT_MS = 10000;
+
+    const sim = {
+      labVer: '21', // '21', '22', '23'
+      bootMs: performance.now(),
+      isPressed: false,
+      bouncingVisualUntil: 0,
+      lastAcceptedMs: -DEBOUNCE_MS,
+      eventLedUntilMs: 0,
+      eventCount: 0,
+      callActive: false,
+      callCount: 0,
+      callStartedMs: 0,
+      lastHeartbeatMs: 0,
+      audioEnabled: false,
+      logs: []
+    };
+
+    const simLiveDot = document.getElementById('simLiveDot');
+    const simPushBtn = document.getElementById('simPushBtn');
+    const simBounceBtn = document.getElementById('simBounceBtn');
+    const simSerialRow = document.getElementById('simSerialRow');
+    const cmdSBtn = document.getElementById('cmdSBtn');
+    const cmdABtn = document.getElementById('cmdABtn');
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const simPinReadout = document.getElementById('simPinReadout');
+    const simStateBadge = document.getElementById('simStateBadge');
+    const simConsole = document.getElementById('simConsole');
+    const simExplainText = document.getElementById('simExplainText');
+
+    // Optional Web Audio gentle active buzzer synth (muted by default)
+    let audioCtx = null;
+    let buzzerOsc = null;
+    let buzzerGain = null;
+    let audioCurrentlyOn = false;
+
+    function setBuzzerSound(shouldPlay) {
+      if (!sim.audioEnabled || !shouldPlay) {
+        if (audioCurrentlyOn && buzzerGain && audioCtx) {
+          buzzerGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.015);
+          audioCurrentlyOn = false;
+        }
+        return;
+      }
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        buzzerOsc = audioCtx.createOscillator();
+        buzzerGain = audioCtx.createGain();
+        buzzerOsc.type = 'square';
+        buzzerOsc.frequency.value = 2350;
+        buzzerGain.gain.value = 0.0001;
+        buzzerOsc.connect(buzzerGain);
+        buzzerGain.connect(audioCtx.destination);
+        buzzerOsc.start();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!audioCurrentlyOn) {
+        buzzerGain.gain.setTargetAtTime(0.032, audioCtx.currentTime, 0.015);
+        audioCurrentlyOn = true;
+      }
+    }
+
+    audioToggleBtn.addEventListener('click', () => {
+      sim.audioEnabled = !sim.audioEnabled;
+      audioToggleBtn.textContent = sim.audioEnabled ? '🔊 เสียงเปิด' : '🔇 เสียง';
+      audioToggleBtn.classList.toggle('audio-on', sim.audioEnabled);
+      if (!sim.audioEnabled) setBuzzerSound(false);
+    });
+
+    function simNow() {
+      return Math.floor(performance.now() - sim.bootMs);
+    }
+
+    function pushLog(htmlLine) {
+      sim.logs.push(htmlLine);
+      if (sim.logs.length > 30) sim.logs.shift();
+      simConsole.innerHTML = sim.logs.slice(-6).join('\n');
+      simConsole.scrollTop = simConsole.scrollHeight;
+    }
+
+    function printStatus23() {
+      const st = sim.callActive ? 'WAITING_FOR_ACK' : 'READY';
+      pushLog(`<span class="log-hdr">STATUS,state=${st},call_count=${sim.callCount},uptime_ms=${simNow()}</span>`);
+    }
+
+    function selectSimLab(ver, autoWire = true) {
+      sim.labVer = ver;
+      sim.bootMs = performance.now();
+      sim.isPressed = false;
+      sim.lastAcceptedMs = -DEBOUNCE_MS;
+      sim.eventLedUntilMs = 0;
+      sim.eventCount = 0;
+      sim.callActive = false;
+      sim.callCount = 0;
+      sim.callStartedMs = 0;
+      sim.lastHeartbeatMs = 0;
+      sim.logs = [];
+      setBuzzerSound(false);
+
+      document.getElementById('simLab21Btn').classList.toggle('active', ver === '21');
+      document.getElementById('simLab22Btn').classList.toggle('active', ver === '22');
+      document.getElementById('simLab23Btn').classList.toggle('active', ver === '23');
+
+      simSerialRow.style.display = ver === '23' ? 'flex' : 'none';
+      simBounceBtn.disabled = (ver === '21');
+
+      if (autoWire) {
+        if (ver === '23') {
+          if (currentModeKey !== 'm23') switchMode('m23', false);
+          if (currentStep < 1) goToStep(1, false);
+        } else {
+          if (currentModeKey === 'm21' && currentStep < 6) goToStep(6, false);
+        }
+      }
+
+      if (ver === '21') {
+        pushLog('<span class="log-hdr">Lab 2.1 ready: press push button</span>');
+        simExplainText.innerHTML = '<strong>Lab 2.1 Polling:</strong> กดปุ่มค้างไว้เพื่อดูไฟแดงติด / ไฟเขียวดับ (<code>D5 = LOW</code>) และปล่อยปุ่มเพื่อกลับสู่ปกติ';
+      } else if (ver === '22') {
+        pushLog('<span class="log-hdr">Lab2.2 ready: interrupt on FALLING edge</span>');
+        simExplainText.innerHTML = '<strong>Lab 2.2 Interrupt + Debounce:</strong> กดปุ่มหรือกด <strong>⚡ Bounce 5×</strong> เพื่อดูว่า <code>DEBOUNCE_MS = 150ms</code> กรองการสั่นให้เหลือเพียง 1 Event!';
+      } else {
+        pushLog('<span class="log-hdr">Lab 2.3 ready. Send A to ACK or S for status.</span>');
+        printStatus23();
+        simExplainText.innerHTML = '<strong>Lab 2.3 Nurse Call:</strong> กดปุ่มเรียก 1 ครั้ง → ไฟแดงกะพริบ + Buzzer 1.5s ค้างจนกว่าจะกด <strong>ส่ง A (ACK)</strong>';
+      }
+      refreshSimBadge();
+    }
+
+    function ensureWiredForSim() {
+      if (sim.labVer === '23') {
+        if (currentModeKey !== 'm23') switchMode('m23', false);
+        if (currentStep < 1) goToStep(1, false);
+      } else {
+        if (currentModeKey === 'm21' && currentStep < 6) goToStep(6, false);
+      }
+    }
+
+    function triggerFallingEdge(isFromBounce = false) {
+      const now = simNow();
+      if (sim.labVer === '22') {
+        if (now - sim.lastAcceptedMs >= DEBOUNCE_MS) {
+          sim.lastAcceptedMs = now;
+          sim.eventCount++;
+          sim.eventLedUntilMs = now + EVENT_LED_MS;
+          pushLog(`<span class="log-call">EVENT #${sim.eventCount} at ${now} ms</span>`);
+          if (isFromBounce) {
+            simExplainText.innerHTML = `<strong>กรอง Bounce สำเร็จ!</strong> รับขอบขาลงแรกเป็น <code>EVENT #${sim.eventCount}</code> แล้วตัดทิ้งอีก 4 ครั้งภายใน 80ms (&lt; 150ms)`;
+          }
+        }
+      } else if (sim.labVer === '23') {
+        if (now - sim.lastAcceptedMs >= DEBOUNCE_MS) {
+          sim.lastAcceptedMs = now;
+          if (!sim.callActive) {
+            sim.callActive = true;
+            sim.callCount++;
+            sim.callStartedMs = now;
+            pushLog(`<span class="log-call">CALL,id=${sim.callCount},t_ms=${now}</span>`);
+            simExplainText.innerHTML = `<strong>เกิดการเรียก CALL #${sim.callCount}!</strong> ล็อกสถานะ <code>WAITING_FOR_ACK</code>, LED แดงกะพริบ 500ms, Buzzer ดัง 1.5 วินาทีแรก`;
+          } else {
+            pushLog('<span class="log-info">INFO,call_already_waiting_for_ack</span>');
+            simExplainText.innerHTML = '<strong>กดซ้ำระหว่างรอรับทราบ:</strong> ไม่สร้าง CALL ID ใหม่ พิมพ์ <code>INFO,call_already_waiting_for_ack</code>';
+          }
+        }
+      }
+    }
+
+    function handleButtonDown() {
+      ensureWiredForSim();
+      if (sim.isPressed) return;
+      sim.isPressed = true;
+      simPushBtn.classList.add('pressed');
+      if (sim.labVer === '21') {
+        pushLog('<span class="log-call">Button: PRESSED</span>');
+      } else {
+        triggerFallingEdge(false);
+      }
+      refreshSimBadge();
+    }
+
+    function handleButtonUp() {
+      if (!sim.isPressed) return;
+      sim.isPressed = false;
+      simPushBtn.classList.remove('pressed');
+      if (sim.labVer === '21') {
+        pushLog('<span class="log-ack">Button: RELEASED</span>');
+      }
+      refreshSimBadge();
+    }
+
+    simPushBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); handleButtonDown(); });
+    window.addEventListener('pointerup', handleButtonUp);
+    simPushBtn.addEventListener('pointerleave', handleButtonUp);
+
+    // Simulate 5 rapid mechanical bounces over 80 ms (0, 18, 36, 56, 76 ms)
+    simBounceBtn.addEventListener('click', () => {
+      ensureWiredForSim();
+      if (sim.labVer === '21') return;
+      sim.bouncingVisualUntil = performance.now() + 220;
+      const delays = [0, 18, 36, 56, 76];
+      delays.forEach((d, idx) => {
+        setTimeout(() => {
+          triggerFallingEdge(idx === 0);
+          refreshSimBadge();
+        }, d);
+      });
+    });
+
+    cmdSBtn.addEventListener('click', () => {
+      if (sim.labVer !== '23') return;
+      printStatus23();
+      simExplainText.innerHTML = '<strong>คำสั่ง S:</strong> รายงานสถานะปัจจุบัน (<code>STATUS,state=...</code>) โดยไม่เปลี่ยนแปลงสถานะแจ้งเตือน';
+    });
+
+    cmdABtn.addEventListener('click', () => {
+      if (sim.labVer !== '23') return;
+      if (sim.callActive) {
+        const waitMs = simNow() - sim.callStartedMs;
+        pushLog(`<span class="log-ack">ACK,id=${sim.callCount},wait_ms=${waitMs}</span>`);
+        sim.callActive = false;
+        setBuzzerSound(false);
+        simExplainText.innerHTML = `<strong>รับทราบแล้ว (ACK #${sim.callCount})!</strong> เวลารอ <code>${waitMs} ms</code> → LED เขียวกลับมาติด, ไฟแดงและ Buzzer ดับ`;
+      } else {
+        pushLog('<span class="log-info">INFO,no_active_call</span>');
+        simExplainText.innerHTML = '<strong>ไม่มีสายเรียกค้างอยู่:</strong> พิมพ์ <code>INFO,no_active_call</code>';
+      }
+      refreshSimBadge();
+    });
+
+    function refreshSimBadge() {
+      const d5Txt = sim.isPressed ? 'D5=LOW(0)' : 'D5=HIGH(1)';
+      if (sim.labVer === '21') {
+        simPinReadout.textContent = `${d5Txt} | Polling`;
+        simStateBadge.textContent = sim.isPressed ? 'PRESSED' : 'RELEASED';
+        simStateBadge.className = 'sim-state-badge ' + (sim.isPressed ? 'alert' : 'ready');
+        simLiveDot.style.background = sim.isPressed ? '#ef4444' : '#22c55e';
+      } else if (sim.labVer === '22') {
+        simPinReadout.textContent = `${d5Txt} | Events=${sim.eventCount}`;
+        const ledActive = (sim.eventLedUntilMs - simNow()) > 0;
+        simStateBadge.textContent = ledActive ? `EVENT #${sim.eventCount}` : 'IRQ READY';
+        simStateBadge.className = 'sim-state-badge ' + (ledActive ? 'alert' : 'ready');
+        simLiveDot.style.background = ledActive ? '#ef4444' : '#22c55e';
+      } else {
+        simPinReadout.textContent = `${d5Txt} | Calls=${sim.callCount}`;
+        simStateBadge.textContent = sim.callActive ? 'WAITING_FOR_ACK' : 'READY';
+        simStateBadge.className = 'sim-state-badge ' + (sim.callActive ? 'alert' : 'ready');
+        simLiveDot.style.background = sim.callActive ? '#ef4444' : '#22c55e';
+      }
+      simLiveDot.style.boxShadow = `0 0 8px ${simLiveDot.style.background}`;
+    }
+
+    document.querySelectorAll('.sim-lab-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectSimLab(btn.dataset.simlab, true));
+    });
+
+    const simDock = document.getElementById('simDock');
+    const simCollapseBtn = document.getElementById('simCollapseBtn');
+    simCollapseBtn.addEventListener('click', () => {
+      const collapsed = simDock.classList.toggle('collapsed');
+      simCollapseBtn.textContent = collapsed ? '+' : '–';
+    });
+    if (window.innerWidth <= 960) {
+      simDock.classList.add('collapsed');
+      simCollapseBtn.textContent = '+';
+    }
+
+    // =========================================================================
+    // 9. CAMERA CONTROLLER & STATE ENGINE
+    // =========================================================================
+    let currentModeKey = 'm21';
+    let currentStep = 0;
+    let camAnim = null;
+
+    function animateCameraTo(posArr, targetArr, durationMs = 650) {
+      camAnim = {
+        startTime: performance.now(),
+        duration: durationMs,
+        fromPos: camera.position.clone(),
+        toPos: new THREE.Vector3(...posArr),
+        fromTarget: controls.target.clone(),
+        toTarget: new THREE.Vector3(...targetArr)
+      };
+    }
+
+    controls.addEventListener('start', () => { camAnim = null; });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = MODES[currentModeKey].camPresets[btn.dataset.cam];
+        if (p) animateCameraTo(p.pos, p.target);
+      });
+    });
+
+    const stepContentEl = document.getElementById('stepContent');
+    const dotsBarEl = document.getElementById('dotsBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const hudStepText = document.getElementById('hudStepText');
+    const schematicSvg = document.getElementById('schematic-svg');
+    const schematicTitle = document.getElementById('schematicTitle');
+    const autoFocusToggle = document.getElementById('autoFocusToggle');
+    const traceToggle = document.getElementById('traceToggle');
+    const labelToggle = document.getElementById('labelToggle');
+
+    function updateTraces() {
+      const mode = MODES[currentModeKey];
+      const step = mode.steps[currentStep];
+      const show = traceToggle.checked;
+      const activeRowSet = new Set(step.activeRows || []);
+      const activeRailSet = new Set(step.activeRails || []);
+
+      for (const [r, mesh] of Object.entries(rowTraceMeshes)) {
+        mesh.visible = show && activeRowSet.has(Number(r));
+      }
+      for (const [k, mesh] of Object.entries(railTraceMeshes)) {
+        mesh.visible = show && activeRailSet.has(k);
+      }
+    }
+    traceToggle.addEventListener('change', updateTraces);
+
+    function updateLabelVisibility() {
+      labelsEnabled = labelToggle.checked;
+      const mode = MODES[currentModeKey];
+      const usedPins = new Set(mode.steps[0].activePins);
+      allLabelSprites.forEach(sp => {
+        if (sp.userData.isPinLabel) {
+          const matchedKey = Object.keys(mcuObj.pinLabels).find(k => mcuObj.pinLabels[k] === sp);
+          sp.visible = labelsEnabled && usedPins.has(matchedKey);
+        } else {
+          sp.visible = labelsEnabled;
+        }
+      });
+    }
+    labelToggle.addEventListener('change', updateLabelVisibility);
+
+    function switchMode(modeKey, syncSim = true) {
+      currentModeKey = modeKey;
+      currentStep = 0;
+
+      document.querySelectorAll('.g3d-mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === modeKey);
+      });
+
+      const mode = MODES[modeKey];
+      schematicTitle.textContent = mode.schTitle;
+      schematicSvg.innerHTML = SCHEMATICS[modeKey];
+
+      dotsBarEl.innerHTML = '';
+      mode.steps.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'step-dot-btn';
+        btn.textContent = s.id;
+        btn.title = s.title;
+        btn.addEventListener('click', () => goToStep(s.id));
+        dotsBarEl.appendChild(btn);
+      });
+
+      if (syncSim) {
+        if (modeKey === 'm23' && sim.labVer !== '23') selectSimLab('23', false);
+        else if (modeKey === 'm21' && sim.labVer === '23') selectSimLab('21', false);
+      }
+
+      updateLabelVisibility();
+      goToStep(0, true);
+    }
+
+    function goToStep(idx, forceCamera = false) {
+      const mode = MODES[currentModeKey];
+      const maxIdx = mode.steps.length - 1;
+      currentStep = Math.max(0, Math.min(maxIdx, idx));
+      const s = mode.steps[currentStep];
+
+      // 3D Visibility across shared base + Buzzer extension
+      if (currentModeKey === 'm21') {
+        for (let k = 1; k <= 6; k++) sBase[k].visible = k <= currentStep;
+        sBuzzer.visible = false;
+      } else {
+        for (let k = 1; k <= 6; k++) sBase[k].visible = true;
+        sBuzzer.visible = currentStep >= 1;
+      }
+
+      updateTraces();
+      for (const [pinKey, ring] of Object.entries(mcuObj.pinRings)) {
+        ring.visible = s.activePins.includes(pinKey);
+      }
+
+      mode.allSchIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('sch-dim', 'sch-done', 'sch-active');
+        if (s.schActive.includes(id)) el.classList.add('sch-active');
+        else if (s.schDone.includes(id)) el.classList.add('sch-done');
+        else el.classList.add('sch-dim');
+      });
+
+      hudStepText.textContent = s.badge;
+      dotsBarEl.querySelectorAll('.step-dot-btn').forEach((b, i) => {
+        b.classList.remove('active', 'done');
+        if (i === currentStep) b.classList.add('active');
+        else if (i < currentStep) b.classList.add('done');
+      });
+
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.disabled = currentStep === maxIdx;
+      nextBtn.textContent = currentStep === maxIdx ? 'ครบทุกขั้นแล้ว ✓' : 'ขั้นถัดไป →';
+
+      let html = `
+        <div class="step-header">
+          <span class="step-tag">${s.badge}</span>
+        </div>
+        <h2 class="step-title">${s.title}</h2>
+        <p class="step-desc">${s.desc}</p>
+        <div class="coord-box">
+          ${s.coords.map(c => `
+            <div class="coord-row">
+              <span class="coord-label">${c.label}</span>
+              <span class="pin-chip ${c.tone}">${c.value}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      if (s.resistor) {
+        html += `
+          <div class="resistor-bands">
+            <div class="resistor-graphic">
+              ${s.resistor.bands.map(b => `<span class="band" style="background:${b}"></span>`).join('')}
+            </div>
+            <div class="band-text">
+              <strong>${s.resistor.title}</strong>
+              ${s.resistor.detail}
+            </div>
+          </div>
+        `;
+      }
+
+      if (s.checklist) {
+        html += `
+          <ul class="checklist">
+            ${s.checklist.map(item => `<li><span class="check-icon">✓</span><span>${item}</span></li>`).join('')}
+          </ul>
+        `;
+      }
+
+      if (s.callout) {
+        html += `<div class="callout ${s.callout.type === 'warn' ? 'warn' : s.callout.type === 'ok' ? 'ok' : ''}">${s.callout.html}</div>`;
+      }
+
+      stepContentEl.innerHTML = html;
+      stepContentEl.scrollTop = 0;
+
+      if (autoFocusToggle.checked || forceCamera) {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        if (currentStep === 0) {
+          document.querySelector('.cam-btn[data-cam="overview"]')?.classList.add('active');
+        }
+        animateCameraTo(s.camPos, s.camTarget);
+      }
+    }
+
+    document.querySelectorAll('.g3d-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMode(btn.dataset.mode, true));
+    });
+
+    const resetCamBtn = document.getElementById('resetCamBtn');
+    const optionsBtn = document.getElementById('optionsBtn');
+    const optionsPopover = document.getElementById('optionsPopover');
+    const legendBtn = document.getElementById('legendBtn');
+    const legendPopover = document.getElementById('legendPopover');
+
+    resetCamBtn.addEventListener('click', () => {
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.cam-btn[data-cam="overview"]')?.classList.add('active');
+      const p = MODES[currentModeKey].camPresets.overview;
+      if (p) animateCameraTo(p.pos, p.target);
+    });
+
+    function setPopoverOpen(btn, pop, open) {
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    optionsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = optionsPopover.hidden;
+      setPopoverOpen(legendBtn, legendPopover, false);
+      setPopoverOpen(optionsBtn, optionsPopover, willOpen);
+    });
+
+    legendBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = legendPopover.hidden;
+      setPopoverOpen(optionsBtn, optionsPopover, false);
+      setPopoverOpen(legendBtn, legendPopover, willOpen);
+    });
+
+    optionsPopover.addEventListener('click', (e) => e.stopPropagation());
+    legendPopover.addEventListener('click', (e) => e.stopPropagation());
+
+    document.addEventListener('click', () => {
+      setPopoverOpen(optionsBtn, optionsPopover, false);
+      setPopoverOpen(legendBtn, legendPopover, false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setPopoverOpen(optionsBtn, optionsPopover, false);
+        setPopoverOpen(legendBtn, legendPopover, false);
+      }
+    });
+    prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+    nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToStep(currentStep + 1);
+      if (e.key === 'ArrowLeft') goToStep(currentStep - 1);
+      if (e.key === '1') switchMode('m21', true);
+      if (e.key === '2') switchMode('m23', true);
+    });
+
+    // =========================================================================
+    // 10. RESIZE & ANIMATION LOOP (Live Button, Red/Green LED, Buzzer & Heartbeat)
+    // =========================================================================
+    function handleResize() {
+      const parent = canvas.parentElement;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+    }
+    window.addEventListener('resize', handleResize);
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(handleResize).observe(canvas.parentElement);
+    }
+    handleResize();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      if (camAnim) {
+        const t = Math.min(1, (now - camAnim.startTime) / camAnim.duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
+        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, ease);
+        if (t >= 1) camAnim = null;
+      }
+
+      const pulse = 1 + 0.14 * Math.sin(now * 0.006);
+      for (const ring of Object.values(mcuObj.pinRings)) {
+        if (ring.visible) ring.scale.set(pulse, pulse, 1);
+      }
+
+      const sNow = simNow();
+
+      // Animate 3D Tactile Push Button Plunger (pressed or bouncing visually)
+      const visualBounce = now < sim.bouncingVisualUntil && (Math.floor(now / 36) % 2 === 0);
+      hw.button.setPressed(sim.isPressed || visualBounce);
+
+      // Determine LED & Buzzer states according to selected Lab 2.1 / 2.2 / 2.3 firmware
+      const redWired = (currentModeKey === 'm23') || (currentStep >= 4);
+      const greenWired = (currentModeKey === 'm23') || (currentStep >= 6);
+      const buzzWired = (currentModeKey === 'm23') && (currentStep >= 1);
+
+      let redOn = false;
+      let greenOn = false;
+      let buzzOn = false;
+
+      if (sim.labVer === '21') {
+        redOn = sim.isPressed;
+        greenOn = !sim.isPressed;
+      } else if (sim.labVer === '22') {
+        redOn = (sim.eventLedUntilMs - sNow) > 0;
+        greenOn = !redOn;
+        refreshSimBadge();
+      } else {
+        // Lab 2.3 Latching Nurse Call
+        if (sim.callActive) {
+          redOn = (Math.floor((sNow - sim.callStartedMs) / RED_BLINK_MS) % 2 === 0);
+          greenOn = false;
+          buzzOn = (sNow - sim.callStartedMs) < BUZZER_ON_MS;
+        } else {
+          redOn = false;
+          greenOn = true;
+          buzzOn = false;
+        }
+        // Periodic 10-second heartbeat
+        if (sNow - sim.lastHeartbeatMs >= HEARTBEAT_MS) {
+          sim.lastHeartbeatMs = sNow;
+          printStatus23();
+        }
+      }
+
+      hw.redLed.setLit(redWired && redOn);
+      hw.greenLed.setLit(greenWired && greenOn);
+      hw.buzzer.updateBuzz(buzzWired && buzzOn, now);
+      setBuzzerSound(buzzWired && buzzOn);
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    selectSimLab('21', false);
+    switchMode('m21', false);
+    requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

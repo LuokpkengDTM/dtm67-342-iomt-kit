@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>DTM67-342 IoMT · Offline Exam Hub</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M5 17h5l2.5-7 4 14 2.5-7H27' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <a href="#main-view" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile / narrow backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Persistent Collapsible Left Sidebar (248px) -->
+    <aside id="sidebar" class="sidebar" aria-label="เมนูหลัก DTM67-342 IoMT">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="2 12 6 12 9 4 14 20 17 12 22 12"></polyline>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-code">DTM67-342 IoMT</div>
+            <div class="brand-sub">Offline Learning Kit</div>
+          </div>
+          <button type="button" id="btn-sidebar-close" class="icon-btn sidebar-close-btn" title="พับแถบเมนู ([)" aria-label="พับแถบเมนู">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" id="btn-open-search" class="search-trigger" title="ค้นหาด่วนทั่วทั้งคอร์ส (กด / หรือ Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>ค้นหาคู่มือ, โค้ด, พิน...</span>
+          <kbd class="kbd">/</kbd>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">เครื่องมือหลัก</div>
+          <ul class="nav-list" id="nav-tools-list">
+            <li>
+              <a href="#dashboard" class="nav-item" data-route="dashboard">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+                </span>
+                <span class="nav-label">ภาพรวม</span>
+              </a>
+            </li>
+            <li>
+              <a href="#pinout" class="nav-item" data-route="pinout">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="1"></rect><line x1="2" y1="8" x2="6" y2="8"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="2" y1="16" x2="6" y2="16"></line><line x1="18" y1="8" x2="22" y2="8"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="18" y1="16" x2="22" y2="16"></line></svg>
+                </span>
+                <span class="nav-label">ตัวเช็กขาชน</span>
+              </a>
+            </li>
+            <li>
+              <a href="#catalog" class="nav-item" data-route="catalog">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                </span>
+                <span class="nav-label">คู่มืออุปกรณ์ 34</span>
+                <span class="nav-tag">34</span>
+              </a>
+            </li>
+            <li>
+              <a href="#toolbox" class="nav-item" data-route="toolbox">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </span>
+                <span class="nav-label">คลังโค้ด</span>
+              </a>
+            </li>
+            <li>
+              <a href="#troubleshoot" class="nav-item" data-route="troubleshoot">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                </span>
+                <span class="nav-label">แก้ปัญหา 30 วิ</span>
+              </a>
+            </li>
+            <li>
+              <a href="#formulas" class="nav-item" data-route="formulas">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="10" y2="10"></line><line x1="14" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg>
+                </span>
+                <span class="nav-label">สูตร &amp; ตัวต้านทาน</span>
+              </a>
+            </li>
+            <li>
+              <a href="cheat_sheet_print.html" class="nav-item nav-item--external" target="_blank" rel="noopener">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                </span>
+                <span class="nav-label">ปริ้นต์ A4</span>
+                <span class="nav-ext-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">ใบงานหลัก (Lab 1–5)</div>
+          <ul class="nav-list" id="nav-labs-list">
+            <!-- Populated dynamically by assets/app.js -->
+          </ul>
+          <details class="nav-labs-planned" id="nav-labs-planned-details">
+            <summary class="nav-labs-planned-summary">
+              <span>ใบงานในอนาคต (Lab 6–10)</span>
+              <span class="disclosure-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ul class="nav-list nav-list--planned" id="nav-labs-planned-list">
+              <!-- Populated dynamically by assets/app.js -->
+            </ul>
+          </details>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="offline-badge" class="status-pill status-pill--neutral" title="สถานะความพร้อมใช้งานแบบ Offline 100%">
+          <span class="status-dot"></span>
+          <span id="offline-badge-text">Offline Ready</span>
+          <span class="status-sep" aria-hidden="true">·</span>
+          <span id="sidebar-sync-date" class="mono">Local</span>
+        </div>
+        <div class="sidebar-footer-meta mono">NodeMCU ESP8266 · 115200</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-sidebar-toggle" class="icon-btn topbar-menu-btn" title="เปิด/พับแถบเมนู ([)" aria-label="เปิดหรือพับแถบเมนู" aria-controls="sidebar" aria-expanded="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div id="topbar-breadcrumb" class="topbar-breadcrumb">ภาพรวม</div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="btn-topbar-search" class="btn btn--subtle btn--sm topbar-search-btn" title="ค้นหาด่วน (กด /)" aria-label="ค้นหาด่วน">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="hide-xs">ค้นหา</span>
+            <kbd class="kbd hide-xs">/</kbd>
+          </button>
+          <button type="button" class="btn btn--subtle btn--sm theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดสี">
+            <span class="theme-icon" data-theme-icon="dark" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </span>
+            <span class="theme-icon" data-theme-icon="light" style="display:none;" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </span>
+            <span class="hide-sm" data-theme-label>โหมดมืด</span>
+          </button>
+          <a href="cheat_sheet_print.html" target="_blank" rel="noopener" class="btn btn--primary btn--sm hide-xs" title="เปิดแผ่นสรุปพร้อมพิมพ์ A4">
+            <span>ปริ้นต์ A4</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-view" class="main-view" tabindex="-1">
+        <div class="empty-state">
+          <p>กำลังโหลดข้อมูล DTM67-342 IoMT Kit...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Instant Search Modal (/) -->
+  <div id="search-modal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-label="ค้นหาด่วนทั้งคอร์ส">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-input" type="text" class="search-input" aria-label="คำค้นหาทั่วทั้งคอร์ส" placeholder="พิมพ์คำค้น เช่น D5, DHT11, 0x3C, hysteresis, ISR, 330, LCD, Lab 4..." autocomplete="off" spellcheck="false">
+        <button type="button" id="btn-close-search" class="kbd kbd-btn" aria-label="ปิดหน้าต่างค้นหา">Esc</button>
+      </div>
+      <div class="search-filters" id="search-filters">
+        <button type="button" class="filter-chip is-active" data-cat="all">ทั้งหมด</button>
+        <button type="button" class="filter-chip" data-cat="lab">Labs &amp; คู่มือ</button>
+        <button type="button" class="filter-chip" data-cat="sketch">โค้ด .ino</button>
+        <button type="button" class="filter-chip" data-cat="recipe">Modular</button>
+        <button type="button" class="filter-chip" data-cat="pin">ขาพิน &amp; อุปกรณ์</button>
+        <button type="button" class="filter-chip" data-cat="catalog">คู่มืออุปกรณ์ (34)</button>
+        <button type="button" class="filter-chip" data-cat="troubleshoot">แก้ปัญหา</button>
+        <button type="button" class="filter-chip" data-cat="formula">สูตร &amp; คำสั่ง</button>
+      </div>
+      <div id="search-results" class="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> เลือก</span>
+        <span><kbd class="kbd">Enter</kbd> เปิดหน้า</span>
+        <span><kbd class="kbd">Esc</kbd> ปิด</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catalog Detail Modal / Bottom Sheet -->
+  <div id="catalog-modal" class="modal-overlay modal-overlay--sheet" hidden aria-modal="true" role="dialog" aria-labelledby="catalog-modal-title">
+    <div id="catalog-modal-dialog" class="catalog-detail-dialog"></div>
+  </div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Classic file:// script loading order (Zero ES Modules, Zero CDN) -->
+  <script src="data/registry_init.js"></script>
+  <script src="data/pinout_db.js"></script>
+  <script src="data/toolbox_db.js"></script>
+  <script src="data/components_catalog_db.js"></script>
+  <!-- IOMT_LAB_SCRIPTS_START -->
+  <script src="data/labs/lab01.js"></script>
+  <script src="data/labs/lab01_bundle.js"></script>
+  <script src="data/labs/lab02.js"></script>
+  <script src="data/labs/lab02_bundle.js"></script>
+  <script src="data/labs/lab03.js"></script>
+  <script src="data/labs/lab03_bundle.js"></script>
+  <script src="data/labs/lab04.js"></script>
+  <script src="data/labs/lab04_bundle.js"></script>
+  <script src="data/labs/lab05.js"></script>
+  <script src="data/labs/lab05_bundle.js"></script>
+  <!-- IOMT_LAB_SCRIPTS_END -->
+  <script src="data/labs_manifest.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

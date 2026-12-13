@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <title>DTM67-342 IoMT Lab 5 · 3D Step-by-Step Wiring Guide &amp; Live Simulator</title>
+  <script>if (window.self !== window.top) document.documentElement.classList.add('in-iframe');</script>
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/tokens.css" />
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/guide3d.css" />
+  <script src="../DTM67-342_IoMT_Kit/assets/theme.js"></script>
+  <style>
+    .sim-dock:not(.visible) {
+      display: none;
+    }
+    .pin-chip.rose {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <header class="g3d-header">
+    <div class="g3d-brand">
+      <a class="hub-back-link" href="../DTM67-342_IoMT_Kit/index.html" title="กลับหน้าหลัก DTM67-342 IoMT Offline Exam Kit">← Hub</a>
+      <span class="brand-badge">LAB 5</span>
+      <h1>ต่อวงจร 3D · DHT11 &amp; แจ้งเตือน</h1>
+    </div>
+
+    <nav class="g3d-modes" id="modeTabs" aria-label="เลือกวงจร Lab 5">
+      <button type="button" class="g3d-mode-btn active" data-mode="m31"><span class="tab-code">3.1</span> DHT11 (Lab 5.1)</button>
+      <button type="button" class="g3d-mode-btn" data-mode="m32"><span class="tab-code">3.2</span> DHT11 + OLED + LED + Buzzer (5.2 &amp; 5.3)</button>
+    </nav>
+
+    <div class="g3d-actions">
+      <button type="button" class="g3d-icon-btn" id="resetCamBtn" aria-label="รีเซ็ตมุมกล้องเริ่มต้น" title="รีเซ็ตมุมกล้องเริ่มต้น">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>รีเซ็ตมุมมอง</span>
+      </button>
+
+      <button type="button" class="g3d-icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดสี สว่าง/มืด" title="สลับโหมดสี สว่าง/มืด">
+        <span data-theme-icon="light" aria-hidden="true" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></span>
+        <span data-theme-icon="dark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span data-theme-label>โหมดมืด</span>
+      </button>
+
+      <div class="g3d-popover-wrap">
+        <button type="button" class="g3d-icon-btn" id="optionsToggleBtn" aria-label="ตัวเลือกการแสดงผล 3D" aria-expanded="false" aria-controls="displayOptionsPopover">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>ตัวเลือก</span>
+        </button>
+        <div class="g3d-popover" id="displayOptionsPopover" hidden>
+          <div class="g3d-popover-title">การแสดงผล 3D</div>
+          <label class="g3d-check-row" title="เลื่อนมุมกล้องไปยังตำแหน่งของขั้นตอนปัจจุบันอัตโนมัติ">
+            <span>โฟกัสกล้องอัตโนมัติ</span>
+            <input type="checkbox" id="autoFocusToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="แสดงแถบเรืองแสงแนวเชื่อมต่อภายใน Breadboard">
+            <span>แนวเชื่อม Breadboard</span>
+            <input type="checkbox" id="traceToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="แสดง/ซ่อนป้ายชื่อขาและสายไฟในฉาก 3 มิติ">
+            <span>ป้ายชื่อ 3D</span>
+            <input type="checkbox" id="labelToggle" checked />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: 3D Interactive Workbench -->
+    <section class="viewport-wrap">
+      <canvas id="canvas3d"></canvas>
+
+      <div class="hud-top-left">
+        <div class="hud-pill">
+          <span class="step-dot-live"></span>
+          <span id="hudStepText">3.1 • STEP 0 / 3 • เตรียมอุปกรณ์</span>
+        </div>
+
+        <div class="legend-toggle-wrap">
+          <button type="button" class="legend-toggle-btn" id="legendToggleBtn" aria-expanded="false" aria-controls="wireLegendPopover">
+            ? สีสายไฟ
+          </button>
+          <div class="legend-popover" id="wireLegendPopover" hidden>
+            <div class="g3d-popover-title">สีสายไฟ Lab 5</div>
+            <span class="legend-item"><i class="swatch" style="background:#dc2626"></i>3V3 (+)</span>
+            <span class="legend-item"><i class="swatch" style="background:#1e293b"></i>GND (-)</span>
+            <span class="legend-item"><i class="swatch" style="background:#ea580c"></i>D5 (DHT DATA)</span>
+            <span class="legend-item"><i class="swatch" style="background:#2563eb"></i>D2 (SDA)</span>
+            <span class="legend-item"><i class="swatch" style="background:#16a34a"></i>D1 (SCL)</span>
+            <span class="legend-item"><i class="swatch" style="background:#e11d48"></i>D6 (LED แดง)</span>
+            <span class="legend-item"><i class="swatch" style="background:#059669"></i>D7 (LED เขียว)</span>
+            <span class="legend-item"><i class="swatch" style="background:#0891b2"></i>D0 (Buzzer)</span>
+            <div style="font-size:0.75rem;color:var(--ink-muted);padding-top:4px;border-top:1px solid var(--border);">ลากหมุน · ซูม · ปุ่ม ← / → เปลี่ยนขั้น · 1 / 2 สลับวงจร</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Alert & Hysteresis Simulator (Mode 3.2) -->
+      <div class="sim-dock" id="simDock">
+        <div class="sim-head">
+          <div class="sim-title">
+            <span class="sim-live-dot" id="simLiveDot"></span>
+            <span>จำลองสถานะแจ้งเตือนบน 3D</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <div class="sim-lab-switch" role="group" aria-label="เลือกโหมดโค้ดจำลอง">
+              <button class="sim-lab-btn" data-simlab="52" id="simLab52Btn">5.2</button>
+              <button class="sim-lab-btn active" data-simlab="53" id="simLab53Btn">5.3 Hyst</button>
+            </div>
+            <button class="sim-collapse-btn" id="simCollapseBtn" title="ย่อ/ขยายแผงจำลอง">–</button>
+          </div>
+        </div>
+        <div class="sim-body">
+          <div class="sim-cmd-grid">
+            <button class="sim-cmd-btn active" data-cmd="N"><strong>N</strong><span>ปกติ</span></button>
+            <button class="sim-cmd-btn" data-cmd="T"><strong>T</strong><span>ร้อน 32°</span></button>
+            <button class="sim-cmd-btn" data-cmd="H"><strong>H</strong><span>ชื้น 75%</span></button>
+            <button class="sim-cmd-btn" data-cmd="E"><strong>E</strong><span>29.5°/68%</span></button>
+            <button class="sim-cmd-btn" data-cmd="C"><strong>C</strong><span>28°/60%</span></button>
+            <button class="sim-cmd-btn danger" data-cmd="F"><strong>F</strong><span>เสีย</span></button>
+          </div>
+          <div class="sim-status-bar">
+            <span id="simReadingText">T:25.0°C RH:55.0%</span>
+            <span class="sim-state-badge normal" id="simStateBadge">NORMAL</span>
+          </div>
+          <div class="sim-note" id="simExplainText">
+            ลองกดลำดับ <strong>N → T → E → C</strong> หรือ <strong>N → H → E → C</strong> เพื่อดู Hysteresis บนจอ OLED, LED และ Buzzer 3D
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-center">
+        <button class="cam-btn active" data-cam="overview">ภาพรวม</button>
+        <button class="cam-btn" data-cam="top">มองด้านบน</button>
+        <button class="cam-btn" data-cam="focus">ซูมอุปกรณ์หลัก</button>
+        <button class="cam-btn" data-cam="nodemcu">ซูม NodeMCU</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: Dynamic 2D Schematic + Stepper Panel -->
+    <aside class="side-panel">
+      <div class="schematic-section">
+        <div class="section-label">
+          <span id="schematicTitle">ผังวงจร 2D • วงจรที่ 3.1 (Lab 5.1)</span>
+          <span class="sync-badge">ซิงก์กับ 3D</span>
+        </div>
+        <div class="schematic-card">
+          <svg id="schematic-svg" viewBox="0 0 390 205" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <!-- Dynamic Step Details -->
+      <div class="step-content" id="stepContent"></div>
+
+      <!-- Stepper Footer -->
+      <div class="step-footer">
+        <div class="dots-bar" id="dotsBar"></div>
+        <div class="nav-row">
+          <button class="nav-btn" id="prevBtn">← ย้อนกลับ</button>
+          <button class="nav-btn primary" id="nextBtn">ขั้นถัดไป →</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../DTM67-342_IoMT_Kit/vendor/three.bundle.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const THREE = window.THREE;
+      const OrbitControls = window.OrbitControls;
+
+    // =========================================================================
+    // 1. THREE.JS STUDIO SETUP
+    // =========================================================================
+    const canvas = document.getElementById('canvas3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xeef2f7);
+
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 140);
+    camera.position.set(-0.6, 11.4, 12.6);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 4.0;
+    controls.maxDistance = 34;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    controls.target.set(-0.6, 0.65, 0);
+
+    // Studio Lighting
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.18));
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    dirLight.position.set(10, 18, 12);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(2048, 2048);
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 48;
+    const dShadow = 16;
+    dirLight.shadow.camera.left = -dShadow;
+    dirLight.shadow.camera.right = dShadow;
+    dirLight.shadow.camera.top = dShadow;
+    dirLight.shadow.camera.bottom = -dShadow;
+    dirLight.shadow.bias = -0.0005;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.50);
+    fillLight.position.set(-12, 9, -8);
+    scene.add(fillLight);
+
+    // Workbench Desk Mat
+    const desk = new THREE.Mesh(
+      new THREE.PlaneGeometry(56, 44),
+      new THREE.MeshStandardMaterial({ color: 0xe6edf5, roughness: 0.92 })
+    );
+    desk.rotation.x = -Math.PI / 2;
+    desk.receiveShadow = true;
+    scene.add(desk);
+
+    const grid = new THREE.GridHelper(40, 40, 0xcbd5e1, 0xdbe4ee);
+    grid.position.y = 0.005;
+    scene.add(grid);
+
+    // Sprite Labels Registry
+    const allLabelSprites = [];
+    let labelsEnabled = true;
+
+    function makeLabelSprite(text, bgColor = '#0f172a', textColor = '#ffffff', scale = 1.0) {
+      const c = document.createElement('canvas');
+      c.width = 480;
+      c.height = 84;
+      const ctx = c.getContext('2d');
+      ctx.font = '700 28px "Google Sans", sans-serif';
+      const w = Math.min(460, Math.max(112, ctx.measureText(text).width + 44));
+      const x = (480 - w) / 2;
+
+      ctx.fillStyle = bgColor;
+      ctx.beginPath();
+      ctx.roundRect(x, 14, w, 54, 14);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 240, 42);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+      const sp = new THREE.Sprite(mat);
+      sp.scale.set(2.55 * scale, 0.45 * scale, 1);
+      sp.renderOrder = 22;
+      sp.visible = labelsEnabled;
+      allLabelSprites.push(sp);
+      return sp;
+    }
+
+    // =========================================================================
+    // 2. SHARED NODEMCU ESP8266 LOLIN (Fixed Left: x = -4.35, z = 0)
+    // =========================================================================
+    const MCU_X = -4.35;
+    const MCU_Y = 0.52;
+    const PIN_PITCH = 0.28;
+    const LEFT_PINS = ['A0','GND','VV','S3','S2','S1','SC','S0','SK','GND','3V3','EN','RST','GND','Vin'];
+    const RIGHT_PINS = ['D0','D1','D2','D3','D4','3V3','GND','D5','D6','D7','D8','RX','TX','GND','3V3'];
+    const pinWorldPos = {};
+
+    function buildNodeMCU() {
+      const group = new THREE.Group();
+      group.position.set(MCU_X, MCU_Y, 0);
+
+      const boardW = 3.1;
+      const boardL = 5.4;
+      const boardH = 0.16;
+
+      // Top Silkscreen Texture
+      const pcbCanvas = document.createElement('canvas');
+      pcbCanvas.width = 512;
+      pcbCanvas.height = 896;
+      const ctx = pcbCanvas.getContext('2d');
+      ctx.fillStyle = '#102a4c';
+      ctx.fillRect(0, 0, 512, 896);
+
+      ctx.strokeStyle = '#183d6e';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 15; i++) {
+        const y = 118 + i * 46;
+        ctx.beginPath(); ctx.moveTo(46, y); ctx.lineTo(140, y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(372, y); ctx.lineTo(466, y); ctx.stroke();
+      }
+
+      ctx.font = '700 22px "Google Sans", sans-serif';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < 15; i++) {
+        const y = 118 + i * 46;
+        const lName = LEFT_PINS[i];
+        const rName = RIGHT_PINS[i];
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'left';
+        ctx.fillText(lName, 64, y);
+
+        let rCol = '#cbd5e1';
+        if (i === 0) rCol = '#67e8f9';      // D0 Buzzer
+        else if (i === 1) rCol = '#86efac'; // D1 SCL
+        else if (i === 2) rCol = '#93c5fd'; // D2 SDA
+        else if (i === 5) rCol = '#fca5a5'; // 3V3
+        else if (i === 6) rCol = '#e2e8f0'; // GND
+        else if (i === 7) rCol = '#fdba74'; // D5 DHT DATA
+        else if (i === 8) rCol = '#fda4af'; // D6 RED LED
+        else if (i === 9) rCol = '#6ee7b7'; // D7 GREEN LED
+        ctx.fillStyle = rCol;
+        ctx.textAlign = 'right';
+        ctx.fillText(rName, 448, y);
+      }
+
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = '700 21px "Google Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NodeMCU LoLin', 256, 792);
+
+      // Gold Wi-Fi PCB antenna
+      ctx.strokeStyle = '#e5b84b';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(155, 84);
+      ctx.lineTo(155, 34); ctx.lineTo(195, 34); ctx.lineTo(195, 74);
+      ctx.lineTo(235, 74); ctx.lineTo(235, 34); ctx.lineTo(275, 34);
+      ctx.lineTo(275, 74); ctx.lineTo(315, 74); ctx.lineTo(315, 34);
+      ctx.lineTo(355, 34); ctx.lineTo(355, 84);
+      ctx.stroke();
+
+      const pcbTex = new THREE.CanvasTexture(pcbCanvas);
+      pcbTex.colorSpace = THREE.SRGBColorSpace;
+
+      const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x0d223d, roughness: 0.5 });
+      const pcbTopMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.42, metalness: 0.1 });
+      const pcb = new THREE.Mesh(
+        new THREE.BoxGeometry(boardW, boardH, boardL),
+        [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]
+      );
+      pcb.castShadow = true;
+      pcb.receiveShadow = true;
+      group.add(pcb);
+
+      // Standoff feet
+      const footMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+      for (const sx of [-1.2, 1.2]) {
+        for (const sz of [-2.3, 2.3]) {
+          const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, MCU_Y - boardH / 2, 12), footMat);
+          foot.position.set(sx, -(MCU_Y / 2), sz);
+          group.add(foot);
+        }
+      }
+
+      // ESP-12E Metal Shield
+      const sc = document.createElement('canvas');
+      sc.width = 256; sc.height = 256;
+      const sctx = sc.getContext('2d');
+      sctx.fillStyle = '#cfd6de'; sctx.fillRect(0, 0, 256, 256);
+      sctx.strokeStyle = '#94a3b8'; sctx.lineWidth = 8; sctx.strokeRect(10, 10, 236, 236);
+      sctx.fillStyle = '#334155'; sctx.font = '700 28px "Google Sans", sans-serif';
+      sctx.textAlign = 'center';
+      sctx.fillText('ESP-12E', 128, 112);
+      sctx.font = '600 20px "Google Sans", sans-serif';
+      sctx.fillText('Wi-Fi 2.4G', 128, 148);
+      const shieldTex = new THREE.CanvasTexture(sc);
+      shieldTex.colorSpace = THREE.SRGBColorSpace;
+      const shield = new THREE.Mesh(
+        new THREE.BoxGeometry(1.55, 0.28, 1.65),
+        new THREE.MeshStandardMaterial({ map: shieldTex, metalness: 0.72, roughness: 0.28 })
+      );
+      shield.position.set(0, boardH / 2 + 0.14, -1.15);
+      shield.castShadow = true;
+      group.add(shield);
+
+      // USB-UART IC, Regulator, Micro-USB, Reset/Flash Buttons
+      const ic = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.12, 0.68), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 }));
+      ic.position.set(0, boardH / 2 + 0.06, 0.75);
+      group.add(ic);
+
+      const reg = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.14, 0.32), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 }));
+      reg.position.set(-0.62, boardH / 2 + 0.07, 1.45);
+      group.add(reg);
+
+      const usb = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.26, 0.56), new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.85, roughness: 0.22 }));
+      usb.position.set(0, boardH / 2 + 0.13, boardL / 2 - 0.15);
+      usb.castShadow = true;
+      group.add(usb);
+
+      const btnBaseMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.6, roughness: 0.3 });
+      const btnCapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+      for (const bx of [-0.68, 0.68]) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.12, 0.24), btnBaseMat);
+        b.position.set(bx, boardH / 2 + 0.06, 2.12);
+        group.add(b);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 12), btnCapMat);
+        cap.position.set(bx, boardH / 2 + 0.14, 2.12);
+        group.add(cap);
+      }
+
+      // 15+15 Header Pins
+      const headerMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+      const pinMetalMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.85, roughness: 0.25 });
+
+      const leftBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+      leftBar.position.set(-1.32, boardH / 2 + 0.08, 0);
+      group.add(leftBar);
+
+      const rightBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+      rightBar.position.set(1.32, boardH / 2 + 0.08, 0);
+      group.add(rightBar);
+
+      for (let i = 0; i < 15; i++) {
+        const pz = (i - 7) * PIN_PITCH;
+        for (const side of [-1, 1]) {
+          const px = side * 1.32;
+          const pin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.36, 0.06), pinMetalMat);
+          pin.position.set(px, boardH / 2 + 0.22, pz);
+          group.add(pin);
+
+          if (side === 1) {
+            const wPos = new THREE.Vector3(MCU_X + px, MCU_Y + boardH / 2 + 0.34, pz);
+            if (i === 0) pinWorldPos['D0'] = wPos;
+            if (i === 1) pinWorldPos['D1'] = wPos;
+            if (i === 2) pinWorldPos['D2'] = wPos;
+            if (i === 5) pinWorldPos['3V3'] = wPos;
+            if (i === 6) pinWorldPos['GND'] = wPos;
+            if (i === 7) pinWorldPos['D5'] = wPos;
+            if (i === 8) pinWorldPos['D6'] = wPos;
+            if (i === 9) pinWorldPos['D7'] = wPos;
+          }
+        }
+      }
+
+      // Highlight Rings & Pin Labels
+      const pinRings = {};
+      const pinLabels = {};
+      const ringGeo = new THREE.RingGeometry(0.13, 0.22, 24);
+      const pinMeta = {
+        'D0':  { hex: 0x0891b2, bg: '#0e7490', text: 'D0 BUZZ',  dx: -0.95, dy: 0.56, dz: -0.25 },
+        'D1':  { hex: 0x16a34a, bg: '#15803d', text: 'D1 SCL',   dx: -0.95, dy: 0.52, dz:  0.00 },
+        'D2':  { hex: 0x2563eb, bg: '#1d4ed8', text: 'D2 SDA',   dx: -0.95, dy: 0.48, dz:  0.25 },
+        '3V3': { hex: 0xdc2626, bg: '#dc2626', text: '3V3',      dx: -0.82, dy: 0.52, dz: -0.10 },
+        'GND': { hex: 0x0f172a, bg: '#0f172a', text: 'GND',      dx: -0.82, dy: 0.48, dz:  0.08 },
+        'D5':  { hex: 0xea580c, bg: '#c2410c', text: 'D5 DHT',   dx: -0.95, dy: 0.54, dz:  0.14 },
+        'D6':  { hex: 0xe11d48, bg: '#be123c', text: 'D6 RED',   dx: -0.95, dy: 0.52, dz:  0.18 },
+        'D7':  { hex: 0x059669, bg: '#047857', text: 'D7 GRN',   dx: -0.95, dy: 0.50, dz:  0.24 }
+      };
+
+      for (const [key, m] of Object.entries(pinMeta)) {
+        const ring = new THREE.Mesh(
+          ringGeo,
+          new THREE.MeshBasicMaterial({ color: m.hex, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pinWorldPos[key].x, MCU_Y + boardH / 2 + 0.18, pinWorldPos[key].z);
+        ring.visible = false;
+        scene.add(ring);
+        pinRings[key] = ring;
+
+        const lbl = makeLabelSprite(m.text, m.bg, '#ffffff', 0.56);
+        lbl.position.set(pinWorldPos[key].x + m.dx, pinWorldPos[key].y + m.dy, pinWorldPos[key].z + m.dz);
+        lbl.userData.isPinLabel = true;
+        scene.add(lbl);
+        pinLabels[key] = lbl;
+      }
+
+      scene.add(group);
+      return { group, pinRings, pinLabels };
+    }
+
+    const mcuObj = buildNodeMCU();
+
+    // =========================================================================
+    // 3. SHARED 400-POINT BREADBOARD (Used in BOTH Mode 3.1 & Mode 3.2!)
+    // =========================================================================
+    const BB_X = 0.95;
+    const BB_H = 0.72;
+    const BB_PITCH = 0.26;
+    const BB_ROWS = 30;
+    const BB_W = 4.6;
+    const BB_L = 8.4;
+
+    const COL_OFFSETS = {
+      a: -1.30, b: -1.04, c: -0.78, d: -0.52, e: -0.26,
+      f:  0.26, g:  0.52, h:  0.78, i:  1.04, j:  1.30
+    };
+
+    function holePos(col, row) {
+      return new THREE.Vector3(BB_X + COL_OFFSETS[col], BB_H, (row - 15.5) * BB_PITCH);
+    }
+
+    function railPos(side, polarity, row) {
+      let rx = 0;
+      if (side === 'L') rx = polarity === '+' ? -1.93 : -1.73;
+      else rx = polarity === '+' ? 1.73 : 1.93;
+      return new THREE.Vector3(BB_X + rx, BB_H, (row - 15.5) * BB_PITCH);
+    }
+
+    const rowTraceMeshes = {};
+    const railTraceMeshes = {};
+
+    function buildBreadboard() {
+      const group = new THREE.Group();
+
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1860;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fafaf8';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+      const toPxX = (relX) => ((relX + BB_W / 2) / BB_W) * c.width;
+      const toPxY = (relZ) => ((relZ + BB_L / 2) / BB_L) * c.height;
+
+      // Power rail colored stripes
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(-2.07), 78); ctx.lineTo(toPxX(-2.07), c.height - 78); ctx.stroke();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(-1.60), 78); ctx.lineTo(toPxX(-1.60), c.height - 78); ctx.stroke();
+
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(1.60), 78); ctx.lineTo(toPxX(1.60), c.height - 78); ctx.stroke();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(2.07), 78); ctx.lineTo(toPxX(2.07), c.height - 78); ctx.stroke();
+
+      // + / - indicators
+      ctx.font = '700 30px "Google Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#dc2626';
+      ctx.fillText('+', toPxX(-1.93), 42); ctx.fillText('+', toPxX(1.73), 42);
+      ctx.fillText('+', toPxX(-1.93), c.height - 38); ctx.fillText('+', toPxX(1.73), c.height - 38);
+      ctx.fillStyle = '#2563eb';
+      ctx.fillText('-', toPxX(-1.73), 42); ctx.fillText('-', toPxX(1.93), 42);
+      ctx.fillText('-', toPxX(-1.73), c.height - 38); ctx.fillText('-', toPxX(1.93), c.height - 38);
+
+      // Center trench
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fillRect(toPxX(-0.13), 36, toPxX(0.13) - toPxX(-0.13), c.height - 72);
+
+      // Column headers
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 28px "Google Sans", sans-serif';
+      for (const [col, ox] of Object.entries(COL_OFFSETS)) {
+        const px = toPxX(ox);
+        ctx.fillText(col, px, 38);
+        ctx.fillText(col, px, c.height - 34);
+      }
+
+      // Row numbers (highlight active lab rows)
+      const labRows = new Set([2, 5, 10, 11, 12, 16, 20, 22, 24, 28, 30]);
+      const showRows = new Set([1, 2, 5, 10, 11, 12, 15, 16, 20, 22, 24, 28, 30]);
+      for (let r = 1; r <= BB_ROWS; r++) {
+        const py = toPxY((r - 15.5) * BB_PITCH);
+        if (showRows.has(r)) {
+          const hi = labRows.has(r);
+          ctx.fillStyle = hi ? '#0284c7' : '#64748b';
+          ctx.font = hi ? '700 27px "Google Sans", sans-serif' : '600 22px "Google Sans", sans-serif';
+          ctx.fillText(String(r), toPxX(-1.46), py);
+          ctx.fillText(String(r), toPxX(1.46), py);
+        }
+      }
+
+      // Breadboard Holes (Rows 1–30, Rail Holes 2–30)
+      for (let r = 1; r <= BB_ROWS; r++) {
+        const py = toPxY((r - 15.5) * BB_PITCH);
+        for (const ox of Object.values(COL_OFFSETS)) {
+          const px = toPxX(ox);
+          ctx.fillStyle = '#334155'; ctx.fillRect(px - 10, py - 10, 20, 20);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 6, py - 6, 12, 12);
+        }
+        if (r >= 2 && r <= 30) {
+          for (const rx of [-1.93, -1.73, 1.73, 1.93]) {
+            const px = toPxX(rx);
+            ctx.fillStyle = '#475569'; ctx.fillRect(px - 9, py - 9, 18, 18);
+          }
+        }
+      }
+
+      const bbTex = new THREE.CanvasTexture(c);
+      bbTex.colorSpace = THREE.SRGBColorSpace;
+      bbTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+      const sideMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f0, roughness: 0.65 });
+      const topMat = new THREE.MeshStandardMaterial({ map: bbTex, roughness: 0.55 });
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(BB_W, BB_H, BB_L),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+      );
+      body.position.set(BB_X, BB_H / 2, 0);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      group.add(body);
+
+      // Internal Row Highlight Bars (a-e)
+      const rowColors = {
+        2: 0x0891b2, 5: 0x334155,
+        10: 0xea580c, 11: 0xef4444, 12: 0x334155,
+        16: 0xe11d48, 20: 0xf43f5e, 22: 0x334155,
+        24: 0x059669, 28: 0x10b981, 30: 0x334155
+      };
+      for (const [rStr, colHex] of Object.entries(rowColors)) {
+        const r = Number(rStr);
+        const bar = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.34, 0.22),
+          new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 0.36, side: THREE.DoubleSide })
+        );
+        bar.rotation.x = -Math.PI / 2;
+        bar.position.set(BB_X - 0.78, BB_H + 0.008, (r - 15.5) * BB_PITCH);
+        bar.visible = false;
+        group.add(bar);
+        rowTraceMeshes[r] = bar;
+      }
+
+      // Power Rail Highlight Strips
+      const railDefs = {
+        'L+': { rx: -1.93, col: 0xef4444 },
+        'L-': { rx: -1.73, col: 0x2563eb }
+      };
+      for (const [k, rd] of Object.entries(railDefs)) {
+        const strip = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.18, 7.6),
+          new THREE.MeshBasicMaterial({ color: rd.col, transparent: true, opacity: 0.32, side: THREE.DoubleSide })
+        );
+        strip.rotation.x = -Math.PI / 2;
+        strip.position.set(BB_X + rd.rx, BB_H + 0.009, 0.13);
+        strip.visible = false;
+        group.add(strip);
+        railTraceMeshes[k] = strip;
+      }
+
+      scene.add(group);
+      return group;
+    }
+
+    const breadboardGroup = buildBreadboard();
+
+    // =========================================================================
+    // 4. PROCEDURAL 3D COMPONENT BUILDERS
+    // =========================================================================
+
+    // 4A. Jumper Wire with Dupont Connectors
+    function createJumperWire(startPt, endPt, midCtrlPts, wireHex, labelText, labelBg, startIsBreadboard = false, endIsBreadboard = true) {
+      const g = new THREE.Group();
+      const dupontMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+      const wireMat = new THREE.MeshStandardMaterial({ color: wireHex, roughness: 0.36, metalness: 0.05 });
+
+      const addEnd = (pt, isBB) => {
+        const h = new THREE.Mesh(new THREE.BoxGeometry(0.145, isBB ? 0.34 : 0.36, 0.145), dupontMat);
+        h.position.set(pt.x, pt.y + (isBB ? 0.20 : 0.10), pt.z);
+        h.castShadow = true;
+        g.add(h);
+
+        if (isBB) {
+          const tip = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.024, 0.024, 0.16, 8),
+            new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.2 })
+          );
+          tip.position.set(pt.x, pt.y + 0.02, pt.z);
+          g.add(tip);
+
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.072, 0.128, 18),
+            new THREE.MeshBasicMaterial({ color: wireHex, side: THREE.DoubleSide })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(pt.x, pt.y + 0.014, pt.z);
+          g.add(ring);
+        }
+      };
+
+      addEnd(startPt, startIsBreadboard);
+      addEnd(endPt, endIsBreadboard);
+
+      const pts = [
+        new THREE.Vector3(startPt.x, startPt.y + (startIsBreadboard ? 0.36 : 0.26), startPt.z),
+        ...midCtrlPts,
+        new THREE.Vector3(endPt.x, endPt.y + (endIsBreadboard ? 0.36 : 0.26), endPt.z)
+      ];
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 44, 0.050, 12, false), wireMat);
+      tube.castShadow = true;
+      g.add(tube);
+
+      if (labelText) {
+        const midPt = curve.getPoint(0.5);
+        const lbl = makeLabelSprite(labelText, labelBg, '#ffffff', 0.56);
+        lbl.position.set(midPt.x, midPt.y + 0.34, midPt.z);
+        g.add(lbl);
+      }
+      return g;
+    }
+
+    // 4B. Axial Resistor (4 realistic color bands: 330 Ω = Orange-Orange-Brown-Gold)
+    function createResistor(col, rowA, rowB, bandHexes, labelText, labelColor) {
+      const g = new THREE.Group();
+      const p1 = holePos(col, rowA);
+      const p2 = holePos(col, rowB);
+      const midZ = (p1.z + p2.z) / 2;
+      const bodyY = BB_H + 0.38;
+
+      const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.88, roughness: 0.22 });
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(p1.x, BB_H - 0.05, p1.z),
+        new THREE.Vector3(p1.x, bodyY, p1.z),
+        new THREE.Vector3(p1.x, bodyY, p2.z),
+        new THREE.Vector3(p2.x, BB_H - 0.05, p2.z)
+      ], false, 'catmullrom', 0.08);
+      const leadMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.026, 8, false), leadMat);
+      leadMesh.castShadow = true;
+      g.add(leadMesh);
+
+      const bodyLen = Math.abs(p2.z - p1.z) * 0.64;
+      const bodyGeo = new THREE.CylinderGeometry(0.105, 0.105, bodyLen, 20);
+      bodyGeo.rotateX(Math.PI / 2);
+      const body = new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ color: 0xe6cfa3, roughness: 0.52 }));
+      body.position.set(p1.x, bodyY, midZ);
+      body.castShadow = true;
+      g.add(body);
+
+      const bandPos = [-0.28, -0.11, 0.06, 0.26];
+      bandHexes.forEach((hex, idx) => {
+        const bGeo = new THREE.CylinderGeometry(0.111, 0.111, bodyLen * 0.11, 20);
+        bGeo.rotateX(Math.PI / 2);
+        const bMesh = new THREE.Mesh(bGeo, new THREE.MeshStandardMaterial({
+          color: hex, roughness: 0.35, metalness: idx === 3 ? 0.65 : 0.05
+        }));
+        bMesh.position.set(p1.x, bodyY, midZ + bandPos[idx] * bodyLen);
+        g.add(bMesh);
+      });
+
+      for (const pt of [p1, p2]) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.064, 0.112, 16),
+          new THREE.MeshBasicMaterial({ color: labelColor, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pt.x, BB_H + 0.012, pt.z);
+        g.add(ring);
+      }
+
+      const lbl = makeLabelSprite(labelText, labelColor, '#ffffff', 0.58);
+      lbl.position.set(p1.x + 0.65, bodyY + 0.44, midZ);
+      g.add(lbl);
+      return g;
+    }
+
+    // 4C. DHT11 3-Pin Sensor Module (Plugged at e10=DATA, e11=VCC, e12=GND, body extends right over f-j)
+    function createDHT11Module() {
+      const g = new THREE.Group();
+      const pData = holePos('e', 10);
+      const pVcc  = holePos('e', 11);
+      const pGnd  = holePos('e', 12);
+      const midZ  = pVcc.z;
+
+      // 3 Vertical Header Pins into Breadboard e10, e11, e12
+      const pinMetal = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.88, roughness: 0.22 });
+      const pinColors = [0xea580c, 0xdc2626, 0x1e293b];
+      [pData, pVcc, pGnd].forEach((pt, idx) => {
+        const pin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.36, 0.05), pinMetal);
+        pin.position.set(pt.x, BB_H + 0.14, pt.z);
+        g.add(pin);
+
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.068, 0.12, 16),
+          new THREE.MeshBasicMaterial({ color: pinColors[idx], side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pt.x, BB_H + 0.014, pt.z);
+        g.add(ring);
+      });
+
+      // Black header plastic strip over e10-e12
+      const hdr = new THREE.Mesh(
+        new THREE.BoxGeometry(0.18, 0.14, 0.78),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
+      );
+      hdr.position.set(pVcc.x, BB_H + 0.22, midZ);
+      g.add(hdr);
+
+      // Module PCB Texture (shows DATA / VCC / GND silkscreen clearly on left edge)
+      const pc = document.createElement('canvas');
+      pc.width = 512; pc.height = 384;
+      const pctx = pc.getContext('2d');
+      pctx.fillStyle = '#0f294d';
+      pctx.fillRect(0, 0, 512, 384);
+      pctx.strokeStyle = '#38bdf8';
+      pctx.lineWidth = 6;
+      pctx.strokeRect(8, 8, 496, 368);
+
+      // Pin Labels on left edge (top->bottom = row 10->12 = DATA, VCC, GND)
+      pctx.font = '700 32px "Google Sans", sans-serif';
+      pctx.textAlign = 'left';
+      pctx.textBaseline = 'middle';
+      pctx.fillStyle = '#fdba74'; pctx.fillText('DATA', 24, 98);
+      pctx.fillStyle = '#fca5a5'; pctx.fillText('VCC',  24, 192);
+      pctx.fillStyle = '#cbd5e1'; pctx.fillText('GND',  24, 286);
+
+      // Pull-up SMD & Title
+      pctx.fillStyle = '#93c5fd';
+      pctx.font = '700 24px "Google Sans", sans-serif';
+      pctx.fillText('DHT11', 280, 344);
+
+      const pcbTex = new THREE.CanvasTexture(pc);
+      pcbTex.colorSpace = THREE.SRGBColorSpace;
+
+      const pcbW = 1.65, pcbH = 0.11, pcbL = 1.12;
+      const pcbX = pVcc.x + pcbW / 2 - 0.10;
+      const pcbY = BB_H + 0.34;
+      const sideMat = new THREE.MeshStandardMaterial({ color: 0x0b1f3a, roughness: 0.5 });
+      const topMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.42 });
+      const pcb = new THREE.Mesh(
+        new THREE.BoxGeometry(pcbW, pcbH, pcbL),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+      );
+      pcb.position.set(pcbX, pcbY, midZ);
+      pcb.castShadow = true;
+      pcb.receiveShadow = true;
+      g.add(pcb);
+
+      // Iconic Sky-Blue Gridded DHT11 Plastic Housing
+      const gc = document.createElement('canvas');
+      gc.width = 256; gc.height = 256;
+      const gctx = gc.getContext('2d');
+      gctx.fillStyle = '#0ea5e9';
+      gctx.fillRect(0, 0, 256, 256);
+      gctx.strokeStyle = '#0284c7';
+      gctx.lineWidth = 10;
+      gctx.strokeRect(5, 5, 246, 246);
+      // Ventilation Grid Slots
+      gctx.fillStyle = '#0c4a6e';
+      for (let r = 0; r < 4; r++) {
+        for (let c2 = 0; c2 < 3; c2++) {
+          gctx.beginPath();
+          gctx.roundRect(26 + c2 * 72, 24 + r * 54, 58, 38, 6);
+          gctx.fill();
+        }
+      }
+      const gridTex = new THREE.CanvasTexture(gc);
+      gridTex.colorSpace = THREE.SRGBColorSpace;
+
+      const cageSide = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.38 });
+      const cageTop  = new THREE.MeshStandardMaterial({ map: gridTex, roughness: 0.35 });
+      const cage = new THREE.Mesh(
+        new THREE.BoxGeometry(0.98, 0.44, 0.86),
+        [cageSide, cageSide, cageTop, cageSide, cageSide, cageSide]
+      );
+      cage.position.set(pcbX + 0.26, pcbY + pcbH / 2 + 0.22, midZ);
+      cage.castShadow = true;
+      g.add(cage);
+
+      // Tiny Power Indicator LED + SMD resistor on PCB
+      const smd = new THREE.Mesh(
+        new THREE.BoxGeometry(0.14, 0.05, 0.08),
+        new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 })
+      );
+      smd.position.set(pcbX - 0.34, pcbY + pcbH / 2 + 0.025, midZ - 0.34);
+      g.add(smd);
+
+      const pwrLed = new THREE.Mesh(
+        new THREE.BoxGeometry(0.10, 0.05, 0.07),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.7 })
+      );
+      pwrLed.position.set(pcbX - 0.34, pcbY + pcbH / 2 + 0.025, midZ + 0.34);
+      g.add(pwrLed);
+
+      const badge = makeLabelSprite('DHT11 (e10-e12)', '#0284c7', '#ffffff', 0.64);
+      badge.position.set(pcbX + 0.30, pcbY + 0.96, midZ);
+      g.add(badge);
+
+      return { group: g };
+    }
+
+    // 4D. 5mm Through-Hole LED with realistic long Anode (+), flat Cathode (-), glow & PointLight
+    function createLED(col, rowAnode, rowCathode, baseHex, emissiveHex, labelText, labelBg) {
+      const g = new THREE.Group();
+      const pA = holePos(col, rowAnode);
+      const pK = holePos(col, rowCathode);
+      const midZ = (pA.z + pK.z) / 2;
+      const baseY = BB_H + 0.36;
+
+      // Two metallic leads (Anode slightly bent to show long leg, Cathode straight)
+      const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.9, roughness: 0.2 });
+      const legA = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 8), leadMat);
+      legA.position.set(pA.x, BB_H + 0.18, pA.z);
+      g.add(legA);
+
+      const legK = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 8), leadMat);
+      legK.position.set(pK.x, BB_H + 0.18, pK.z);
+      g.add(legK);
+
+      // Connect leads into LED base
+      const leadBridge = new THREE.Mesh(
+        new THREE.BoxGeometry(0.04, 0.04, Math.abs(pK.z - pA.z)),
+        leadMat
+      );
+      leadBridge.position.set(pA.x, baseY - 0.02, midZ);
+      g.add(leadBridge);
+
+      // Polarity rings on breadboard (+ colored, - dark)
+      const rA = new THREE.Mesh(
+        new THREE.RingGeometry(0.068, 0.118, 16),
+        new THREE.MeshBasicMaterial({ color: baseHex, side: THREE.DoubleSide })
+      );
+      rA.rotation.x = -Math.PI / 2;
+      rA.position.set(pA.x, BB_H + 0.014, pA.z);
+      g.add(rA);
+
+      const rK = new THREE.Mesh(
+        new THREE.RingGeometry(0.068, 0.118, 16),
+        new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide })
+      );
+      rK.rotation.x = -Math.PI / 2;
+      rK.position.set(pK.x, BB_H + 0.014, pK.z);
+      g.add(rK);
+
+      // LED Translucent Body (Rim + Cylinder + Dome)
+      const ledMat = new THREE.MeshStandardMaterial({
+        color: baseHex,
+        emissive: emissiveHex,
+        emissiveIntensity: 0.18,
+        roughness: 0.18,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.88
+      });
+
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.07, 20), ledMat);
+      rim.position.set(pA.x, baseY + 0.035, midZ);
+      rim.castShadow = true;
+      g.add(rim);
+
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.26, 20), ledMat);
+      shaft.position.set(pA.x, baseY + 0.20, midZ);
+      shaft.castShadow = true;
+      g.add(shaft);
+
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.175, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), ledMat);
+      dome.position.set(pA.x, baseY + 0.33, midZ);
+      g.add(dome);
+
+      // Soft PointLight + Glow Halo Sprite when lit
+      const ptLight = new THREE.PointLight(emissiveHex, 0, 3.2, 2);
+      ptLight.position.set(pA.x, baseY + 0.55, midZ);
+      g.add(ptLight);
+
+      // Radial glow sprite
+      const hc = document.createElement('canvas');
+      hc.width = 128; hc.height = 128;
+      const hctx = hc.getContext('2d');
+      const grad = hctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+      const colCss = '#' + emissiveHex.toString(16).padStart(6, '0');
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.28, colCss);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      hctx.fillStyle = grad;
+      hctx.fillRect(0, 0, 128, 128);
+      const haloTex = new THREE.CanvasTexture(hc);
+      const haloMat = new THREE.SpriteMaterial({
+        map: haloTex,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        opacity: 0
+      });
+      const halo = new THREE.Sprite(haloMat);
+      halo.position.set(pA.x, baseY + 0.34, midZ);
+      halo.scale.set(1.25, 1.25, 1);
+      g.add(halo);
+
+      const lbl = makeLabelSprite(labelText, labelBg, '#ffffff', 0.58);
+      lbl.position.set(pA.x - 0.10, baseY + 0.92, midZ);
+      g.add(lbl);
+
+      function setLit(isOn) {
+        ledMat.emissiveIntensity = isOn ? 2.4 : 0.12;
+        ptLight.intensity = isOn ? 2.6 : 0;
+        haloMat.opacity = isOn ? 0.85 : 0;
+      }
+
+      return { group: g, setLit };
+    }
+
+    // 4E. 2-Pin Active Buzzer (12mm black cylinder at d2 (+) and d5 (-)) with animated sound waves
+    function createActiveBuzzer(col, rowPlus, rowMinus) {
+      const g = new THREE.Group();
+      const pP = holePos(col, rowPlus);
+      const pM = holePos(col, rowMinus);
+      const midZ = (pP.z + pM.z) / 2;
+
+      const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.9, roughness: 0.2 });
+      for (const [pt, ringHex] of [[pP, 0x0891b2], [pM, 0x0f172a]]) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.26, 8), leadMat);
+        leg.position.set(pt.x, BB_H + 0.08, pt.z);
+        g.add(leg);
+
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.072, 0.128, 16),
+          new THREE.MeshBasicMaterial({ color: ringHex, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pt.x, BB_H + 0.014, pt.z);
+        g.add(ring);
+      }
+
+      // Top Cap Canvas with '+' polarity mark on rowPlus (-Z) side & acoustic hole
+      const bc = document.createElement('canvas');
+      bc.width = 256; bc.height = 256;
+      const bctx = bc.getContext('2d');
+      bctx.fillStyle = '#18181b';
+      bctx.fillRect(0, 0, 256, 256);
+
+      // Subtle rim ring
+      bctx.strokeStyle = '#3f3f46';
+      bctx.lineWidth = 10;
+      bctx.beginPath(); bctx.arc(128, 128, 118, 0, Math.PI * 2); bctx.stroke();
+
+      // White + marker towards top (-Z = d2)
+      bctx.fillStyle = '#f8fafc';
+      bctx.font = '700 48px "Google Sans", sans-serif';
+      bctx.textAlign = 'center';
+      bctx.textBaseline = 'middle';
+      bctx.fillText('+', 128, 52);
+
+      // Small '-' marker towards bottom (+Z = d5)
+      bctx.fillStyle = '#94a3b8';
+      bctx.font = '700 38px "Google Sans", sans-serif';
+      bctx.fillText('-', 128, 206);
+
+      // Acoustic hole in center
+      bctx.fillStyle = '#09090b';
+      bctx.beginPath(); bctx.arc(128, 128, 30, 0, Math.PI * 2); bctx.fill();
+      bctx.strokeStyle = '#52525b';
+      bctx.lineWidth = 4;
+      bctx.stroke();
+
+      const topTex = new THREE.CanvasTexture(bc);
+      topTex.colorSpace = THREE.SRGBColorSpace;
+
+      const cylH = 0.62;
+      const bodySide = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.36, metalness: 0.15 });
+      const bodyTop  = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.35 });
+      const cyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.43, 0.43, cylH, 32),
+        [bodySide, bodyTop, bodySide]
+      );
+      cyl.position.set(pP.x, BB_H + 0.16 + cylH / 2, midZ);
+      cyl.castShadow = true;
+      g.add(cyl);
+
+      // 3 Animated Sound-Wave Rings above the buzzer
+      const waves = [];
+      for (let i = 0; i < 3; i++) {
+        const wMat = new THREE.MeshBasicMaterial({
+          color: 0xf59e0b,
+          transparent: true,
+          opacity: 0,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        const wRing = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.26, 28), wMat);
+        wRing.rotation.x = -Math.PI / 2;
+        wRing.position.set(pP.x, BB_H + 0.16 + cylH + 0.12, midZ);
+        wRing.visible = false;
+        g.add(wRing);
+        waves.push({ mesh: wRing, mat: wMat, phase: i / 3 });
+      }
+
+      const lbl = makeLabelSprite('Buzzer (+d2/-d5)', '#0e7490', '#ffffff', 0.62);
+      lbl.position.set(pP.x + 0.55, BB_H + 1.32, midZ);
+      g.add(lbl);
+
+      function updateBuzz(isBeeping, nowMs) {
+        waves.forEach((w) => {
+          if (!isBeeping) {
+            w.mesh.visible = false;
+            return;
+          }
+          w.mesh.visible = true;
+          const p = ((nowMs * 0.004) + w.phase) % 1;
+          const sc = 0.7 + p * 2.4;
+          w.mesh.scale.set(sc, sc, 1);
+          w.mesh.position.y = BB_H + 0.16 + cylH + 0.08 + p * 0.85;
+          w.mat.opacity = (1 - p) * 0.85;
+        });
+      }
+
+      return { group: g, updateBuzz };
+    }
+
+    // 4F. OLED SSD1306 128x64 I2C Module with LIVE Re-drawable Canvas Screen!
+    function createOLEDModule(posX, posZ) {
+      const g = new THREE.Group();
+      const yBase = 0.42;
+      g.position.set(posX, yBase, posZ);
+
+      const pcbW = 2.65;
+      const pcbL = 2.75;
+      const pcbH = 0.14;
+
+      const pc = document.createElement('canvas');
+      pc.width = 512; pc.height = 512;
+      const pctx = pc.getContext('2d');
+      pctx.fillStyle = '#153b73';
+      pctx.fillRect(0, 0, 512, 512);
+
+      // Mounting holes
+      for (const [mx, my] of [[36, 36], [476, 36], [36, 476], [476, 476]]) {
+        pctx.fillStyle = '#e5b84b';
+        pctx.beginPath(); pctx.arc(mx, my, 18, 0, Math.PI * 2); pctx.fill();
+        pctx.fillStyle = '#0f172a';
+        pctx.beginPath(); pctx.arc(mx, my, 10, 0, Math.PI * 2); pctx.fill();
+      }
+
+      const pNames = ['GND', 'VCC', 'SCL', 'SDA'];
+      const pCols = ['#cbd5e1', '#fca5a5', '#86efac', '#93c5fd'];
+      pctx.font = '700 24px "Google Sans", sans-serif';
+      pctx.textAlign = 'center';
+      pNames.forEach((n, i) => {
+        pctx.fillStyle = pCols[i];
+        pctx.fillText(n, 148 + i * 72, 84);
+      });
+
+      pctx.fillStyle = '#93c5fd';
+      pctx.font = '700 20px "Google Sans", sans-serif';
+      pctx.fillText('0.96" OLED I2C 128x64', 256, 482);
+
+      const pcbTex = new THREE.CanvasTexture(pc);
+      pcbTex.colorSpace = THREE.SRGBColorSpace;
+      const sideMat = new THREE.MeshStandardMaterial({ color: 0x0f2d59, roughness: 0.5 });
+      const topMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.4 });
+      const pcb = new THREE.Mesh(
+        new THREE.BoxGeometry(pcbW, pcbH, pcbL),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+      );
+      pcb.castShadow = true;
+      pcb.receiveShadow = true;
+      g.add(pcb);
+
+      // Standoffs
+      const footMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+      for (const sx of [-1.1, 1.1]) {
+        for (const sz of [-1.15, 1.15]) {
+          const f = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, yBase - pcbH / 2, 10), footMat);
+          f.position.set(sx, -yBase / 2, sz);
+          g.add(f);
+        }
+      }
+
+      // Dynamic OLED Glass Canvas
+      const sc = document.createElement('canvas');
+      sc.width = 512; sc.height = 320;
+      const sctx = sc.getContext('2d');
+      const scrTex = new THREE.CanvasTexture(sc);
+      scrTex.colorSpace = THREE.SRGBColorSpace;
+
+      const scrMat = new THREE.MeshStandardMaterial({
+        map: scrTex,
+        emissiveMap: scrTex,
+        emissive: new THREE.Color(0xffffff),
+        emissiveIntensity: 0.78,
+        roughness: 0.16,
+        metalness: 0.1
+      });
+
+      const darkSide = new THREE.MeshStandardMaterial({ color: 0x0f172a });
+      const glass = new THREE.Mesh(
+        new THREE.BoxGeometry(2.38, 0.10, 1.56),
+        [darkSide, darkSide, scrMat, darkSide, darkSide, darkSide]
+      );
+      glass.position.set(0, pcbH / 2 + 0.05, 0.22);
+      glass.castShadow = true;
+      g.add(glass);
+
+      // 4 Male Header Pins along top edge (GND, VCC, SCL, SDA)
+      const pinOffsetsX = [-0.57, -0.19, 0.19, 0.57];
+      const pinZ = -1.10;
+      const pinBar = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.14, 0.20), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+      pinBar.position.set(0, pcbH / 2 + 0.07, pinZ);
+      g.add(pinBar);
+
+      const pinMetal = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.85, roughness: 0.25 });
+      const pins = {};
+      pNames.forEach((name, idx) => {
+        const px = pinOffsetsX[idx];
+        const pin = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.34, 0.055), pinMetal);
+        pin.position.set(px, pcbH / 2 + 0.21, pinZ);
+        g.add(pin);
+        pins[name] = new THREE.Vector3(posX + px, yBase + pcbH / 2 + 0.32, posZ + pinZ);
+      });
+
+      const badge = makeLabelSprite('OLED SSD1306 (0x3C)', '#0284c7', '#ffffff', 0.68);
+      badge.position.set(0, 1.15, 0.65);
+      g.add(badge);
+
+      function updateScreen({ powered, labVer, valid, tempC, rhPct, stateStr, cmdMode }) {
+        sctx.fillStyle = '#050811';
+        sctx.fillRect(0, 0, 512, 320);
+        sctx.strokeStyle = '#1e293b';
+        sctx.lineWidth = 10;
+        sctx.strokeRect(5, 5, 502, 310);
+
+        if (!powered) {
+          sctx.fillStyle = '#334155';
+          sctx.font = '700 24px "Google Sans", sans-serif';
+          sctx.fillText('OLED STANDBY', 162, 166);
+          scrMat.emissiveIntensity = 0.15;
+          scrTex.needsUpdate = true;
+          return;
+        }
+
+        scrMat.emissiveIntensity = 0.82;
+        // Yellow top zone (classic dual-color SSD1306 look)
+        sctx.fillStyle = '#fde047';
+        sctx.font = '700 28px "Google Sans", sans-serif';
+        sctx.fillText(labVer === '52' ? 'IoMT ENVIRONMENT' : 'IoMT MONITOR DEMO', 24, 46);
+        sctx.strokeStyle = '#fde047';
+        sctx.lineWidth = 3;
+        sctx.beginPath(); sctx.moveTo(22, 62); sctx.lineTo(490, 62); sctx.stroke();
+
+        // Cyan main zone
+        sctx.fillStyle = '#38bdf8';
+        sctx.font = '700 29px "Google Sans", sans-serif';
+        if (valid) {
+          if (labVer === '52') {
+            sctx.fillText(`Temp: ${tempC.toFixed(1)} C`, 24, 114);
+            sctx.fillText(`RH:   ${rhPct.toFixed(1)} %`, 24, 162);
+          } else {
+            sctx.fillText(`T: ${tempC.toFixed(1)} C`, 24, 112);
+            sctx.fillText(`RH: ${rhPct.toFixed(1)} %`, 24, 158);
+          }
+        } else {
+          sctx.fillStyle = '#f87171';
+          sctx.fillText('DATA UNAVAILABLE', 24, 126);
+        }
+
+        const isErr = !valid;
+        const isAlrt = valid && stateStr !== 'NORMAL';
+        sctx.fillStyle = isErr ? '#fbbf24' : (isAlrt ? '#f87171' : '#4ade80');
+        sctx.font = '700 28px "Google Sans", sans-serif';
+        if (labVer === '52') {
+          const s52 = isErr ? 'ERROR' : (isAlrt ? 'ALERT' : 'NORMAL');
+          sctx.fillText(`Status ${s52}`, 24, 224);
+          sctx.fillStyle = '#7dd3fc';
+          sctx.font = '600 21px "Google Sans", sans-serif';
+          sctx.fillText('TRAINING / DEMO ONLY', 24, 286);
+        } else {
+          sctx.fillText(stateStr, 24, 222);
+          sctx.fillStyle = '#7dd3fc';
+          sctx.font = '600 24px "Google Sans", sans-serif';
+          sctx.fillText(`Mode: ${cmdMode}`, 24, 284);
+        }
+
+        scrTex.needsUpdate = true;
+      }
+
+      return { group: g, pins, updateScreen };
+    }
+
+    // =========================================================================
+    // 5. BUILD CIRCUIT SCENES (m31 & m32 — Continuous Breadboard Layout!)
+    // =========================================================================
+    const modeGroups = {
+      m31: new THREE.Group(),
+      m32: new THREE.Group()
+    };
+    const modeStepObjects = { m31: {}, m32: {} };
+    Object.values(modeGroups).forEach(g => { g.visible = false; scene.add(g); });
+
+    // Helper: Build shared Step 1-3 foundation (Power Rails + DHT11 Module + D5 DATA)
+    function buildDHT11Foundation(parentGroup) {
+      const railsG = new THREE.Group();
+      // NodeMCU 3V3 -> L+ row 11 (Red)
+      const rLp11 = railPos('L', '+', 11);
+      const rLm12 = railPos('L', '-', 12);
+      railsG.add(createJumperWire(
+        pinWorldPos['3V3'], rLp11,
+        [new THREE.Vector3(-2.1, 1.85, pinWorldPos['3V3'].z - 0.15), new THREE.Vector3(-1.3, 1.75, rLp11.z)],
+        0xdc2626, '3V3 → รางแดง (+)', '#dc2626', false, true
+      ));
+      // NodeMCU GND -> L- row 12 (Black)
+      railsG.add(createJumperWire(
+        pinWorldPos['GND'], rLm12,
+        [new THREE.Vector3(-2.0, 1.55, pinWorldPos['GND'].z + 0.1), new THREE.Vector3(-1.1, 1.50, rLm12.z)],
+        0x1e293b, 'GND → รางน้ำเงิน (-)', '#0f172a', false, true
+      ));
+      parentGroup.add(railsG);
+
+      const dhtPwrG = new THREE.Group();
+      const dhtMod = createDHT11Module();
+      dhtPwrG.add(dhtMod.group);
+      // L+ row 11 -> a11 (Red)
+      const rLp11b = railPos('L', '+', 13);
+      dhtPwrG.add(createJumperWire(
+        railPos('L', '+', 9), holePos('a', 11),
+        [new THREE.Vector3(BB_X - 1.62, 1.48, holePos('a', 10).z)],
+        0xdc2626, null, '#dc2626', true, true
+      ));
+      // L- row 13 -> a12 (Black)
+      dhtPwrG.add(createJumperWire(
+        railPos('L', '-', 14), holePos('a', 12),
+        [new THREE.Vector3(BB_X - 1.52, 1.38, holePos('a', 13).z)],
+        0x1e293b, null, '#0f172a', true, true
+      ));
+      parentGroup.add(dhtPwrG);
+
+      const dhtDataG = new THREE.Group();
+      // NodeMCU D5 -> a10 (Orange)
+      dhtDataG.add(createJumperWire(
+        pinWorldPos['D5'], holePos('a', 10),
+        [new THREE.Vector3(-2.15, 2.15, -0.7), new THREE.Vector3(-1.1, 2.05, holePos('a', 10).z)],
+        0xea580c, 'D5 → DATA (a10)', '#c2410c', false, true
+      ));
+      parentGroup.add(dhtDataG);
+
+      return { railsG, dhtPwrG, dhtDataG };
+    }
+
+    // -------------------------------------------------------------------------
+    // MODE 3.1: NodeMCU + Breadboard + DHT11 (Steps 0-3)
+    // -------------------------------------------------------------------------
+    {
+      const g = modeGroups.m31;
+      const base = buildDHT11Foundation(g);
+      modeStepObjects.m31[1] = base.railsG;
+      modeStepObjects.m31[2] = base.dhtPwrG;
+      modeStepObjects.m31[3] = base.dhtDataG;
+    }
+
+    // -------------------------------------------------------------------------
+    // MODE 3.2: Continuous Foundation + OLED + R1/Red LED + R2/Green LED + Buzzer (Steps 0-7)
+    // -------------------------------------------------------------------------
+    let simHardware = null; // References to OLED, Red LED, Green LED, Active Buzzer for Live Simulator
+
+    {
+      const g = modeGroups.m32;
+      // Step 0 base: Power rails + DHT11 already mounted from Circuit 3.1!
+      const base = buildDHT11Foundation(g);
+      base.railsG.visible = true;
+      base.dhtPwrG.visible = true;
+      base.dhtDataG.visible = true;
+
+      // OLED always visible on workbench beside breadboard in Mode 3.2
+      const oled = createOLEDModule(5.45, -1.45);
+      g.add(oled.group);
+
+      // Step 1: OLED Power (L+ row 3 -> OLED VCC, L- row 4 -> OLED GND)
+      const s1 = new THREE.Group();
+      s1.add(createJumperWire(
+        railPos('L', '+', 4), oled.pins['VCC'],
+        [new THREE.Vector3(0.4, 2.25, -3.95), new THREE.Vector3(3.4, 2.15, -3.55)],
+        0xdc2626, '3V3 → OLED VCC', '#dc2626', true, false
+      ));
+      s1.add(createJumperWire(
+        railPos('L', '-', 6), oled.pins['GND'],
+        [new THREE.Vector3(0.6, 1.95, -3.45), new THREE.Vector3(3.2, 1.85, -3.15)],
+        0x1e293b, 'GND → OLED GND', '#0f172a', true, false
+      ));
+      g.add(s1);
+      modeStepObjects.m32[1] = s1;
+
+      // Step 2: OLED I2C (D2 -> SDA blue, D1 -> SCL green)
+      const s2 = new THREE.Group();
+      s2.add(createJumperWire(
+        pinWorldPos['D2'], oled.pins['SDA'],
+        [new THREE.Vector3(-1.4, 2.85, -3.15), new THREE.Vector3(2.8, 2.75, -3.85)],
+        0x2563eb, 'D2 → OLED SDA', '#1d4ed8', false, false
+      ));
+      s2.add(createJumperWire(
+        pinWorldPos['D1'], oled.pins['SCL'],
+        [new THREE.Vector3(-1.5, 3.25, -3.65), new THREE.Vector3(2.5, 3.15, -4.15)],
+        0x16a34a, 'D1 → OLED SCL', '#15803d', false, false
+      ));
+      g.add(s2);
+      modeStepObjects.m32[2] = s2;
+
+      // Step 3: R1 (330 Ω = Orange-Orange-Brown-Gold) at d16 -> d20 + D6 -> a16
+      const s3 = new THREE.Group();
+      s3.add(createResistor('d', 16, 20, [0xf97316, 0xf97316, 0x78350f, 0xd4af37], 'R1 330Ω (d16→d20)', '#b45309'));
+      s3.add(createJumperWire(
+        pinWorldPos['D6'], holePos('a', 16),
+        [new THREE.Vector3(-2.1, 1.95, 0.25), new THREE.Vector3(-1.1, 1.85, holePos('a', 16).z)],
+        0xe11d48, 'D6 → R1 (a16)', '#be123c', false, true
+      ));
+      g.add(s3);
+      modeStepObjects.m32[3] = s3;
+
+      // Step 4: Red LED (Anode + at b20, Cathode - at b22) + a22 -> L-
+      const s4 = new THREE.Group();
+      const redLed = createLED('b', 20, 22, 0xef4444, 0xff2222, 'LED แดง (+b20/-b22)', '#dc2626');
+      s4.add(redLed.group);
+      s4.add(createJumperWire(
+        holePos('a', 22), railPos('L', '-', 22),
+        [new THREE.Vector3(BB_X - 1.52, 1.32, holePos('a', 22).z)],
+        0x1e293b, null, '#0f172a', true, true
+      ));
+      g.add(s4);
+      modeStepObjects.m32[4] = s4;
+
+      // Step 5: R2 (330 Ω) at d24 -> d28 + D7 -> a24
+      const s5 = new THREE.Group();
+      s5.add(createResistor('d', 24, 28, [0xf97316, 0xf97316, 0x78350f, 0xd4af37], 'R2 330Ω (d24→d28)', '#b45309'));
+      s5.add(createJumperWire(
+        pinWorldPos['D7'], holePos('a', 24),
+        [new THREE.Vector3(-2.1, 1.95, 1.25), new THREE.Vector3(-1.1, 1.85, holePos('a', 24).z)],
+        0x059669, 'D7 → R2 (a24)', '#047857', false, true
+      ));
+      g.add(s5);
+      modeStepObjects.m32[5] = s5;
+
+      // Step 6: Green LED (Anode + at b28, Cathode - at b30) + a30 -> L-
+      const s6 = new THREE.Group();
+      const greenLed = createLED('b', 28, 30, 0x22c55e, 0x22ff55, 'LED เขียว (+b28/-b30)', '#15803d');
+      s6.add(greenLed.group);
+      s6.add(createJumperWire(
+        holePos('a', 30), railPos('L', '-', 30),
+        [new THREE.Vector3(BB_X - 1.52, 1.32, holePos('a', 30).z)],
+        0x1e293b, null, '#0f172a', true, true
+      ));
+      g.add(s6);
+      modeStepObjects.m32[6] = s6;
+
+      // Step 7: Active Buzzer 2-Pin (+ at d2, - at d5) + D0 -> a2 & a5 -> L-
+      const s7 = new THREE.Group();
+      const buzzer = createActiveBuzzer('d', 2, 5);
+      s7.add(buzzer.group);
+      s7.add(createJumperWire(
+        pinWorldPos['D0'], holePos('a', 2),
+        [new THREE.Vector3(-2.15, 2.25, -2.85), new THREE.Vector3(-1.1, 2.05, holePos('a', 2).z)],
+        0x0891b2, 'D0 → Buzzer (+a2)', '#0e7490', false, true
+      ));
+      s7.add(createJumperWire(
+        holePos('a', 5), railPos('L', '-', 5),
+        [new THREE.Vector3(BB_X - 1.52, 1.32, holePos('a', 5).z)],
+        0x1e293b, null, '#0f172a', true, true
+      ));
+      g.add(s7);
+      modeStepObjects.m32[7] = s7;
+
+      simHardware = { oled, redLed, greenLed, buzzer };
+    }
+
+    // =========================================================================
+    // 6. SYNCHRONIZED 2D SVG SCHEMATICS (Matching Lab 5 PDF Page 2)
+    // =========================================================================
+    const SCHEMATICS = {
+      m31: `
+        <g id="sch-mcu" class="sch-item">
+          <rect x="20" y="24" width="112" height="156" rx="7" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2" />
+          <text x="76" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">NodeMCU</text>
+          <text x="76" y="60" text-anchor="middle" font-size="9" fill="#64748b" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">ESP8266</text>
+          <text x="124" y="88" text-anchor="end" font-size="10" font-weight="700" fill="#dc2626" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">3V3</text>
+          <text x="124" y="114" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">GND</text>
+          <text x="124" y="144" text-anchor="end" font-size="10" font-weight="700" fill="#ea580c" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">D5</text>
+        </g>
+
+        <g id="sch-dht" class="sch-item">
+          <rect x="242" y="42" width="124" height="120" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <rect x="262" y="54" width="84" height="36" rx="4" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.4" />
+          <text x="304" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">DHT11</text>
+          <text x="252" y="110" font-size="9.5" font-weight="700" fill="#dc2626" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">VCC (e11)</text>
+          <text x="252" y="128" font-size="9.5" font-weight="700" fill="#0f172a" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">GND (e12)</text>
+          <text x="252" y="146" font-size="9.5" font-weight="700" fill="#ea580c" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">DATA (e10)</text>
+        </g>
+
+        <g id="sch-rails" class="sch-item">
+          <path class="sch-wire" d="M 132 84 H 184 V 106 H 242" fill="none" stroke="#dc2626" stroke-width="2.4" />
+          <path class="sch-wire" d="M 132 110 H 174 V 124 H 242" fill="none" stroke="#0f172a" stroke-width="2.4" />
+          <text x="186" y="78" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">L+ 3.3V</text>
+          <text x="186" y="136" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">L- GND</text>
+        </g>
+
+        <g id="sch-data" class="sch-item">
+          <path class="sch-wire" d="M 132 140 H 242" fill="none" stroke="#ea580c" stroke-width="2.6" />
+          <text x="186" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#c2410c" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">DATA (GPIO14)</text>
+        </g>
+      `,
+
+      m32: `
+        <g id="sch-mcu" class="sch-item">
+          <rect x="10" y="14" width="90" height="178" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" />
+          <text x="55" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">NodeMCU</text>
+          <text x="94" y="48" text-anchor="end" font-size="8.5" font-weight="700" fill="#0891b2" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">D0</text>
+          <text x="94" y="66" text-anchor="end" font-size="8.5" font-weight="700" fill="#16a34a" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">D1</text>
+          <text x="94" y="84" text-anchor="end" font-size="8.5" font-weight="700" fill="#2563eb" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">D2</text>
+          <text x="94" y="102" text-anchor="end" font-size="8.5" font-weight="700" fill="#dc2626" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">3V3</text>
+          <text x="94" y="118" text-anchor="end" font-size="8.5" font-weight="700" fill="#0f172a" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">GND</text>
+          <text x="94" y="136" text-anchor="end" font-size="8.5" font-weight="700" fill="#ea580c" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">D5</text>
+          <text x="94" y="156" text-anchor="end" font-size="8.5" font-weight="700" fill="#e11d48" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">D6</text>
+          <text x="94" y="176" text-anchor="end" font-size="8.5" font-weight="700" fill="#059669" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">D7</text>
+        </g>
+
+        <!-- Base DHT11 from Circuit 3.1 -->
+        <g id="sch-base" class="sch-item">
+          <rect x="148" y="100" width="76" height="44" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
+          <text x="186" y="119" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">DHT11</text>
+          <text x="186" y="133" text-anchor="middle" font-size="7.8" fill="#0c4a6e" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">e10–e12</text>
+          <path class="sch-wire" d="M 100 132 H 148" fill="none" stroke="#ea580c" stroke-width="2" />
+          <path class="sch-wire" d="M 100 99 H 168 V 100" fill="none" stroke="#dc2626" stroke-width="1.8" />
+          <path class="sch-wire" d="M 100 115 H 148" fill="none" stroke="#0f172a" stroke-width="1.8" />
+        </g>
+
+        <!-- OLED Box -->
+        <g id="sch-oled" class="sch-item">
+          <rect x="278" y="48" width="102" height="80" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1.8" />
+          <text x="329" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fde047" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">OLED 128x64</text>
+          <text x="329" y="88" text-anchor="middle" font-size="8" fill="#38bdf8" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">SSD1306 I2C</text>
+          <text x="284" y="64" font-size="7.5" fill="#86efac" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">SCL</text>
+          <text x="284" y="82" font-size="7.5" fill="#93c5fd" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">SDA</text>
+          <text x="284" y="102" font-size="7.5" fill="#fca5a5" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">VCC</text>
+          <text x="284" y="118" font-size="7.5" fill="#cbd5e1" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">GND</text>
+        </g>
+
+        <!-- OLED Power -->
+        <g id="sch-oled-pwr" class="sch-item">
+          <path class="sch-wire" d="M 168 99 H 278" fill="none" stroke="#dc2626" stroke-width="2.1" />
+          <path class="sch-wire" d="M 224 115 H 278" fill="none" stroke="#0f172a" stroke-width="2.1" />
+        </g>
+
+        <!-- OLED I2C -->
+        <g id="sch-oled-i2c" class="sch-item">
+          <path class="sch-wire" d="M 100 62 H 278" fill="none" stroke="#16a34a" stroke-width="2.2" />
+          <path class="sch-wire" d="M 100 80 H 278" fill="none" stroke="#2563eb" stroke-width="2.2" />
+        </g>
+
+        <!-- R1 + D6 -->
+        <g id="sch-r1" class="sch-item">
+          <path class="sch-wire" d="M 100 153 H 146" fill="none" stroke="#e11d48" stroke-width="2.2" />
+          <rect x="146" y="147" width="38" height="12" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+          <text x="165" y="156" text-anchor="middle" font-size="7.5" font-weight="700" fill="#78350f" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">330Ω</text>
+        </g>
+
+        <!-- Red LED -->
+        <g id="sch-led-r" class="sch-item">
+          <path class="sch-wire" d="M 184 153 H 204" fill="none" stroke="#e11d48" stroke-width="2.2" />
+          <polygon points="204,146 204,160 218,153" fill="#ef4444" stroke="#991b1b" stroke-width="1.4" />
+          <line x1="218" y1="146" x2="218" y2="160" stroke="#991b1b" stroke-width="1.8" />
+          <path class="sch-wire" d="M 218 153 H 254 V 115" fill="none" stroke="#0f172a" stroke-width="2" />
+          <text x="234" y="148" font-size="8" font-weight="700" fill="#dc2626" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">RED</text>
+        </g>
+
+        <!-- R2 + D7 -->
+        <g id="sch-r2" class="sch-item">
+          <path class="sch-wire" d="M 100 173 H 146" fill="none" stroke="#059669" stroke-width="2.2" />
+          <rect x="146" y="167" width="38" height="12" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+          <text x="165" y="176" text-anchor="middle" font-size="7.5" font-weight="700" fill="#78350f" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">330Ω</text>
+        </g>
+
+        <!-- Green LED -->
+        <g id="sch-led-g" class="sch-item">
+          <path class="sch-wire" d="M 184 173 H 204" fill="none" stroke="#059669" stroke-width="2.2" />
+          <polygon points="204,166 204,180 218,173" fill="#22c55e" stroke="#166534" stroke-width="1.4" />
+          <line x1="218" y1="166" x2="218" y2="180" stroke="#166534" stroke-width="1.8" />
+          <path class="sch-wire" d="M 218 173 H 254 V 153" fill="none" stroke="#0f172a" stroke-width="2" />
+          <text x="234" y="187" font-size="8" font-weight="700" fill="#15803d" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">GRN</text>
+        </g>
+
+        <!-- Active Buzzer -->
+        <g id="sch-buzz" class="sch-item">
+          <path class="sch-wire" d="M 100 44 H 170 V 26 H 194" fill="none" stroke="#0891b2" stroke-width="2.3" />
+          <circle cx="208" cy="30" r="14" fill="#1e293b" stroke="#0891b2" stroke-width="1.8" />
+          <text x="208" y="33" text-anchor="middle" font-size="8" font-weight="700" fill="#f8fafc" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">BUZ</text>
+          <text x="188" y="23" font-size="8.5" font-weight="700" fill="#0891b2" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">+</text>
+          <text x="228" y="25" font-size="9" font-weight="700" fill="#0f172a" font-family="'Google Sans', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif">-</text>
+          <path class="sch-wire" d="M 222 30 H 254 V 115" fill="none" stroke="#0f172a" stroke-width="2" />
+        </g>
+      `
+    };
+
+    // =========================================================================
+    // 7. MODE DEFINITIONS & STEP-BY-STEP CONTENT (Synced with Lab 5 PDF)
+    // =========================================================================
+    const MODES = {
+      m31: {
+        schTitle: 'ผังวงจร 2D • วงจรที่ 3.1 DHT11 + NodeMCU (Lab 5.1)',
+        usesBreadboard: true,
+        allSchIds: ['sch-mcu', 'sch-dht', 'sch-rails', 'sch-data'],
+        camPresets: {
+          overview: { pos: [-1.0, 10.6, 11.4], target: [-1.1, 0.7, -0.4] },
+          top:      { pos: [-1.1, 15.2, 0.01], target: [-1.1, 0.7, -0.4] },
+          focus:    { pos: [2.8, 6.2, 4.4],   target: [1.1, 0.9, -1.1] },
+          nodemcu:  { pos: [-6.8, 6.4, 5.2],  target: [-4.3, 0.8, -0.2] }
+        },
+        steps: [
+          {
+            id: 0,
+            badge: '3.1 • STEP 0 / 3 • เตรียมอุปกรณ์',
+            title: 'วาง NodeMCU คู่กับ Breadboard และเตรียมโมดูล DHT11 3 ขา',
+            desc: 'เราจะวางรางไฟเลี้ยง 3.3V / GND และเสียบ DHT11 ลงบน Breadboard ที่แถว 10–12 ตั้งแต่ Lab 5.1 เลย เพื่อที่ตอนขยับไปทำ Lab 5.2–5.3 (วงจร 3.2) จะสามารถเสียบ OLED, LED และ Buzzer เพิ่มต่อได้ทันทีโดยไม่ต้องรื้อ DHT11 ออก!',
+            coords: [
+              { label: 'บอร์ดควบคุม', value: 'NodeMCU ESP8266 (3.3V)', tone: 'blue' },
+              { label: 'เซนเซอร์', value: 'DHT11 Module 3 ขา', tone: 'cyan' },
+              { label: 'ลำดับขาตามใบแลป', value: 'DATA • VCC • GND', tone: 'orange' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>คำเตือนสำคัญก่อนเสียบสาย:</strong> ถอดสาย USB ออกทุกครั้งขณะต่อวงจร และ <strong>ก้มดูตัวหนังสือสกรีนข้างขาบนบอร์ด DHT11 จริง</strong> เพราะบางล็อตเรียงขาเป็น <code>VCC - DATA - GND</code> หรือ <code>S / + / -</code> ห้ามเสียบสลับขั้วไฟเลี้ยง!'
+            },
+            camPos: [-1.0, 10.6, 11.4],
+            camTarget: [-1.1, 0.7, -0.4],
+            activePins: ['3V3', 'GND', 'D5'],
+            activeRows: [],
+            activeRails: [],
+            schActive: ['sch-mcu', 'sch-dht'],
+            schDone: []
+          },
+          {
+            id: 1,
+            badge: '3.1 • STEP 1 / 3 • รางไฟเลี้ยง Breadboard',
+            title: 'จ่ายไฟ 3.3V และ GND จาก NodeMCU ลงรางไฟฝั่งซ้าย (L+ / L-)',
+            desc: 'ใช้สายสีแดงเชื่อมขา 3V3 ของ NodeMCU ไปยังรางแดง (+) และใช้สายสีดำเชื่อมขา GND ไปยังรางน้ำเงิน (-) เพื่อให้รางไฟนี้เลี้ยงได้ทั้ง DHT11, OLED และกราวด์ร่วมของ LED กับ Buzzer ในวงจร 3.2',
+            coords: [
+              { label: 'สายสีแดง (+3.3V)', value: 'NodeMCU 3V3 → รางแดง L+', tone: 'red' },
+              { label: 'สายสีดำ (GND)', value: 'NodeMCU GND → รางน้ำเงิน L-', tone: 'black' }
+            ],
+            callout: {
+              type: 'info',
+              html: '<strong>ทำไมต้องใช้รางไฟ Breadboard?</strong> เพราะในวงจร 3.2 มีอุปกรณ์ที่ต้องแชร์ <code>3V3</code> (DHT11 + OLED) และ <code>GND</code> ร่วมกันถึง 5 จุด การใช้รางไฟฝั่งซ้ายตั้งแต่ขั้นนี้ช่วยให้วงจรเรียบร้อยและตรวจเช็กง่ายมาก'
+            },
+            camPos: [-1.6, 8.2, 8.4],
+            camTarget: [-1.8, 0.85, -0.8],
+            activePins: ['3V3', 'GND'],
+            activeRows: [],
+            activeRails: ['L+', 'L-'],
+            schActive: ['sch-rails'],
+            schDone: ['sch-mcu', 'sch-dht']
+          },
+          {
+            id: 2,
+            badge: '3.1 • STEP 2 / 3 • เสียบโมดูล DHT11 & ไฟเลี้ยง',
+            title: 'เสียบ DHT11 ที่แถว e10–e12 แล้วต่อสายไฟเลี้ยงเข้า VCC และ GND',
+            desc: 'เสียบขาทั้ง 3 ของโมดูล DHT11 ลงคอลัมน์ e แถว 10 (DATA), 11 (VCC) และ 12 (GND) ให้ตัวบอร์ดยื่นไปฝั่งขวา (f–j) จากนั้นต่อสายสั้นสีแดงจากรางแดง L+ เข้า a11 และสายสีดำจากรางน้ำเงิน L- เข้า a12',
+            coords: [
+              { label: 'ตำแหน่งโมดูล DHT11', value: 'e10 (DATA), e11 (VCC), e12 (GND)', tone: 'cyan' },
+              { label: 'ไฟเลี้ยง VCC (แดง)', value: 'รางแดง L+ → รู a11', tone: 'red' },
+              { label: 'กราวด์ GND (ดำ)', value: 'รางน้ำเงิน L- → รู a12', tone: 'black' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>ตรวจซ้ำก่อนไปขั้นถัดไป:</strong> เช็กให้แน่ใจว่าสายสีแดงตรงกับขา <strong>VCC (+)</strong> และสายสีดำตรงกับขา <strong>GND (-)</strong> บนบอร์ด DHT11 ของคุณจริง ๆ'
+            },
+            camPos: [2.4, 6.2, 4.8],
+            camTarget: [0.9, 0.9, -1.1],
+            activePins: [],
+            activeRows: [11, 12],
+            activeRails: ['L+', 'L-'],
+            schActive: ['sch-dht', 'sch-rails'],
+            schDone: ['sch-mcu']
+          },
+          {
+            id: 3,
+            badge: '3.1 • STEP 3 / 3 • สายสัญญาณ DATA & พร้อมรัน Lab 5.1',
+            title: 'ต่อสายสีส้มจากขา D5 ของ NodeMCU ไปยังรู a10 (DHT11 DATA)',
+            desc: 'เชื่อมสายสัญญาณสีส้มจากขา D5 (GPIO14) บน NodeMCU ไปยังรู a10 ซึ่งเชื่อมถึงขา DATA ของ DHT11 ที่ e10 เมื่อตรวจสอบครบแล้วเสียบ USB และอัปโหลด Lab5_1_Threshold_Serial.ino',
+            coords: [
+              { label: 'ต้นทาง (NodeMCU)', value: 'ขา D5 (GPIO14)', tone: 'orange' },
+              { label: 'ปลายทาง (Breadboard)', value: 'รู a10 (ร่วมแถว e10 = DATA)', tone: 'orange' },
+              { label: 'Baud Rate & รอบอ่าน', value: '115200 baud • ทุก 2.5 วินาที', tone: 'blue' }
+            ],
+            checklist: [
+              'ติดตั้งไลบรารี "DHT sensor library" (by Adafruit) + Adafruit Unified Sensor แล้ว',
+              'ตรวจสาย VCC (3.3V), GND และ DATA (D5) แน่นไม่สลับขั้ว',
+              'เปิด Serial Monitor 115200 baud ทดลองเปลี่ยนอุณหภูมิ/ความชื้น 5 ครั้งแล้วบันทึกผลหน้า 4'
+            ],
+            callout: {
+              type: 'ok',
+              html: '<strong>วงจรที่ 3.1 สมบูรณ์แล้ว!</strong> ทำการทดลองที่ 5.1 เสร็จเมื่อไร ให้กดสลับไปแท็บ <strong>3.2</strong> ด้านบนได้เลย (ไม่ต้องถอด DHT11 ออก)'
+            },
+            camPos: [-0.8, 9.6, 10.2],
+            camTarget: [-1.0, 0.85, -0.8],
+            activePins: ['D5', '3V3', 'GND'],
+            activeRows: [10, 11, 12],
+            activeRails: ['L+', 'L-'],
+            schActive: ['sch-data'],
+            schDone: ['sch-mcu', 'sch-dht', 'sch-rails']
+          }
+        ]
+      },
+
+      m32: {
+        schTitle: 'ผังวงจร 2D • วงจรที่ 3.2 ระบบแจ้งเตือนเต็มรูปแบบ (Lab 5.2 & 5.3)',
+        usesBreadboard: true,
+        allSchIds: ['sch-mcu', 'sch-base', 'sch-oled', 'sch-oled-pwr', 'sch-oled-i2c', 'sch-r1', 'sch-led-r', 'sch-r2', 'sch-led-g', 'sch-buzz'],
+        camPresets: {
+          overview: { pos: [0.4, 12.6, 13.8], target: [0.4, 0.8, 0.0] },
+          top:      { pos: [0.4, 17.5, 0.01], target: [0.4, 0.7, 0.0] },
+          focus:    { pos: [2.2, 7.6, 7.6],   target: [1.3, 0.8, 0.6] },
+          nodemcu:  { pos: [-6.8, 6.8, 5.4],  target: [-4.2, 0.8, -0.2] }
+        },
+        steps: [
+          {
+            id: 0,
+            badge: '3.2 • STEP 0 / 7 • ต่อยอดจากวงจร 3.1',
+            title: 'คงชุด DHT11 เดิมไว้ แล้วเตรียม OLED, LED แดง/เขียว, R 330Ω และ Buzzer',
+            desc: 'ก่อนเริ่มเสียบอุปกรณ์เพิ่มให้ถอดสาย USB ตัดไฟก่อนเสมอ! ชุดรางไฟ 3V3/GND และ DHT11 ที่แถว 10–12 จากวงจร 3.1 ใช้ต่อได้เลย โดยเราจะจัดวางอุปกรณ์ใหม่เรียงจากบนลงล่างตามขา NodeMCU เพื่อไม่ให้สายสัญญาณไขว้กัน',
+            coords: [
+              { label: 'คงเดิมจาก 3.1', value: 'ราง L+/L- และ DHT11 (แถว 10–12)', tone: 'cyan' },
+              { label: 'เพิ่มจอแสดงผล', value: 'OLED SSD1306 128×64 (I2C)', tone: 'blue' },
+              { label: 'เพิ่มชุดแจ้งเตือน', value: 'R 330Ω ×2 + LED แดง/เขียว + Buzzer 2 ขา', tone: 'rose' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>ความปลอดภัย:</strong> ถอดสาย USB ออกจากบอร์ด NodeMCU ทุกครั้งก่อนเสียบจอ OLED, LED หรือ Active Buzzer เพื่อป้องกันไฟฟ้าลัดวงจร'
+            },
+            camPos: [0.4, 12.6, 13.8],
+            camTarget: [0.4, 0.8, 0.0],
+            activePins: ['D0', 'D1', 'D2', '3V3', 'GND', 'D5', 'D6', 'D7'],
+            activeRows: [10, 11, 12],
+            activeRails: ['L+', 'L-'],
+            schActive: ['sch-mcu', 'sch-base', 'sch-oled'],
+            schDone: []
+          },
+          {
+            id: 1,
+            badge: '3.2 • STEP 1 / 7 • ไฟเลี้ยงจอ OLED',
+            title: 'ต่อไฟเลี้ยง 3.3V และ GND จากราง Breadboard ไปยังจอ OLED',
+            desc: 'ดึงไฟจากรางแดง L+ (สีแดง) ไปยังขา VCC ของจอ OLED และดึงสายกราวด์จากรางน้ำเงิน L- (สีดำ) ไปยังขา GND ของจอ OLED (ตรวจสอบป้ายสกรีนบนบอร์ด OLED จริงทุกครั้งก่อนเสียบ)',
+            coords: [
+              { label: 'ไฟเลี้ยง VCC (แดง)', value: 'รางแดง L+ → OLED VCC', tone: 'red' },
+              { label: 'กราวด์ GND (ดำ)', value: 'รางน้ำเงิน L- → OLED GND', tone: 'black' },
+              { label: 'Address เริ่มต้น', value: '0x3C (เช็กจาก Lab 4.1)', tone: 'purple' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>ระวังสลับขั้ว OLED:</strong> จอ OLED 0.96" บางล็อตสลับตำแหน่ง <code>GND</code> กับ <code>VCC</code> ให้อ่านอักษรบนขอบบนของจอจริงก่อนเสียบเสมอ'
+            },
+            camPos: [2.8, 8.8, 7.6],
+            camTarget: [2.8, 0.85, -2.2],
+            activePins: ['3V3', 'GND'],
+            activeRows: [],
+            activeRails: ['L+', 'L-'],
+            schActive: ['sch-oled', 'sch-oled-pwr'],
+            schDone: ['sch-mcu', 'sch-base']
+          },
+          {
+            id: 2,
+            badge: '3.2 • STEP 2 / 7 • บัส I2C จอ OLED',
+            title: 'ต่อสายสีน้ำเงิน D2 → SDA และสายสีเขียว D1 → SCL ของจอ OLED',
+            desc: 'เชื่อมสายบัส I2C ตามคำสั่ง Wire.begin(D2, D1) ในโค้ด Lab 5.2 และ 5.3 โดย D2 (GPIO4) เข้าขา SDA และ D1 (GPIO5) เข้าขา SCL (ขั้นนี้จอ OLED ในฉาก 3D จะเริ่มติดสว่างพร้อมจำลองผล)',
+            coords: [
+              { label: 'สายข้อมูล SDA (น้ำเงิน)', value: 'NodeMCU D2 → OLED SDA', tone: 'blue' },
+              { label: 'สายนาฬิกา SCL (เขียว)', value: 'NodeMCU D1 → OLED SCL', tone: 'green' }
+            ],
+            callout: {
+              type: 'info',
+              html: '<strong>ทิปเช็กจอ OLED:</strong> หากอัปโหลดแล้ว Serial แจ้ง <code>OLED init failed</code> ให้ตรวจว่าไม่สลับ D1/D2 และตรวจสอบ Address (0x3C หรือ 0x3D) ด้วยโค้ด I2C Scanner จาก Lab 4.1'
+            },
+            camPos: [0.8, 9.6, 8.4],
+            camTarget: [1.0, 1.0, -2.5],
+            activePins: ['D1', 'D2'],
+            activeRows: [],
+            activeRails: [],
+            schActive: ['sch-oled-i2c'],
+            schDone: ['sch-mcu', 'sch-base', 'sch-oled', 'sch-oled-pwr']
+          },
+          {
+            id: 3,
+            badge: '3.2 • STEP 3 / 7 • ตัวต้านทาน R1 และสายขา D6',
+            title: 'เสียบตัวต้านทาน R1 (330 Ω) ที่ d16→d20 แล้วต่อสายจาก D6 เข้า a16',
+            desc: 'ตัวต้านทาน R1 ทำหน้าที่จำกัดกระแสไม่ให้ LED สีแดงขาดและป้องกันขา GPIO ของ NodeMCU เสียบ R1 ลงคอลัมน์ d แถว 16 ถึง 20 แล้วต่อสายควบคุมสีชมพูแดงจากขา D6 (GPIO12) มายังรู a16',
+            coords: [
+              { label: 'ตัวต้านทาน R1 (330 Ω)', value: 'รู d16 → รู d20', tone: 'amber' },
+              { label: 'สายควบคุม RED_LED', value: 'NodeMCU D6 → รู a16', tone: 'rose' }
+            ],
+            resistor: {
+              title: 'R1 = 330 Ω (ใช้ 220 Ω แทนได้ตามใบแลป)',
+              detail: 'แถบสี 330 Ω: ส้ม – ส้ม – น้ำตาล – ทอง • (หากใช้ 220 Ω: แดง – แดง – น้ำตาล – ทอง) ไม่มีขั้วเสียบสลับด้านได้',
+              bands: ['#f97316', '#f97316', '#78350f', '#d4af37']
+            },
+            camPos: [-0.8, 6.8, 7.6],
+            camTarget: [-0.6, 0.85, 0.8],
+            activePins: ['D6'],
+            activeRows: [16, 20],
+            activeRails: [],
+            schActive: ['sch-r1'],
+            schDone: ['sch-mcu', 'sch-base', 'sch-oled', 'sch-oled-pwr', 'sch-oled-i2c']
+          },
+          {
+            id: 4,
+            badge: '3.2 • STEP 4 / 7 • หลอด LED สีแดง (แจ้งเตือน/ผิดพลาด)',
+            title: 'เสียบ LED สีแดงที่ b20 (+) → b22 (-) และต่อสายกราวด์ a22 → L-',
+            desc: 'นำ LED สีแดงเสียบ ขายาว (Anode +) ลงรู b20 (แถวเดียวกับปลายล่างของ R1 ที่ d20) และเสียบ ขาสั้น/ฝั่งขอบฐานเรียบ (Cathode -) ลงรู b22 จากนั้นเชื่อมสายสีดำจาก a22 ไปรางกราวด์ L-',
+            coords: [
+              { label: 'LED แดง ขายาว (+ Anode)', value: 'รู b20 (เชื่อมกับ R1 d20)', tone: 'red' },
+              { label: 'LED แดง ขาสั้น (- Cathode)', value: 'รู b22', tone: 'black' },
+              { label: 'สายกราวด์ (ดำ)', value: 'รู a22 → รางน้ำเงิน L-', tone: 'black' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>วิธีดูขั้ว LED:</strong> <strong>ขายาว = ขั้วบวก (+)</strong> ต่อด้านที่มาจากตัวต้านทาน • <strong>ขาสั้น / ด้านขอบฐานพลาสติกตัดเรียบ = ขั้วลบ (-)</strong> ต่อลง GND หากเสียบกลับด้าน LED จะไม่ติด'
+            },
+            camPos: [0.8, 5.8, 6.4],
+            camTarget: [0.2, 0.9, 1.4],
+            activePins: [],
+            activeRows: [20, 22],
+            activeRails: ['L-'],
+            schActive: ['sch-led-r'],
+            schDone: ['sch-mcu', 'sch-base', 'sch-oled', 'sch-oled-pwr', 'sch-oled-i2c', 'sch-r1']
+          },
+          {
+            id: 5,
+            badge: '3.2 • STEP 5 / 7 • ตัวต้านทาน R2 และสายขา D7',
+            title: 'เสียบตัวต้านทาน R2 (330 Ω) ที่ d24→d28 แล้วต่อสายจาก D7 เข้า a24',
+            desc: 'ทำแบบเดียวกับชุดไฟแดงสำหรับชุดไฟสถานะปกติ: เสียบ R2 (330 Ω หรือ 220 Ω) ลงคอลัมน์ d แถว 24 ถึง 28 แล้วต่อสายควบคุมสีเขียวมะนาวจากขา D7 (GPIO13) มายังรู a24',
+            coords: [
+              { label: 'ตัวต้านทาน R2 (330 Ω)', value: 'รู d24 → รู d28', tone: 'amber' },
+              { label: 'สายควบคุม GREEN_LED', value: 'NodeMCU D7 → รู a24', tone: 'green' }
+            ],
+            resistor: {
+              title: 'R2 = 330 Ω (หรือ 220 Ω)',
+              detail: 'แถบสี 330 Ω: ส้ม – ส้ม – น้ำตาล – ทอง • จำกัดกระแสให้ LED สีเขียวสว่างคมชัดและปลอดภัยต่อขา D7',
+              bands: ['#f97316', '#f97316', '#78350f', '#d4af37']
+            },
+            camPos: [-0.8, 6.8, 9.2],
+            camTarget: [-0.5, 0.85, 2.4],
+            activePins: ['D7'],
+            activeRows: [24, 28],
+            activeRails: [],
+            schActive: ['sch-r2'],
+            schDone: ['sch-mcu', 'sch-base', 'sch-oled', 'sch-oled-pwr', 'sch-oled-i2c', 'sch-r1', 'sch-led-r']
+          },
+          {
+            id: 6,
+            badge: '3.2 • STEP 6 / 7 • หลอด LED สีเขียว (สถานะปกติ)',
+            title: 'เสียบ LED สีเขียวที่ b28 (+) → b30 (-) และต่อสายกราวด์ a30 → L-',
+            desc: 'เสียบ LED สีเขียวให้ ขายาว (Anode +) ลงรู b28 (ร่วมแถวเดียวกับ R2 ที่ d28) และ ขาสั้น (Cathode -) ลงรู b30 แล้วใช้สายสีดำเชื่อมจากรู a30 ไปรางน้ำเงิน L- ที่แถว 30',
+            coords: [
+              { label: 'LED เขียว ขายาว (+ Anode)', value: 'รู b28 (เชื่อมกับ R2 d28)', tone: 'green' },
+              { label: 'LED เขียว ขาสั้น (- Cathode)', value: 'รู b30', tone: 'black' },
+              { label: 'สายกราวด์ (ดำ)', value: 'รู a30 → รางน้ำเงิน L-', tone: 'black' }
+            ],
+            callout: {
+              type: 'info',
+              html: '<strong>พฤติกรรมไฟเขียว:</strong> LED สีเขียวจะติดค้างเฉพาะเมื่อเซนเซอร์อ่านค่าได้สมบูรณ์ (<code>valid = true</code>) และไม่มีการแจ้งเตือนใด ๆ (<code>NORMAL</code>)'
+            },
+            camPos: [0.8, 5.8, 8.2],
+            camTarget: [0.2, 0.9, 3.2],
+            activePins: [],
+            activeRows: [28, 30],
+            activeRails: ['L-'],
+            schActive: ['sch-led-g'],
+            schDone: ['sch-mcu', 'sch-base', 'sch-oled', 'sch-oled-pwr', 'sch-oled-i2c', 'sch-r1', 'sch-led-r', 'sch-r2']
+          },
+          {
+            id: 7,
+            badge: '3.2 • STEP 7 / 7 • Active Buzzer & พร้อมทดสอบ 3D Simulator!',
+            title: 'เสียบ Active Buzzer 2 ขาที่ d2 (+) / d5 (-) แล้วต่อ D0 → a2 และ a5 → L-',
+            desc: 'เสียบ Active Buzzer ทรงกระบอกสีดำลงบน Breadboard โซนบน (ระยะห่างขา 3 ช่องพอดี = 7.62 mm) โดยให้ด้านเครื่องหมาย + (ขายาว) อยู่ที่ d2 และขา - อยู่ที่ d5 จากนั้นต่อสายสีฟ้าอมเขียวจาก D0 → a2 และสายสีดำจาก a5 → L-',
+            coords: [
+              { label: 'Active Buzzer ขาบวก (+)', value: 'รู d2 ← สายจาก NodeMCU D0 (เข้า a2)', tone: 'cyan' },
+              { label: 'Active Buzzer ขาลบ (-)', value: 'รู d5 → สายดำจาก a5 → ราง L-', tone: 'black' },
+              { label: 'จังหวะส่งเสียงเตือน', value: 'ดัง 150 ms ทุก 2 วินาที (ปิดเมื่อ ERROR)', tone: 'amber' }
+            ],
+            checklist: [
+              'ตรวจขั้ว + ของ Buzzer ต่อกับ D0 และขั้ว - ต่อลงรางกราวด์ L- ถูกต้อง',
+              'ตรวจขั้ว LED แดง/เขียว และตัวต้านทาน 330Ω ครบทั้ง 2 ชุด',
+              'ลองกดปุ่มจำลอง N / T / H / E / C / F มุมล่างขวาเพื่อดูผลจริงบน 3D ก่อนอัปโหลด Lab 5.2 และ 5.3!'
+            ],
+            callout: {
+              type: 'ok',
+              html: '<strong>วงจรที่ 3.2 สมบูรณ์ครบทุกจุด!</strong> ใช้ชุดนี้ทำทั้ง <strong>Lab 5.2</strong> และ <strong>Lab 5.3</strong> ได้ทันที ลองกดแผง <strong>จำลองสถานะแจ้งเตือนบน 3D</strong> มุมล่างขวาเพื่อทดสอบลำดับ <code>N → T → E → C</code> และ <code>F</code> ได้เลย'
+            },
+            camPos: [0.4, 11.8, 12.8],
+            camTarget: [0.6, 0.85, -0.2],
+            activePins: ['D0', 'D1', 'D2', '3V3', 'GND', 'D5', 'D6', 'D7'],
+            activeRows: [2, 5, 10, 11, 12, 16, 20, 22, 24, 28, 30],
+            activeRails: ['L+', 'L-'],
+            schActive: ['sch-buzz'],
+            schDone: ['sch-mcu', 'sch-base', 'sch-oled', 'sch-oled-pwr', 'sch-oled-i2c', 'sch-r1', 'sch-led-r', 'sch-r2', 'sch-led-g']
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 8. LIVE 3D ALERT & HYSTERESIS SIMULATOR ENGINE (Exact Lab 5.2 & 5.3 Logic)
+    // =========================================================================
+    const T_ON = 30.0, T_OFF = 29.0;
+    const H_ON = 70.0, H_OFF = 65.0;
+
+    const simState = {
+      labVer: '53',       // '52' or '53'
+      cmdMode: 'N',       // N, T, H, E, C, F
+      valid: true,
+      tempC: 25.0,
+      rhPct: 55.0,
+      tempAlarm: false,
+      humAlarm: false,
+      lastExplain: 'สถานะปกติ (25.0°C, 55.0%RH) · LED สีเขียวติดค้าง, LED แดงดับ, Buzzer เงียบ'
+    };
+
+    const simDock = document.getElementById('simDock');
+    const simReadingText = document.getElementById('simReadingText');
+    const simStateBadge = document.getElementById('simStateBadge');
+    const simExplainText = document.getElementById('simExplainText');
+    const simLiveDot = document.getElementById('simLiveDot');
+
+    function computeSimStateLabel() {
+      if (!simState.valid) return 'SENSOR_ERROR';
+      if (simState.labVer === '52') {
+        return (simState.tempC >= 30.0 || simState.rhPct >= 70.0) ? 'ALERT' : 'NORMAL';
+      }
+      if (simState.tempAlarm && simState.humAlarm) return 'BOTH_ALERT';
+      if (simState.tempAlarm) return 'TEMP_ALERT';
+      if (simState.humAlarm) return 'HUMID_ALERT';
+      return 'NORMAL';
+    }
+
+    function applySimCommand(cmd) {
+      // Auto-complete wiring steps to Step 7 when user tests the simulator on Mode 3.2
+      if (currentModeKey === 'm32' && currentStep < 7) {
+        goToStep(7, true);
+      }
+
+      const prevState = computeSimStateLabel();
+      simState.cmdMode = cmd;
+
+      const presets = {
+        N: { valid: true,  t: 25.0, h: 55.0 },
+        T: { valid: true,  t: 32.0, h: 55.0 },
+        H: { valid: true,  t: 26.0, h: 75.0 },
+        E: { valid: true,  t: 29.5, h: 68.0 },
+        C: { valid: true,  t: 28.0, h: 60.0 },
+        F: { valid: false, t: NaN,  h: NaN  }
+      };
+      const p = presets[cmd];
+      simState.valid = p.valid;
+      simState.tempC = p.t;
+      simState.rhPct = p.h;
+
+      if (simState.valid) {
+        if (simState.labVer === '52') {
+          simState.tempAlarm = simState.tempC >= 30.0;
+          simState.humAlarm = simState.rhPct >= 70.0;
+        } else {
+          // Exact Code 3 Hysteresis logic
+          if (!simState.tempAlarm && simState.tempC >= T_ON) simState.tempAlarm = true;
+          else if (simState.tempAlarm && simState.tempC <= T_OFF) simState.tempAlarm = false;
+
+          if (!simState.humAlarm && simState.rhPct >= H_ON) simState.humAlarm = true;
+          else if (simState.humAlarm && simState.rhPct <= H_OFF) simState.humAlarm = false;
+        }
+      }
+
+      const nextState = computeSimStateLabel();
+
+      // Generate concise educational explanation matching Lab 5.2 & 5.3 tables
+      if (cmd === 'F') {
+        simState.lastExplain = simState.labVer === '53'
+          ? `<strong>${prevState} → SENSOR_ERROR:</strong> จอขึ้น DATA UNAVAILABLE, <strong>LED แดงกะพริบทุก 400 ms</strong>, LED เขียวดับ และ <strong>Buzzer หยุดทำงาน</strong>`
+          : `<strong>${prevState} → SENSOR_ERROR (Lab 5.2):</strong> จอขึ้น DATA UNAVAILABLE, LED แดงติดค้าง, LED เขียวดับ, Buzzer ปิด`;
+      } else if (cmd === 'E' && simState.labVer === '53') {
+        if (nextState === 'TEMP_ALERT') {
+          simState.lastExplain = `<strong>Hysteresis ทำงาน!</strong> แม้ T ลดลงเหลือ 29.5°C (&lt; 30°C) แต่ยังไม่ ≤ T_OFF (29.0°C) จึงคง <strong>TEMP_ALERT</strong> ต่อไป`;
+        } else if (nextState === 'HUMID_ALERT') {
+          simState.lastExplain = `<strong>Hysteresis ทำงาน!</strong> แม้ RH ลดลงเหลือ 68% (&lt; 70%) แต่ยังไม่ ≤ H_OFF (65%) จึงคง <strong>HUMID_ALERT</strong> ต่อไป`;
+        } else if (nextState === 'BOTH_ALERT') {
+          simState.lastExplain = `<strong>Hysteresis ทำงาน!</strong> ทั้ง T (29.5°C) และ RH (68%) ยังไม่ต่ำกว่าเกณฑ์ OFF จึงคง <strong>BOTH_ALERT</strong>`;
+        } else {
+          simState.lastExplain = `<strong>E (29.5°C, 68%):</strong> มาจากสถานะปกติและยังไม่ถึงเกณฑ์ ON (30°C / 70%) จึงยังคง <strong>NORMAL</strong>`;
+        }
+      } else if (cmd === 'C') {
+        simState.lastExplain = `<strong>${prevState} → ${nextState}:</strong> T=28.0°C (≤ 29.0°C) และ RH=60% (≤ 65%) ต่ำกว่าเกณฑ์ OFF ยกเลิกแจ้งเตือนกลับสู่ <strong>NORMAL</strong>`;
+      } else if (cmd === 'T') {
+        simState.lastExplain = `<strong>${prevState} → ${nextState}:</strong> อุณหภูมิ 32.0°C ≥ 30.0°C → LED แดงติด, LED เขียวดับ, Buzzer ดังเป็นจังหวะ`;
+      } else if (cmd === 'H') {
+        simState.lastExplain = `<strong>${prevState} → ${nextState}:</strong> ความชื้น 75.0% ≥ 70.0% → LED แดงติด, LED เขียวดับ, Buzzer ดังเป็นจังหวะ`;
+      } else {
+        simState.lastExplain = `<strong>${prevState} → ${nextState}:</strong> ค่าปกติ (25.0°C, 55.0%RH) → LED เขียวติด, LED แดงดับ, Buzzer เงียบ`;
+      }
+
+      refreshSimUI();
+    }
+
+    function refreshSimUI() {
+      const sLabel = computeSimStateLabel();
+      document.querySelectorAll('.sim-cmd-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cmd === simState.cmdMode);
+      });
+      document.getElementById('simLab52Btn').classList.toggle('active', simState.labVer === '52');
+      document.getElementById('simLab53Btn').classList.toggle('active', simState.labVer === '53');
+
+      simReadingText.textContent = simState.valid
+        ? `T:${simState.tempC.toFixed(1)}°C RH:${simState.rhPct.toFixed(1)}%`
+        : 'T:NaN RH:NaN (หลุด/เสีย)';
+
+      simStateBadge.textContent = sLabel;
+      simStateBadge.className = 'sim-state-badge ' + (!simState.valid ? 'error' : (sLabel === 'NORMAL' ? 'normal' : 'alert'));
+      simLiveDot.style.background = !simState.valid ? '#fbbf24' : (sLabel === 'NORMAL' ? '#22c55e' : '#ef4444');
+      simLiveDot.style.boxShadow = `0 0 8px ${simLiveDot.style.background}`;
+      simExplainText.innerHTML = simState.lastExplain;
+
+      if (simHardware) {
+        const oledWired = currentModeKey === 'm32' && currentStep >= 2;
+        simHardware.oled.updateScreen({
+          powered: oledWired,
+          labVer: simState.labVer,
+          valid: simState.valid,
+          tempC: simState.tempC,
+          rhPct: simState.rhPct,
+          stateStr: sLabel,
+          cmdMode: simState.cmdMode
+        });
+      }
+    }
+
+    document.querySelectorAll('.sim-cmd-btn').forEach(btn => {
+      btn.addEventListener('click', () => applySimCommand(btn.dataset.cmd));
+    });
+
+    document.querySelectorAll('.sim-lab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        simState.labVer = btn.dataset.simlab;
+        // Re-evaluate current reading cleanly under selected lab version
+        if (simState.valid) {
+          if (simState.labVer === '52') {
+            simState.tempAlarm = simState.tempC >= 30.0;
+            simState.humAlarm = simState.rhPct >= 70.0;
+          }
+        }
+        applySimCommand(simState.cmdMode);
+      });
+    });
+
+    const simCollapseBtn = document.getElementById('simCollapseBtn');
+    simCollapseBtn.addEventListener('click', () => {
+      const collapsed = simDock.classList.toggle('collapsed');
+      simCollapseBtn.textContent = collapsed ? '+' : '–';
+      simCollapseBtn.setAttribute('aria-expanded', String(!collapsed));
+    });
+    if (window.innerWidth <= 960) {
+      simDock.classList.add('collapsed');
+      simCollapseBtn.textContent = '+';
+      simCollapseBtn.setAttribute('aria-expanded', 'false');
+    } else {
+      simCollapseBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    // =========================================================================
+    // 9. CAMERA CONTROLLER & STATE ENGINE
+    // =========================================================================
+    let currentModeKey = 'm31';
+    let currentStep = 0;
+    let camAnim = null;
+
+    function animateCameraTo(posArr, targetArr, durationMs = 650) {
+      camAnim = {
+        startTime: performance.now(),
+        duration: durationMs,
+        fromPos: camera.position.clone(),
+        toPos: new THREE.Vector3(...posArr),
+        fromTarget: controls.target.clone(),
+        toTarget: new THREE.Vector3(...targetArr)
+      };
+    }
+
+    controls.addEventListener('start', () => { camAnim = null; });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = MODES[currentModeKey].camPresets[btn.dataset.cam];
+        if (p) animateCameraTo(p.pos, p.target);
+      });
+    });
+
+    const stepContentEl = document.getElementById('stepContent');
+    const dotsBarEl = document.getElementById('dotsBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const hudStepText = document.getElementById('hudStepText');
+    const schematicSvg = document.getElementById('schematic-svg');
+    const schematicTitle = document.getElementById('schematicTitle');
+    const autoFocusToggle = document.getElementById('autoFocusToggle');
+    const traceToggle = document.getElementById('traceToggle');
+    const labelToggle = document.getElementById('labelToggle');
+
+    function updateTraces() {
+      const mode = MODES[currentModeKey];
+      const step = mode.steps[currentStep];
+      const show = traceToggle.checked && mode.usesBreadboard;
+      const activeRowSet = new Set(step.activeRows || []);
+      const activeRailSet = new Set(step.activeRails || []);
+
+      for (const [r, mesh] of Object.entries(rowTraceMeshes)) {
+        mesh.visible = show && activeRowSet.has(Number(r));
+      }
+      for (const [k, mesh] of Object.entries(railTraceMeshes)) {
+        mesh.visible = show && activeRailSet.has(k);
+      }
+    }
+    traceToggle.addEventListener('change', updateTraces);
+
+    function updateLabelVisibility() {
+      labelsEnabled = labelToggle.checked;
+      const mode = MODES[currentModeKey];
+      const usedPins = new Set(mode.steps[0].activePins);
+      allLabelSprites.forEach(sp => {
+        if (sp.userData.isPinLabel) {
+          const matchedKey = Object.keys(mcuObj.pinLabels).find(k => mcuObj.pinLabels[k] === sp);
+          sp.visible = labelsEnabled && usedPins.has(matchedKey);
+        } else {
+          sp.visible = labelsEnabled;
+        }
+      });
+    }
+    labelToggle.addEventListener('change', updateLabelVisibility);
+
+    function switchMode(modeKey) {
+      currentModeKey = modeKey;
+      currentStep = 0;
+
+      document.querySelectorAll('.g3d-mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === modeKey);
+      });
+
+      const mode = MODES[modeKey];
+      for (const [k, grp] of Object.entries(modeGroups)) {
+        grp.visible = (k === modeKey);
+      }
+      breadboardGroup.visible = mode.usesBreadboard;
+
+      // Show Live Simulator dock only in Mode 3.2
+      simDock.classList.toggle('visible', modeKey === 'm32');
+
+      schematicTitle.textContent = mode.schTitle;
+      schematicSvg.innerHTML = SCHEMATICS[modeKey];
+
+      dotsBarEl.innerHTML = '';
+      mode.steps.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'step-dot-btn';
+        btn.textContent = s.id;
+        btn.title = s.title;
+        btn.addEventListener('click', () => goToStep(s.id));
+        dotsBarEl.appendChild(btn);
+      });
+
+      updateLabelVisibility();
+      goToStep(0, true);
+    }
+
+    function goToStep(idx, forceCamera = false) {
+      const mode = MODES[currentModeKey];
+      const maxIdx = mode.steps.length - 1;
+      currentStep = Math.max(0, Math.min(maxIdx, idx));
+      const s = mode.steps[currentStep];
+
+      // 1. Update 3D step visibility
+      const objs = modeStepObjects[currentModeKey];
+      for (let k = 1; k <= maxIdx; k++) {
+        if (objs[k]) objs[k].visible = k <= currentStep;
+      }
+
+      // 2. Refresh Simulator OLED screen power state
+      refreshSimUI();
+
+      // 3. Breadboard traces & NodeMCU pin highlight rings
+      updateTraces();
+      for (const [pinKey, ring] of Object.entries(mcuObj.pinRings)) {
+        ring.visible = s.activePins.includes(pinKey);
+      }
+
+      // 4. 2D SVG schematic highlight states
+      mode.allSchIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('sch-dim', 'sch-done', 'sch-active');
+        if (s.schActive.includes(id)) el.classList.add('sch-active');
+        else if (s.schDone.includes(id)) el.classList.add('sch-done');
+        else el.classList.add('sch-dim');
+      });
+
+      // 5. HUD & Stepper Controls
+      hudStepText.textContent = s.badge;
+      dotsBarEl.querySelectorAll('.step-dot-btn').forEach((b, i) => {
+        b.classList.remove('active', 'done');
+        if (i === currentStep) b.classList.add('active');
+        else if (i < currentStep) b.classList.add('done');
+      });
+
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.disabled = currentStep === maxIdx;
+      nextBtn.textContent = currentStep === maxIdx ? 'ครบทุกขั้นแล้ว ✓' : 'ขั้นถัดไป →';
+
+      // 6. Instruction Card
+      let html = `
+        <div class="step-header">
+          <span class="step-tag">${s.badge}</span>
+        </div>
+        <h2 class="step-title">${s.title}</h2>
+        <p class="step-desc">${s.desc}</p>
+        <div class="coord-box">
+          ${s.coords.map(c => `
+            <div class="coord-row">
+              <span class="coord-label">${c.label}</span>
+              <span class="pin-chip ${c.tone}">${c.value}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      if (s.resistor) {
+        html += `
+          <div class="resistor-bands">
+            <div class="resistor-graphic">
+              ${s.resistor.bands.map(b => `<span class="band" style="background:${b}"></span>`).join('')}
+            </div>
+            <div class="band-text">
+              <strong>${s.resistor.title}</strong>
+              ${s.resistor.detail}
+            </div>
+          </div>
+        `;
+      }
+
+      if (s.checklist) {
+        html += `
+          <ul class="checklist">
+            ${s.checklist.map(item => `<li><span class="check-icon">✓</span><span>${item}</span></li>`).join('')}
+          </ul>
+        `;
+      }
+
+      if (s.callout) {
+        html += `<div class="callout ${s.callout.type === 'warn' ? 'warn' : s.callout.type === 'ok' ? 'ok' : ''}">${s.callout.html}</div>`;
+      }
+
+      stepContentEl.innerHTML = html;
+      stepContentEl.scrollTop = 0;
+
+      // 7. Auto-Focus Camera
+      if (autoFocusToggle.checked || forceCamera) {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        if (currentStep === 0) {
+          document.querySelector('.cam-btn[data-cam="overview"]')?.classList.add('active');
+        }
+        animateCameraTo(s.camPos, s.camTarget);
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll('.g3d-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+    });
+    prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+    nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+
+    // Popover controls (Options & Wire Color Legend)
+    const optionsToggleBtn = document.getElementById('optionsToggleBtn');
+    const displayOptionsPopover = document.getElementById('displayOptionsPopover');
+    const legendToggleBtn = document.getElementById('legendToggleBtn');
+    const wireLegendPopover = document.getElementById('wireLegendPopover');
+
+    function setPopoverOpen(btn, pop, open) {
+      if (!btn || !pop) return;
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function closeAllPopovers() {
+      setPopoverOpen(optionsToggleBtn, displayOptionsPopover, false);
+      setPopoverOpen(legendToggleBtn, wireLegendPopover, false);
+    }
+
+    optionsToggleBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = displayOptionsPopover.hidden;
+      closeAllPopovers();
+      setPopoverOpen(optionsToggleBtn, displayOptionsPopover, willOpen);
+    });
+
+    legendToggleBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = wireLegendPopover.hidden;
+      closeAllPopovers();
+      setPopoverOpen(legendToggleBtn, wireLegendPopover, willOpen);
+    });
+
+    displayOptionsPopover?.addEventListener('click', (e) => e.stopPropagation());
+    wireLegendPopover?.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', closeAllPopovers);
+
+    // Reset Camera button
+    document.getElementById('resetCamBtn')?.addEventListener('click', () => {
+      const p = MODES[currentModeKey].camPresets.overview;
+      if (p) {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.cam-btn[data-cam="overview"]')?.classList.add('active');
+        animateCameraTo(p.pos, p.target);
+      }
+    });
+
+    // Theme adaptation for Three.js scene
+    function applySceneTheme(theme) {
+      const isDark = theme === 'dark';
+      scene.background.setHex(isDark ? 0x131720 : 0xf3f5f9);
+      if (desk && desk.material) {
+        desk.material.color.setHex(isDark ? 0x1a202c : 0xe6edf5);
+      }
+      if (grid && grid.material) {
+        grid.material.transparent = isDark;
+        grid.material.opacity = isDark ? 0.24 : 1;
+      }
+    }
+    applySceneTheme(window.IOMT_THEME ? window.IOMT_THEME.get() : 'light');
+    window.addEventListener('iomt-theme-change', (e) => {
+      applySceneTheme(e?.detail?.theme || 'light');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllPopovers();
+      if (e.key === 'ArrowRight') goToStep(currentStep + 1);
+      if (e.key === 'ArrowLeft') goToStep(currentStep - 1);
+      if (e.key === '1') switchMode('m31');
+      if (e.key === '2') switchMode('m32');
+    });
+
+    // =========================================================================
+    // 10. RESIZE & ANIMATION LOOP (Includes Live LED / Buzzer Hardware Simulation)
+    // =========================================================================
+    function handleResize() {
+      const parent = canvas.parentElement;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+    }
+    window.addEventListener('resize', handleResize);
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(handleResize).observe(canvas.parentElement);
+    }
+    handleResize();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      if (camAnim) {
+        const t = Math.min(1, (now - camAnim.startTime) / camAnim.duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
+        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, ease);
+        if (t >= 1) camAnim = null;
+      }
+
+      // Pulse active NodeMCU pin rings
+      const pulse = 1 + 0.14 * Math.sin(now * 0.006);
+      for (const ring of Object.values(mcuObj.pinRings)) {
+        if (ring.visible) ring.scale.set(pulse, pulse, 1);
+      }
+
+      // Drive 3D LEDs & Active Buzzer waves in Mode 3.2
+      if (simHardware && currentModeKey === 'm32') {
+        const sLabel = computeSimStateLabel();
+        const isAlert = simState.valid && sLabel !== 'NORMAL';
+
+        // Green LED: lit only when wired (Step >= 6) and valid && !alert
+        const greenOn = currentStep >= 6 && simState.valid && !isAlert;
+        simHardware.greenLed.setLit(greenOn);
+
+        // Red LED: lit when wired (Step >= 4) and (!valid || alert); blinks every 400ms on Lab 5.3 SENSOR_ERROR!
+        let redOn = false;
+        if (currentStep >= 4) {
+          if (!simState.valid) {
+            redOn = simState.labVer === '53' ? (Math.floor(now / 400) % 2 === 1) : true;
+          } else {
+            redOn = isAlert;
+          }
+        }
+        simHardware.redLed.setLit(redOn);
+
+        // Active Buzzer: pulses 150ms every 2000ms (extended slightly visually to 550ms wave visibility so user clearly sees the beep!)
+        const isBeeping = currentStep >= 7 && isAlert && ((now % 2000) < 550);
+        simHardware.buzzer.updateBuzz(isBeeping, now);
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // Boot into Mode 3.1 Step 0
+    switchMode('m31');
+    requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

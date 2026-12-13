@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <title>DTM67-342 IoMT Lab 1: 3D Step-by-Step Wiring Guide &amp; Live Simulator</title>
+  <script>if (window.self !== window.top) document.documentElement.classList.add('in-iframe');</script>
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/tokens.css" />
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/guide3d.css" />
+  <script src="../DTM67-342_IoMT_Kit/assets/theme.js"></script>
+  <style>
+    .slider-field.hum input[type="range"] {
+      accent-color: var(--warn);
+    }
+  </style>
+</head>
+<body>
+  <header class="g3d-header">
+    <div class="g3d-brand">
+      <a class="hub-back-link" href="../DTM67-342_IoMT_Kit/index.html" title="กลับหน้าหลัก DTM67-342 IoMT Offline Exam Kit">← IoMT Hub</a>
+      <span class="brand-badge">LAB 1</span>
+      <h1>คู่มือต่อวงจร 3D: NodeMCU &amp; DHT11</h1>
+    </div>
+
+    <nav class="g3d-modes" id="modeTabs" aria-label="เลือกวงจร Lab 1">
+      <button type="button" class="g3d-mode-btn active" data-mode="m11"><span class="tab-code">1.1</span> NodeMCU Standalone</button>
+      <button type="button" class="g3d-mode-btn" data-mode="m12"><span class="tab-code">1.2 / 1.3</span> NodeMCU + DHT11</button>
+    </nav>
+
+    <div class="g3d-actions">
+      <button type="button" class="g3d-icon-btn" id="resetCamBtn" aria-label="รีเซ็ตมุมกล้องกลับค่าเริ่มต้น" title="รีเซ็ตมุมกล้องกลับค่าเริ่มต้น">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>รีเซ็ตกล้อง</span>
+      </button>
+
+      <button type="button" class="g3d-icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดสี สว่าง/มืด" title="สลับเป็นโหมดมืด">
+        <span data-theme-icon="light" style="display:none" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+        <span data-theme-icon="dark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+        <span data-theme-label>โหมดมืด</span>
+      </button>
+
+      <div class="g3d-popover-wrap">
+        <button type="button" class="g3d-icon-btn" id="optionsBtn" aria-label="ตัวเลือกการแสดงผล 3D" aria-expanded="false" aria-controls="optionsPopover">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+          <span>ตัวเลือก</span>
+        </button>
+        <div class="g3d-popover" id="optionsPopover" hidden>
+          <div class="g3d-popover-title">ตัวเลือกการแสดงผล 3D</div>
+          <label class="g3d-check-row" title="เลื่อนมุมกล้องไปยังตำแหน่งของขั้นตอนปัจจุบันอัตโนมัติ">
+            <span>โฟกัสกล้องอัตโนมัติ</span>
+            <input type="checkbox" id="autoFocusToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="แสดงแถบเรืองแสงแนวเชื่อมต่อภายใน Breadboard">
+            <span>แนวเชื่อม Breadboard</span>
+            <input type="checkbox" id="traceToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="แสดง/ซ่อนป้ายชื่อขาและสายไฟในฉาก 3 มิติ">
+            <span>ป้ายชื่อ 3D</span>
+            <input type="checkbox" id="labelToggle" checked />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: 3D Interactive Workbench -->
+    <section class="viewport-wrap">
+      <canvas id="canvas3d"></canvas>
+
+      <div class="hud-top-left">
+        <div class="hud-pill">
+          <span class="step-dot-live"></span>
+          <span id="hudStepText">1.1 • STEP 0 / 2 • บอร์ด NodeMCU เปล่า</span>
+        </div>
+        <div class="legend-toggle-wrap">
+          <button type="button" class="legend-toggle-btn" id="legendBtn" aria-expanded="false" aria-controls="legendPopover">? สีสายไฟ</button>
+          <div class="legend-popover" id="legendPopover" hidden>
+            <span class="legend-item"><i class="swatch" style="background:#38bdf8"></i>LED_BUILTIN (Active-LOW)</span>
+            <span class="legend-item"><i class="swatch" style="background:#dc2626"></i>3V3 (+)</span>
+            <span class="legend-item"><i class="swatch" style="background:#1e293b"></i>GND (-)</span>
+            <span class="legend-item"><i class="swatch" style="background:#ea580c"></i>D5 (DHT DATA)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Simulator Dock -->
+      <div class="sim-dock" id="simDock">
+        <div class="sim-head">
+          <div class="sim-title">
+            <span class="sim-live-dot" id="simLiveDot"></span>
+            <span id="simTitleText">จำลอง Lab 1.1: LED_BUILTIN &amp; Serial</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <div class="sim-lab-switch" id="dhtSubSwitch" style="display:none;" role="group" aria-label="สลับมุมมอง Monitor/Plotter">
+              <button class="sim-lab-btn active" data-sub="12" id="simSub12Btn">1.2 Monitor</button>
+              <button class="sim-lab-btn" data-sub="13" id="simSub13Btn">1.3 Plotter</button>
+            </div>
+            <button class="sim-collapse-btn" id="simCollapseBtn" title="ย่อ/ขยายแผงจำลอง">–</button>
+          </div>
+        </div>
+
+        <div class="sim-body">
+          <!-- Mode 1.1 Controls -->
+          <div id="simPanel11" style="display:flex;flex-direction:column;gap:7px;">
+            <div class="sim-row-actions">
+              <div style="display:flex;gap:5px;">
+                <button class="sim-mini-btn active" id="btn11Toggle">⏸ หยุดชั่วคราว</button>
+                <button class="sim-mini-btn" id="btn11Reset">↺ รีเซ็ตบอร์ด</button>
+              </div>
+              <span class="sim-state-badge on" id="led11Badge">LED: LOW (ON)</span>
+            </div>
+            <div class="sim-console" id="console11"></div>
+            <div class="sim-note">
+              สังเกตไฟสีน้ำเงินบนชิป <strong>ESP-12E</strong> ติดสั้น <code>250 ms</code> (<code>LOW</code>) แล้วดับ <code>1750 ms</code> (<code>HIGH</code>) รอบละ 2 วินาที
+            </div>
+          </div>
+
+          <!-- Mode 1.2 / 1.3 Controls -->
+          <div id="simPanel12" style="display:none;flex-direction:column;gap:7px;">
+            <div class="sim-presets">
+              <button class="sim-btn active" data-preset="normal"><strong>ห้องปกติ</strong><span>23.2°/45%</span></button>
+              <button class="sim-btn" data-preset="breath"><strong>เป่าปาก</strong><span>24.8°/79%</span></button>
+              <button class="sim-btn" data-preset="hand"><strong>กำมือ</strong><span>28.1°/80%</span></button>
+              <button class="sim-btn danger" data-preset="fault"><strong>สายหลุด</strong><span>NaN Err</span></button>
+            </div>
+
+            <div class="sim-sliders">
+              <div class="slider-field">
+                <div class="slider-label"><span>Temp_C</span><strong id="valTempLabel" style="color:var(--info)">23.2 °C</strong></div>
+                <input type="range" id="sliderTemp" min="15" max="42" step="0.1" value="23.2" />
+              </div>
+              <div class="slider-field hum">
+                <div class="slider-label"><span>Humidity</span><strong id="valHumLabel" style="color:var(--warn)">45.2 %RH</strong></div>
+                <input type="range" id="sliderHum" min="20" max="95" step="0.1" value="45.2" />
+              </div>
+            </div>
+
+            <div class="sim-console" id="console12"></div>
+
+            <div class="sim-plotter-wrap" id="plotterWrap">
+              <div class="plotter-legend">
+                <span><i style="color:#38bdf8">●</i> Temp_C &nbsp; <i style="color:#fb923c">●</i> Humidity_pct</span>
+                <span id="plotterStatusBadge" class="sim-state-badge ok">115200 baud</span>
+              </div>
+              <canvas id="plotterCanvas" width="320" height="86"></canvas>
+            </div>
+
+            <div class="sim-note" id="sim12Note">
+              ลองกด <strong>เป่าปาก</strong> หรือเลื่อนสไลเดอร์ แล้วสลับดู <strong>1.3 Plotter</strong> หรือลองกด <strong>สายหลุด</strong> เพื่อดูการทำงานของ <code>isnan()</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-center">
+        <button class="cam-btn active" data-cam="overview">ภาพรวม</button>
+        <button class="cam-btn" data-cam="top">มองด้านบน</button>
+        <button class="cam-btn" data-cam="focus">ซูมอุปกรณ์หลัก</button>
+        <button class="cam-btn" data-cam="nodemcu">ซูม NodeMCU</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: Dynamic 2D Schematic + Stepper Panel -->
+    <aside class="side-panel">
+      <div class="schematic-section">
+        <div class="section-label">
+          <span id="schematicTitle">ผังวงจร 2D • โหมด 1.1 (NodeMCU Standalone)</span>
+          <span class="sync-badge">ซิงก์กับ 3D</span>
+        </div>
+        <div class="schematic-card">
+          <svg id="schematic-svg" viewBox="0 0 390 198" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <div class="step-content" id="stepContent"></div>
+
+      <div class="step-footer">
+        <div class="dots-bar" id="dotsBar"></div>
+        <div class="nav-row">
+          <button class="nav-btn" id="prevBtn">← ย้อนกลับ</button>
+          <button class="nav-btn primary" id="nextBtn">ขั้นถัดไป →</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../DTM67-342_IoMT_Kit/vendor/three.bundle.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const THREE = window.THREE;
+      const OrbitControls = window.OrbitControls;
+
+    // =========================================================================
+    // 1. THREE.JS STUDIO SETUP
+    // =========================================================================
+    const canvas = document.getElementById('canvas3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    const scene = new THREE.Scene();
+    const SCENE_BG_LIGHT = 0xf3f5f9;
+    const SCENE_BG_DARK = 0x131720;
+    scene.background = new THREE.Color(SCENE_BG_LIGHT);
+
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 140);
+    camera.position.set(-4.3, 8.6, 9.2);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 3.5;
+    controls.maxDistance = 32;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    controls.target.set(-4.35, 0.65, 0.2);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.18));
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    dirLight.position.set(10, 18, 12);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(2048, 2048);
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 48;
+    const dShadow = 16;
+    dirLight.shadow.camera.left = -dShadow;
+    dirLight.shadow.camera.right = dShadow;
+    dirLight.shadow.camera.top = dShadow;
+    dirLight.shadow.camera.bottom = -dShadow;
+    dirLight.shadow.bias = -0.0005;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.50);
+    fillLight.position.set(-12, 9, -8);
+    scene.add(fillLight);
+
+    const desk = new THREE.Mesh(
+      new THREE.PlaneGeometry(56, 44),
+      new THREE.MeshStandardMaterial({ color: 0xe6edf5, roughness: 0.92 })
+    );
+    desk.rotation.x = -Math.PI / 2;
+    desk.receiveShadow = true;
+    scene.add(desk);
+
+    const grid = new THREE.GridHelper(40, 40, 0xcbd5e1, 0xdbe4ee);
+    grid.position.y = 0.005;
+    scene.add(grid);
+
+    function applySceneTheme(theme) {
+      const isDark = theme === 'dark';
+      scene.background = new THREE.Color(isDark ? SCENE_BG_DARK : SCENE_BG_LIGHT);
+      desk.material.color.setHex(isDark ? 0x1a202c : 0xe6edf5);
+      if (grid.material) {
+        grid.material.color.setHex(isDark ? 0x2d3748 : 0xffffff);
+      }
+    }
+    applySceneTheme(window.IOMT_THEME ? window.IOMT_THEME.get() : (document.documentElement.getAttribute('data-theme') || 'light'));
+    window.addEventListener('iomt-theme-change', (e) => {
+      applySceneTheme(e?.detail?.theme || 'light');
+    });
+
+    const allLabelSprites = [];
+    let labelsEnabled = true;
+
+    function makeLabelSprite(text, bgColor = '#0f172a', textColor = '#ffffff', scale = 1.0) {
+      const c = document.createElement('canvas');
+      c.width = 480;
+      c.height = 84;
+      const ctx = c.getContext('2d');
+      ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      const w = Math.min(460, Math.max(112, ctx.measureText(text).width + 44));
+      const x = (480 - w) / 2;
+
+      ctx.fillStyle = bgColor;
+      ctx.beginPath();
+      ctx.roundRect(x, 14, w, 54, 14);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 240, 42);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+      const sp = new THREE.Sprite(mat);
+      sp.scale.set(2.55 * scale, 0.45 * scale, 1);
+      sp.renderOrder = 22;
+      sp.visible = labelsEnabled;
+      allLabelSprites.push(sp);
+      return sp;
+    }
+
+    // =========================================================================
+    // 2. NODEMCU ESP8266 LOLIN WITH LIVE LED_BUILTIN & MICRO-USB CABLE
+    // =========================================================================
+    const MCU_X = -4.35;
+    const MCU_Y = 0.52;
+    const PIN_PITCH = 0.28;
+    const LEFT_PINS = ['A0','GND','VV','S3','S2','S1','SC','S0','SK','GND','3V3','EN','RST','GND','Vin'];
+    const RIGHT_PINS = ['D0','D1','D2','D3','D4','3V3','GND','D5','D6','D7','D8','RX','TX','GND','3V3'];
+    const pinWorldPos = {};
+
+    function buildNodeMCU() {
+      const group = new THREE.Group();
+      group.position.set(MCU_X, MCU_Y, 0);
+
+      const boardW = 3.1;
+      const boardL = 5.4;
+      const boardH = 0.16;
+
+      const pcbCanvas = document.createElement('canvas');
+      pcbCanvas.width = 512;
+      pcbCanvas.height = 896;
+      const ctx = pcbCanvas.getContext('2d');
+      ctx.fillStyle = '#102a4c';
+      ctx.fillRect(0, 0, 512, 896);
+
+      ctx.strokeStyle = '#183d6e';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 15; i++) {
+        const y = 118 + i * 46;
+        ctx.beginPath(); ctx.moveTo(46, y); ctx.lineTo(140, y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(372, y); ctx.lineTo(466, y); ctx.stroke();
+      }
+
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < 15; i++) {
+        const y = 118 + i * 46;
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'left';
+        ctx.fillText(LEFT_PINS[i], 64, y);
+
+        let rCol = '#cbd5e1';
+        if (i === 5) rCol = '#fca5a5';      // 3V3
+        else if (i === 6) rCol = '#e2e8f0'; // GND
+        else if (i === 7) rCol = '#fdba74'; // D5 DHT DATA
+        ctx.fillStyle = rCol;
+        ctx.textAlign = 'right';
+        ctx.fillText(RIGHT_PINS[i], 448, y);
+      }
+
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = '700 21px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NodeMCU LoLin', 256, 792);
+
+      // Gold Wi-Fi PCB antenna
+      ctx.strokeStyle = '#e5b84b';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(155, 84);
+      ctx.lineTo(155, 34); ctx.lineTo(195, 34); ctx.lineTo(195, 74);
+      ctx.lineTo(235, 74); ctx.lineTo(235, 34); ctx.lineTo(275, 34);
+      ctx.lineTo(275, 74); ctx.lineTo(315, 74); ctx.lineTo(315, 34);
+      ctx.lineTo(355, 34); ctx.lineTo(355, 84);
+      ctx.stroke();
+
+      const pcbTex = new THREE.CanvasTexture(pcbCanvas);
+      pcbTex.colorSpace = THREE.SRGBColorSpace;
+
+      const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x0d223d, roughness: 0.5 });
+      const pcbTopMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.42, metalness: 0.1 });
+      const pcb = new THREE.Mesh(
+        new THREE.BoxGeometry(boardW, boardH, boardL),
+        [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]
+      );
+      pcb.castShadow = true;
+      pcb.receiveShadow = true;
+      group.add(pcb);
+
+      const footMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+      for (const sx of [-1.2, 1.2]) {
+        for (const sz of [-2.3, 2.3]) {
+          const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, MCU_Y - boardH / 2, 12), footMat);
+          foot.position.set(sx, -(MCU_Y / 2), sz);
+          group.add(foot);
+        }
+      }
+
+      // ESP-12E Metal Shield
+      const sc = document.createElement('canvas');
+      sc.width = 256; sc.height = 256;
+      const sctx = sc.getContext('2d');
+      sctx.fillStyle = '#cfd6de'; sctx.fillRect(0, 0, 256, 256);
+      sctx.strokeStyle = '#94a3b8'; sctx.lineWidth = 8; sctx.strokeRect(10, 10, 236, 236);
+      sctx.fillStyle = '#334155'; sctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      sctx.textAlign = 'center';
+      sctx.fillText('ESP-12E', 128, 112);
+      sctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      sctx.fillText('Wi-Fi 2.4G', 128, 148);
+      const shieldTex = new THREE.CanvasTexture(sc);
+      shieldTex.colorSpace = THREE.SRGBColorSpace;
+      const shield = new THREE.Mesh(
+        new THREE.BoxGeometry(1.55, 0.28, 1.65),
+        new THREE.MeshStandardMaterial({ map: shieldTex, metalness: 0.72, roughness: 0.28 })
+      );
+      shield.position.set(0, boardH / 2 + 0.14, -1.15);
+      shield.castShadow = true;
+      group.add(shield);
+
+      // On-board Blue LED_BUILTIN (near top-right of ESP-12E shield)
+      const builtinMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        emissive: 0x0ea5e9,
+        emissiveIntensity: 0.12,
+        roughness: 0.2
+      });
+      const builtinLed = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.11), builtinMat);
+      builtinLed.position.set(0.72, boardH / 2 + 0.05, -2.14);
+      group.add(builtinLed);
+
+      const builtinLight = new THREE.PointLight(0x38bdf8, 0, 2.8, 2);
+      builtinLight.position.set(0.72, boardH / 2 + 0.35, -2.14);
+      group.add(builtinLight);
+
+      const hc = document.createElement('canvas');
+      hc.width = 128; hc.height = 128;
+      const hctx = hc.getContext('2d');
+      const grad = hctx.createRadialGradient(64, 64, 5, 64, 64, 60);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.3, '#38bdf8');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      hctx.fillStyle = grad;
+      hctx.fillRect(0, 0, 128, 128);
+      const haloMat = new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(hc),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        opacity: 0
+      });
+      const builtinHalo = new THREE.Sprite(haloMat);
+      builtinHalo.position.set(0.72, boardH / 2 + 0.16, -2.14);
+      builtinHalo.scale.set(0.95, 0.95, 1);
+      group.add(builtinHalo);
+
+      const builtinRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.18, 0.27, 24),
+        new THREE.MeshBasicMaterial({ color: 0x0284c7, side: THREE.DoubleSide })
+      );
+      builtinRing.rotation.x = -Math.PI / 2;
+      builtinRing.position.set(0.72, boardH / 2 + 0.02, -2.14);
+      builtinRing.visible = false;
+      group.add(builtinRing);
+
+      const builtinLbl = makeLabelSprite('LED_BUILTIN (Blue)', '#0284c7', '#ffffff', 0.56);
+      builtinLbl.position.set(0.85, boardH / 2 + 0.72, -2.25);
+      builtinLbl.userData.isBuiltinLabel = true;
+      group.add(builtinLbl);
+
+      function setBuiltinLed(isOn) {
+        builtinMat.emissiveIntensity = isOn ? 2.6 : 0.1;
+        builtinLight.intensity = isOn ? 2.8 : 0;
+        haloMat.opacity = isOn ? 0.9 : 0;
+      }
+
+      // USB-UART IC, Regulator, Micro-USB Port, RST/FLASH Buttons
+      const ic = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.12, 0.68), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 }));
+      ic.position.set(0, boardH / 2 + 0.06, 0.75);
+      group.add(ic);
+
+      const reg = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.14, 0.32), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 }));
+      reg.position.set(-0.62, boardH / 2 + 0.07, 1.45);
+      group.add(reg);
+
+      const usbPort = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.26, 0.56), new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.85, roughness: 0.22 }));
+      usbPort.position.set(0, boardH / 2 + 0.13, boardL / 2 - 0.15);
+      usbPort.castShadow = true;
+      group.add(usbPort);
+
+      const btnBaseMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.6, roughness: 0.3 });
+      const btnCapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+      for (const bx of [-0.68, 0.68]) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.12, 0.24), btnBaseMat);
+        b.position.set(bx, boardH / 2 + 0.06, 2.12);
+        group.add(b);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 12), btnCapMat);
+        cap.position.set(bx, boardH / 2 + 0.14, 2.12);
+        group.add(cap);
+      }
+
+      // Header Pins
+      const headerMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+      const pinMetalMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.85, roughness: 0.25 });
+
+      const leftBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+      leftBar.position.set(-1.32, boardH / 2 + 0.08, 0);
+      group.add(leftBar);
+
+      const rightBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+      rightBar.position.set(1.32, boardH / 2 + 0.08, 0);
+      group.add(rightBar);
+
+      for (let i = 0; i < 15; i++) {
+        const pz = (i - 7) * PIN_PITCH;
+        for (const side of [-1, 1]) {
+          const px = side * 1.32;
+          const pin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.36, 0.06), pinMetalMat);
+          pin.position.set(px, boardH / 2 + 0.22, pz);
+          group.add(pin);
+
+          if (side === 1) {
+            const wPos = new THREE.Vector3(MCU_X + px, MCU_Y + boardH / 2 + 0.34, pz);
+            if (i === 5) pinWorldPos['3V3'] = wPos;
+            if (i === 6) pinWorldPos['GND'] = wPos;
+            if (i === 7) pinWorldPos['D5'] = wPos;
+          }
+        }
+      }
+
+      // Pin Highlight Rings & Labels
+      const pinRings = {};
+      const pinLabels = {};
+      const ringGeo = new THREE.RingGeometry(0.13, 0.22, 24);
+      const pinMeta = {
+        '3V3': { hex: 0xdc2626, bg: '#dc2626', text: '3V3',    dx: -0.82, dy: 0.52, dz: -0.10 },
+        'GND': { hex: 0x0f172a, bg: '#0f172a', text: 'GND',    dx: -0.82, dy: 0.48, dz:  0.08 },
+        'D5':  { hex: 0xea580c, bg: '#c2410c', text: 'D5 DHT', dx: -0.95, dy: 0.54, dz:  0.18 }
+      };
+
+      for (const [key, m] of Object.entries(pinMeta)) {
+        const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: m.hex, side: THREE.DoubleSide }));
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pinWorldPos[key].x, MCU_Y + boardH / 2 + 0.18, pinWorldPos[key].z);
+        ring.visible = false;
+        scene.add(ring);
+        pinRings[key] = ring;
+
+        const lbl = makeLabelSprite(m.text, m.bg, '#ffffff', 0.56);
+        lbl.position.set(pinWorldPos[key].x + m.dx, pinWorldPos[key].y + m.dy, pinWorldPos[key].z + m.dz);
+        lbl.userData.isPinLabel = true;
+        scene.add(lbl);
+        pinLabels[key] = lbl;
+      }
+
+      // Attachable Micro-USB Data Cable (for Lab 1.1)
+      const usbCableGroup = new THREE.Group();
+      const plugBody = new THREE.Mesh(
+        new THREE.BoxGeometry(0.86, 0.34, 1.05),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 })
+      );
+      plugBody.position.set(0, boardH / 2 + 0.14, boardL / 2 + 0.62);
+      plugBody.castShadow = true;
+      usbCableGroup.add(plugBody);
+
+      const plugBoot = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.22, 0.48, 16),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 })
+      );
+      plugBoot.rotation.x = Math.PI / 2;
+      plugBoot.position.set(0, boardH / 2 + 0.14, boardL / 2 + 1.32);
+      usbCableGroup.add(plugBoot);
+
+      const cableCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, boardH / 2 + 0.14, boardL / 2 + 1.52),
+        new THREE.Vector3(0.05, boardH / 2 + 0.04, boardL / 2 + 2.65),
+        new THREE.Vector3(0.35, -0.32, boardL / 2 + 4.10),
+        new THREE.Vector3(0.95, -0.40, boardL / 2 + 5.80)
+      ]);
+      const cableTube = new THREE.Mesh(
+        new THREE.TubeGeometry(cableCurve, 32, 0.125, 14, false),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 })
+      );
+      cableTube.castShadow = true;
+      usbCableGroup.add(cableTube);
+
+      const usbLbl = makeLabelSprite('USB Data Cable → PC (115200)', '#0f172a', '#7dd3fc', 0.62);
+      usbLbl.position.set(0.3, boardH / 2 + 0.85, boardL / 2 + 1.65);
+      usbCableGroup.add(usbLbl);
+
+      usbCableGroup.visible = false;
+      group.add(usbCableGroup);
+
+      scene.add(group);
+      return { group, pinRings, pinLabels, builtinRing, builtinLbl, setBuiltinLed, usbCableGroup };
+    }
+
+    const mcuObj = buildNodeMCU();
+
+    // =========================================================================
+    // 3. SHARED 400-POINT BREADBOARD (Used in Mode 1.2 / 1.3)
+    // =========================================================================
+    const BB_X = 0.95;
+    const BB_H = 0.72;
+    const BB_PITCH = 0.26;
+    const BB_ROWS = 30;
+    const BB_W = 4.6;
+    const BB_L = 8.4;
+
+    const COL_OFFSETS = {
+      a: -1.30, b: -1.04, c: -0.78, d: -0.52, e: -0.26,
+      f:  0.26, g:  0.52, h:  0.78, i:  1.04, j:  1.30
+    };
+
+    function holePos(col, row) {
+      return new THREE.Vector3(BB_X + COL_OFFSETS[col], BB_H, (row - 15.5) * BB_PITCH);
+    }
+
+    function railPos(side, polarity, row) {
+      let rx = 0;
+      if (side === 'L') rx = polarity === '+' ? -1.93 : -1.73;
+      else rx = polarity === '+' ? 1.73 : 1.93;
+      return new THREE.Vector3(BB_X + rx, BB_H, (row - 15.5) * BB_PITCH);
+    }
+
+    const rowTraceMeshes = {};
+    const railTraceMeshes = {};
+
+    function buildBreadboard() {
+      const group = new THREE.Group();
+
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1860;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fafaf8';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+      const toPxX = (relX) => ((relX + BB_W / 2) / BB_W) * c.width;
+      const toPxY = (relZ) => ((relZ + BB_L / 2) / BB_L) * c.height;
+
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(-2.07), 78); ctx.lineTo(toPxX(-2.07), c.height - 78); ctx.stroke();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(-1.60), 78); ctx.lineTo(toPxX(-1.60), c.height - 78); ctx.stroke();
+
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(1.60), 78); ctx.lineTo(toPxX(1.60), c.height - 78); ctx.stroke();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(toPxX(2.07), 78); ctx.lineTo(toPxX(2.07), c.height - 78); ctx.stroke();
+
+      ctx.font = '700 30px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#dc2626';
+      ctx.fillText('+', toPxX(-1.93), 42); ctx.fillText('+', toPxX(1.73), 42);
+      ctx.fillText('+', toPxX(-1.93), c.height - 38); ctx.fillText('+', toPxX(1.73), c.height - 38);
+      ctx.fillStyle = '#2563eb';
+      ctx.fillText('-', toPxX(-1.73), 42); ctx.fillText('-', toPxX(1.93), 42);
+      ctx.fillText('-', toPxX(-1.73), c.height - 38); ctx.fillText('-', toPxX(1.93), c.height - 38);
+
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fillRect(toPxX(-0.13), 36, toPxX(0.13) - toPxX(-0.13), c.height - 72);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      for (const [col, ox] of Object.entries(COL_OFFSETS)) {
+        const px = toPxX(ox);
+        ctx.fillText(col, px, 38);
+        ctx.fillText(col, px, c.height - 34);
+      }
+
+      const labRows = new Set([10, 11, 12]);
+      const showRows = new Set([1, 5, 10, 11, 12, 15, 20, 25, 30]);
+      for (let r = 1; r <= BB_ROWS; r++) {
+        const py = toPxY((r - 15.5) * BB_PITCH);
+        if (showRows.has(r)) {
+          const hi = labRows.has(r);
+          ctx.fillStyle = hi ? '#0284c7' : '#64748b';
+          ctx.font = hi ? '700 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif' : '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+          ctx.fillText(String(r), toPxX(-1.46), py);
+          ctx.fillText(String(r), toPxX(1.46), py);
+        }
+      }
+
+      for (let r = 1; r <= BB_ROWS; r++) {
+        const py = toPxY((r - 15.5) * BB_PITCH);
+        for (const ox of Object.values(COL_OFFSETS)) {
+          const px = toPxX(ox);
+          ctx.fillStyle = '#334155'; ctx.fillRect(px - 10, py - 10, 20, 20);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 6, py - 6, 12, 12);
+        }
+        if (r >= 2 && r <= 30) {
+          for (const rx of [-1.93, -1.73, 1.73, 1.93]) {
+            const px = toPxX(rx);
+            ctx.fillStyle = '#475569'; ctx.fillRect(px - 9, py - 9, 18, 18);
+          }
+        }
+      }
+
+      const bbTex = new THREE.CanvasTexture(c);
+      bbTex.colorSpace = THREE.SRGBColorSpace;
+      bbTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+      const sideMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f0, roughness: 0.65 });
+      const topMat = new THREE.MeshStandardMaterial({ map: bbTex, roughness: 0.55 });
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(BB_W, BB_H, BB_L),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+      );
+      body.position.set(BB_X, BB_H / 2, 0);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      group.add(body);
+
+      const rowColors = { 10: 0xea580c, 11: 0xef4444, 12: 0x334155 };
+      for (const [rStr, colHex] of Object.entries(rowColors)) {
+        const r = Number(rStr);
+        const bar = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.34, 0.22),
+          new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 0.36, side: THREE.DoubleSide })
+        );
+        bar.rotation.x = -Math.PI / 2;
+        bar.position.set(BB_X - 0.78, BB_H + 0.008, (r - 15.5) * BB_PITCH);
+        bar.visible = false;
+        group.add(bar);
+        rowTraceMeshes[r] = bar;
+      }
+
+      const railDefs = {
+        'L+': { rx: -1.93, col: 0xef4444 },
+        'L-': { rx: -1.73, col: 0x2563eb }
+      };
+      for (const [k, rd] of Object.entries(railDefs)) {
+        const strip = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.18, 7.6),
+          new THREE.MeshBasicMaterial({ color: rd.col, transparent: true, opacity: 0.32, side: THREE.DoubleSide })
+        );
+        strip.rotation.x = -Math.PI / 2;
+        strip.position.set(BB_X + rd.rx, BB_H + 0.009, 0.13);
+        strip.visible = false;
+        group.add(strip);
+        railTraceMeshes[k] = strip;
+      }
+
+      scene.add(group);
+      return group;
+    }
+
+    const breadboardGroup = buildBreadboard();
+
+    // =========================================================================
+    // 4. 3D COMPONENT BUILDERS (Jumper Wire & DHT11)
+    // =========================================================================
+    function createJumperWire(startPt, endPt, midCtrlPts, wireHex, labelText, labelBg, startIsBreadboard = false, endIsBreadboard = true) {
+      const g = new THREE.Group();
+      const dupontMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+      const wireMat = new THREE.MeshStandardMaterial({ color: wireHex, roughness: 0.36, metalness: 0.05 });
+
+      const addEnd = (pt, isBB) => {
+        const h = new THREE.Mesh(new THREE.BoxGeometry(0.145, isBB ? 0.34 : 0.36, 0.145), dupontMat);
+        h.position.set(pt.x, pt.y + (isBB ? 0.20 : 0.10), pt.z);
+        h.castShadow = true;
+        g.add(h);
+
+        if (isBB) {
+          const tip = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.024, 0.024, 0.16, 8),
+            new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.2 })
+          );
+          tip.position.set(pt.x, pt.y + 0.02, pt.z);
+          g.add(tip);
+
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.072, 0.128, 18),
+            new THREE.MeshBasicMaterial({ color: wireHex, side: THREE.DoubleSide })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(pt.x, pt.y + 0.014, pt.z);
+          g.add(ring);
+        }
+      };
+
+      addEnd(startPt, startIsBreadboard);
+      addEnd(endPt, endIsBreadboard);
+
+      const pts = [
+        new THREE.Vector3(startPt.x, startPt.y + (startIsBreadboard ? 0.36 : 0.26), startPt.z),
+        ...midCtrlPts,
+        new THREE.Vector3(endPt.x, endPt.y + (endIsBreadboard ? 0.36 : 0.26), endPt.z)
+      ];
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 44, 0.050, 12, false), wireMat);
+      tube.castShadow = true;
+      g.add(tube);
+
+      if (labelText) {
+        const midPt = curve.getPoint(0.5);
+        const lbl = makeLabelSprite(labelText, labelBg, '#ffffff', 0.56);
+        lbl.position.set(midPt.x, midPt.y + 0.34, midPt.z);
+        g.add(lbl);
+      }
+      return g;
+    }
+
+    function createDHT11Module() {
+      const g = new THREE.Group();
+      const pData = holePos('e', 10);
+      const pVcc  = holePos('e', 11);
+      const pGnd  = holePos('e', 12);
+      const midZ  = pVcc.z;
+
+      const pinMetal = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.88, roughness: 0.22 });
+      const pinColors = [0xea580c, 0xdc2626, 0x1e293b];
+      [pData, pVcc, pGnd].forEach((pt, idx) => {
+        const pin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.36, 0.05), pinMetal);
+        pin.position.set(pt.x, BB_H + 0.14, pt.z);
+        g.add(pin);
+
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.068, 0.12, 16),
+          new THREE.MeshBasicMaterial({ color: pinColors[idx], side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pt.x, BB_H + 0.014, pt.z);
+        g.add(ring);
+      });
+
+      const hdr = new THREE.Mesh(
+        new THREE.BoxGeometry(0.18, 0.14, 0.78),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
+      );
+      hdr.position.set(pVcc.x, BB_H + 0.22, midZ);
+      g.add(hdr);
+
+      const pc = document.createElement('canvas');
+      pc.width = 512; pc.height = 384;
+      const pctx = pc.getContext('2d');
+      pctx.fillStyle = '#0f294d';
+      pctx.fillRect(0, 0, 512, 384);
+      pctx.strokeStyle = '#38bdf8';
+      pctx.lineWidth = 6;
+      pctx.strokeRect(8, 8, 496, 368);
+
+      pctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      pctx.textAlign = 'left';
+      pctx.textBaseline = 'middle';
+      pctx.fillStyle = '#fdba74'; pctx.fillText('DATA', 24, 98);
+      pctx.fillStyle = '#fca5a5'; pctx.fillText('VCC',  24, 192);
+      pctx.fillStyle = '#cbd5e1'; pctx.fillText('GND',  24, 286);
+
+      pctx.fillStyle = '#93c5fd';
+      pctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      pctx.fillText('DHT11', 280, 344);
+
+      const pcbTex = new THREE.CanvasTexture(pc);
+      pcbTex.colorSpace = THREE.SRGBColorSpace;
+
+      const pcbW = 1.65, pcbH = 0.11, pcbL = 1.12;
+      const pcbX = pVcc.x + pcbW / 2 - 0.10;
+      const pcbY = BB_H + 0.34;
+      const sideMat = new THREE.MeshStandardMaterial({ color: 0x0b1f3a, roughness: 0.5 });
+      const topMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.42 });
+      const pcb = new THREE.Mesh(
+        new THREE.BoxGeometry(pcbW, pcbH, pcbL),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+      );
+      pcb.position.set(pcbX, pcbY, midZ);
+      pcb.castShadow = true;
+      pcb.receiveShadow = true;
+      g.add(pcb);
+
+      const gc = document.createElement('canvas');
+      gc.width = 256; gc.height = 256;
+      const gctx = gc.getContext('2d');
+      gctx.fillStyle = '#0ea5e9';
+      gctx.fillRect(0, 0, 256, 256);
+      gctx.strokeStyle = '#0284c7';
+      gctx.lineWidth = 10;
+      gctx.strokeRect(5, 5, 246, 246);
+      gctx.fillStyle = '#0c4a6e';
+      for (let r = 0; r < 4; r++) {
+        for (let c2 = 0; c2 < 3; c2++) {
+          gctx.beginPath();
+          gctx.roundRect(26 + c2 * 72, 24 + r * 54, 58, 38, 6);
+          gctx.fill();
+        }
+      }
+      const gridTex = new THREE.CanvasTexture(gc);
+      gridTex.colorSpace = THREE.SRGBColorSpace;
+
+      const cageSide = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.38 });
+      const cageTop  = new THREE.MeshStandardMaterial({ map: gridTex, roughness: 0.35 });
+      const cage = new THREE.Mesh(
+        new THREE.BoxGeometry(0.98, 0.44, 0.86),
+        [cageSide, cageSide, cageTop, cageSide, cageSide, cageSide]
+      );
+      cage.position.set(pcbX + 0.26, pcbY + pcbH / 2 + 0.22, midZ);
+      cage.castShadow = true;
+      g.add(cage);
+
+      const pwrLedMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.8 });
+      const pwrLed = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.05, 0.08), pwrLedMat);
+      pwrLed.position.set(pcbX - 0.34, pcbY + pcbH / 2 + 0.025, midZ + 0.34);
+      g.add(pwrLed);
+
+      const badge = makeLabelSprite('DHT11 (e10-e12)', '#0284c7', '#ffffff', 0.64);
+      badge.position.set(pcbX + 0.30, pcbY + 0.96, midZ);
+      g.add(badge);
+
+      return { group: g, pwrLedMat };
+    }
+
+    // =========================================================================
+    // 5. BUILD CIRCUIT MODE GROUPS
+    // =========================================================================
+    const modeGroups = {};
+    const modeStepObjects = {};
+    let dhtDataWireObj = null;
+    let dhtObj = null;
+
+    // Mode 1.1 (NodeMCU Standalone)
+    const g11 = new THREE.Group();
+    scene.add(g11);
+    modeGroups.m11 = g11;
+    modeStepObjects.m11 = {};
+
+    // Mode 1.2 / 1.3 (NodeMCU + DHT11 on Breadboard)
+    const g12 = new THREE.Group();
+    scene.add(g12);
+    modeGroups.m12 = g12;
+    modeStepObjects.m12 = {};
+
+    // Step 1: 3V3 -> L+, GND -> L-
+    const s12_1 = new THREE.Group();
+    s12_1.add(createJumperWire(
+      pinWorldPos['3V3'], railPos('L', '+', 10),
+      [new THREE.Vector3(-2.35, 1.85, -0.82), new THREE.Vector3(-1.45, 1.65, -1.25)],
+      0xdc2626, '3V3 → L+', '#dc2626', false, true
+    ));
+    s12_1.add(createJumperWire(
+      pinWorldPos['GND'], railPos('L', '-', 13),
+      [new THREE.Vector3(-2.35, 1.65, -0.40), new THREE.Vector3(-1.25, 1.50, -0.58)],
+      0x1e293b, 'GND → L-', '#1e293b', false, true
+    ));
+    g12.add(s12_1);
+    modeStepObjects.m12[1] = s12_1;
+
+    // Step 2: DHT11 at e10-e12 + power jumpers L+->a11, L-->a12
+    const s12_2 = new THREE.Group();
+    dhtObj = createDHT11Module();
+    s12_2.add(dhtObj.group);
+    s12_2.add(createJumperWire(
+      railPos('L', '+', 11), holePos('a', 11),
+      [new THREE.Vector3(BB_X - 1.62, BB_H + 0.52, (11 - 15.5) * BB_PITCH)],
+      0xdc2626, null, '#dc2626', true, true
+    ));
+    s12_2.add(createJumperWire(
+      railPos('L', '-', 12), holePos('a', 12),
+      [new THREE.Vector3(BB_X - 1.52, BB_H + 0.48, (12 - 15.5) * BB_PITCH)],
+      0x1e293b, null, '#1e293b', true, true
+    ));
+    g12.add(s12_2);
+    modeStepObjects.m12[2] = s12_2;
+
+    // Step 3: D5 -> a10 (DATA)
+    const s12_3 = new THREE.Group();
+    dhtDataWireObj = createJumperWire(
+      pinWorldPos['D5'], holePos('a', 10),
+      [new THREE.Vector3(-2.15, 2.22, -0.55), new THREE.Vector3(-0.95, 2.02, -1.28)],
+      0xea580c, 'D5 → DATA (a10)', '#c2410c', false, true
+    );
+    s12_3.add(dhtDataWireObj);
+    g12.add(s12_3);
+    modeStepObjects.m12[3] = s12_3;
+
+    // =========================================================================
+    // 6. 2D SYNCED SVG SCHEMATICS
+    // =========================================================================
+    const SCHEMATICS = {
+      m11: `
+        <g id="sch-mcu" class="sch-item">
+          <rect x="28" y="26" width="132" height="146" rx="10" fill="#0f294a" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="94" y="52" text-anchor="middle" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="11" font-weight="700">NodeMCU</text>
+          <text x="94" y="68" text-anchor="middle" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9">ESP8266 (ESP-12E)</text>
+          <rect x="64" y="80" width="60" height="44" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+          <text x="94" y="106" text-anchor="middle" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">ESP-12E</text>
+          <rect x="76" y="156" width="36" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+          <text x="94" y="167" text-anchor="middle" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="7.5" font-weight="700">USB</text>
+        </g>
+
+        <g id="sch-usb" class="sch-item">
+          <path class="sch-wire" d="M 160 164 L 222 164 L 222 128 L 246 128" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+          <rect x="246" y="92" width="122" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <text x="307" y="114" text-anchor="middle" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="10.5" font-weight="700">Computer / IDE</text>
+          <text x="307" y="132" text-anchor="middle" fill="#0284c7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">Serial Monitor</text>
+          <text x="307" y="148" text-anchor="middle" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5">115200 baud</text>
+          <text x="200" y="156" text-anchor="middle" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5" font-weight="700">USB Data</text>
+        </g>
+
+        <g id="sch-led" class="sch-item">
+          <circle cx="136" cy="86" r="7" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          <path class="sch-wire" d="M 143 86 L 200 86 L 200 50 L 246 50" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <rect x="246" y="26" width="122" height="50" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="307" y="47" text-anchor="middle" fill="#0369a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="10" font-weight="700">LED_BUILTIN</text>
+          <text x="307" y="63" text-anchor="middle" fill="#0c4a6e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5">Active-LOW: 250ms ON</text>
+        </g>
+      `,
+      m12: `
+        <g id="sch-mcu" class="sch-item">
+          <rect x="18" y="24" width="112" height="150" rx="9" fill="#0f294a" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="74" y="45" text-anchor="middle" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="10.5" font-weight="700">NodeMCU</text>
+          <text x="74" y="60" text-anchor="middle" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5">ESP8266</text>
+          <text x="122" y="88" text-anchor="end" fill="#fca5a5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9.5" font-weight="700">3V3</text>
+          <text x="122" y="122" text-anchor="end" fill="#fdba74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9.5" font-weight="700">D5 (GPIO14)</text>
+          <text x="122" y="156" text-anchor="end" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9.5" font-weight="700">GND</text>
+          <circle cx="130" cy="84" r="3.5" fill="#dc2626"/>
+          <circle cx="130" cy="118" r="3.5" fill="#ea580c"/>
+          <circle cx="130" cy="152" r="3.5" fill="#1e293b"/>
+        </g>
+
+        <g id="sch-rails" class="sch-item">
+          <path class="sch-wire" d="M 130 84 L 250 84" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+          <path class="sch-wire" d="M 130 152 L 250 152" fill="none" stroke="#1e293b" stroke-width="2.6"/>
+          <text x="190" y="76" text-anchor="middle" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5" font-weight="700">L+ (3.3V)</text>
+          <text x="190" y="145" text-anchor="middle" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5" font-weight="700">L- (GND)</text>
+        </g>
+
+        <g id="sch-dht" class="sch-item">
+          <rect x="250" y="42" width="118" height="126" rx="9" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+          <rect x="284" y="54" width="72" height="58" rx="5" fill="#0284c7" stroke="#bae6fd" stroke-width="1.2"/>
+          <text x="320" y="88" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="11" font-weight="700">DHT11</text>
+          <text x="320" y="132" text-anchor="middle" fill="#e0f2fe" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8">e10–e12</text>
+          <text x="258" y="88" fill="#fef2f2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">VCC</text>
+          <text x="258" y="122" fill="#ffedd5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">DATA</text>
+          <text x="258" y="156" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="9" font-weight="700">GND</text>
+          <circle cx="250" cy="84" r="3.5" fill="#dc2626"/>
+          <circle cx="250" cy="118" r="3.5" fill="#ea580c"/>
+          <circle cx="250" cy="152" r="3.5" fill="#1e293b"/>
+        </g>
+
+        <g id="sch-data" class="sch-item">
+          <path class="sch-wire" d="M 130 118 L 250 118" fill="none" stroke="#ea580c" stroke-width="2.8"/>
+          <text x="190" y="110" text-anchor="middle" fill="#c2410c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif" font-size="8.5" font-weight="700">DATA (a10→e10)</text>
+        </g>
+      `
+    };
+
+    // =========================================================================
+    // 7. STEP DEFINITIONS
+    // =========================================================================
+    const MODES = {
+      m11: {
+        usesBreadboard: false,
+        schTitle: 'ผังวงจร 2D • โหมด 1.1 (NodeMCU Standalone)',
+        allSchIds: ['sch-mcu', 'sch-usb', 'sch-led'],
+        camPresets: {
+          overview: { pos: [-4.3, 8.6, 9.2], target: [-4.35, 0.65, 0.3] },
+          top:      { pos: [-4.35, 11.2, 0.5], target: [-4.35, 0.55, 0.3] },
+          focus:    { pos: [-2.6, 5.4, 4.6], target: [-4.15, 0.72, -1.6] },
+          nodemcu:  { pos: [-4.35, 6.4, 6.2], target: [-4.35, 0.65, 0.0] }
+        },
+        steps: [
+          {
+            id: 0,
+            badge: '1.1 • STEP 0 / 2 • เตรียมบอร์ด NodeMCU เปล่า',
+            title: 'วางบอร์ด NodeMCU ESP8266 เดี่ยว ๆ ยังไม่ต้องต่อเซนเซอร์',
+            desc: 'ใน Lab 1.1 เราจะทดสอบความพร้อมของบอร์ด การอัปโหลดโปรแกรม และ Serial Monitor ก่อน จึงยังไม่ต้องเสียบ Breadboard หรือเซนเซอร์ภายนอกใด ๆ',
+            coords: [
+              { label: 'บอร์ดที่ใช้', value: 'NodeMCU 1.0 (ESP-12E)', tone: 'blue' },
+              { label: 'วงจรภายนอก', value: 'ยังไม่ต่อเซนเซอร์', tone: 'green' }
+            ],
+            callout: {
+              type: 'info',
+              html: '<strong>เช็กก่อนเริ่ม:</strong> ติดตั้งแพ็กเกจบอร์ด <code>esp8266</code> ใน Arduino IDE 2.x และเลือก <code>Tools → Board → NodeMCU 1.0 (ESP-12E Module)</code>'
+            },
+            camPos: [-4.3, 8.6, 9.2],
+            camTarget: [-4.35, 0.65, 0.3],
+            activePins: [],
+            activeRows: [],
+            activeRails: [],
+            showUsb: false,
+            showBuiltinFocus: false,
+            schActive: ['sch-mcu'],
+            schDone: []
+          },
+          {
+            id: 1,
+            badge: '1.1 • STEP 1 / 2 • เชื่อมต่อสาย Micro-USB Data',
+            title: 'เสียบสาย Micro-USB Data เข้าคอมพิวเตอร์และเลือก COM Port',
+            desc: 'เสียบสาย Micro-USB ที่ส่งข้อมูลได้ (Data Cable) ระหว่าง NodeMCU กับคอมพิวเตอร์ จากนั้นตรวจสอบหมายเลขพอร์ต (เช่น COM4) ใน Device Manager และตั้ง Serial Monitor ที่ 115200 baud',
+            coords: [
+              { label: 'พอร์ตบนบอร์ด', value: 'Micro-USB (ด้านล่างบอร์ด)', tone: 'black' },
+              { label: 'ความเร็ว Serial', value: '115200 baud', tone: 'blue' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>หากไม่พบ COM Port:</strong> ให้ลองเปลี่ยนสาย USB (สายชาร์จมือถือบางเส้นไม่มีสายข้อมูล) และติดตั้งไดรเวอร์ <strong>CH340</strong> หรือ <strong>CP210x</strong> ให้ตรงกับชิปบนบอร์ด'
+            },
+            camPos: [-3.4, 7.6, 9.6],
+            camTarget: [-4.25, 0.65, 1.8],
+            activePins: [],
+            activeRows: [],
+            activeRails: [],
+            showUsb: true,
+            showBuiltinFocus: false,
+            schActive: ['sch-usb'],
+            schDone: ['sch-mcu']
+          },
+          {
+            id: 2,
+            badge: '1.1 • STEP 2 / 2 • ทดสอบ LED_BUILTIN & Serial Monitor',
+            title: 'อัปโหลด Code 1 แล้วสังเกตไฟสีน้ำเงินบน ESP-12E และข้อความ Serial',
+            desc: 'ไฟ LED_BUILTIN บนโมดูล ESP-12E ทำงานแบบ Active-LOW (สั่ง LOW = ติด 250 ms, สั่ง HIGH = ดับ 1750 ms) และทุก 2 วินาทีจะพิมพ์ Count และ Uptime (ms) ออกทาง Serial Monitor',
+            coords: [
+              { label: 'LED_BUILTIN', value: 'LOW = ติด (250ms) / HIGH = ดับ', tone: 'blue' },
+              { label: 'ข้อความเริ่มต้น', value: 'DTM67-342 | Lab 1.1 | Board Ready', tone: 'green' }
+            ],
+            checklist: [
+              'เห็นไฟสีน้ำเงินบนโมดูล ESP-12E กะพริบสั้นทุก ๆ 2 วินาที',
+              'Serial Monitor (115200 baud) แสดง Count=1, 2, 3... และ Uptime ms เพิ่มทีละ ~2000 ms',
+              'ดูการทำงานจริงได้จากแผง Simulator มุมล่างขวา!'
+            ],
+            callout: {
+              type: 'ok',
+              html: '<strong>พร้อมไปต่อ Lab 1.2!</strong> เมื่อทดสอบบอร์ดผ่านแล้ว คลิกแท็บ <strong>1.2 / 1.3</strong> ด้านบน (หรือกดปุ่มเลข <code>2</code>) เพื่อต่อเซนเซอร์ DHT11'
+            },
+            camPos: [-2.4, 5.2, 4.4],
+            camTarget: [-4.0, 0.72, -1.65],
+            activePins: [],
+            activeRows: [],
+            activeRails: [],
+            showUsb: true,
+            showBuiltinFocus: true,
+            schActive: ['sch-led'],
+            schDone: ['sch-mcu', 'sch-usb']
+          }
+        ]
+      },
+      m12: {
+        usesBreadboard: true,
+        schTitle: 'ผังวงจร 2D • โหมด 1.2 / 1.3 (NodeMCU + DHT11)',
+        allSchIds: ['sch-mcu', 'sch-rails', 'sch-dht', 'sch-data'],
+        camPresets: {
+          overview: { pos: [-1.1, 11.2, 11.4], target: [-1.1, 0.65, -0.4] },
+          top:      { pos: [-1.1, 13.8, 0.01], target: [-1.1, 0.65, -0.4] },
+          focus:    { pos: [1.6, 5.4, 3.8], target: [0.85, 0.9, -1.1] },
+          nodemcu:  { pos: [-4.5, 6.2, 5.8], target: [-4.1, 0.7, -0.5] }
+        },
+        steps: [
+          {
+            id: 0,
+            badge: '1.2/1.3 • STEP 0 / 3 • เตรียมอุปกรณ์และตัดไฟก่อนต่อสาย',
+            title: 'ถอดสาย USB ออกก่อน แล้วตรวจฉลากขาบนโมดูล DHT11 จริง',
+            desc: 'วาง NodeMCU ข้าง Breadboard เพื่อเตรียมต่อโมดูล DHT11 โดยผังนี้วาง DHT11 ไว้แถว 10–12 (ตำแหน่งเดียวกับ Lab 5.1) เพื่อความเรียบร้อยและต่อยอดได้ทันที',
+            coords: [
+              { label: 'ลำดับขาตามใบแลป', value: 'DATA – VCC – GND (3 ขา)', tone: 'orange' },
+              { label: 'แรงดันเลี้ยงโมดูล', value: '3.3 V (จากขา 3V3 เท่านั้น)', tone: 'red' }
+            ],
+            callout: {
+              type: 'warn',
+              html: '<strong>ความปลอดภัย:</strong> ถอดสาย USB ทุกครั้งก่อนเสียบสาย และอ่านตัวหนังสือสกรีนข้างขาบนบอร์ด DHT11 จริงทุกครั้ง (บางรุ่นเรียง <code>VCC - DATA - GND</code> หรือ <code>S / + / -</code>)'
+            },
+            camPos: [-1.1, 11.2, 11.4],
+            camTarget: [-1.1, 0.65, -0.4],
+            activePins: ['3V3', 'GND', 'D5'],
+            activeRows: [],
+            activeRails: [],
+            showUsb: false,
+            showBuiltinFocus: false,
+            schActive: ['sch-mcu'],
+            schDone: []
+          },
+          {
+            id: 1,
+            badge: '1.2/1.3 • STEP 1 / 3 • จ่ายไฟเลี้ยงราง Breadboard',
+            title: 'โยงสายไฟ 3V3 (แดง) เข้าราง L+ และ GND (ดำ) เข้าราง L-',
+            desc: 'เชื่อมต่อขา 3V3 และ GND จากฝั่งขวาของ NodeMCU มายังรางไฟซ้ายของ Breadboard เพื่อให้จ่ายไฟเลี้ยง 3.3 V และกราวด์ร่วมได้อย่างเป็นระเบียบ',
+            coords: [
+              { label: 'สายสีแดง (ไฟบวก)', value: 'NodeMCU 3V3 → รางแดง L+', tone: 'red' },
+              { label: 'สายสีดำ (กราวด์)', value: 'NodeMCU GND → รางน้ำเงิน L-', tone: 'black' }
+            ],
+            camPos: [-2.1, 7.6, 7.8],
+            camTarget: [-2.2, 0.8, -0.9],
+            activePins: ['3V3', 'GND'],
+            activeRows: [],
+            activeRails: ['L+', 'L-'],
+            showUsb: false,
+            showBuiltinFocus: false,
+            schActive: ['sch-rails'],
+            schDone: ['sch-mcu']
+          },
+          {
+            id: 2,
+            badge: '1.2/1.3 • STEP 2 / 3 • เสียบโมดูล DHT11 และไฟเลี้ยง',
+            title: 'เสียบ DHT11 ที่ e10 (DATA), e11 (VCC), e12 (GND) + จัมเปอร์ไฟ',
+            desc: 'เสียบขาทั้ง 3 ของ DHT11 ลงคอลัมน์ e แถว 10, 11, 12 ตามลำดับ จากนั้นโยงสายสีแดงจากราง L+ เข้า a11 (VCC) และสายสีดำจากราง L- เข้า a12 (GND)',
+            coords: [
+              { label: 'DHT11 ขา DATA', value: 'รู e10 (รอรับสาย D5)', tone: 'orange' },
+              { label: 'DHT11 ขา VCC', value: 'รู e11 ← รางแดง L+ (เข้า a11)', tone: 'red' },
+              { label: 'DHT11 ขา GND', value: 'รู e12 ← รางน้ำเงิน L- (เข้า a12)', tone: 'black' }
+            ],
+            callout: {
+              type: 'info',
+              html: '<strong>หลัก Breadboard:</strong> รู <code>a–e</code> ในแถวเดียวกันเชื่อมถึงกันภายใน ดังนั้นเสียบสายที่ <code>a11</code> จะส่งไฟต่อไปยังขา <code>VCC</code> ที่ <code>e11</code> ทันที'
+            },
+            camPos: [1.6, 5.4, 3.8],
+            camTarget: [0.85, 0.9, -1.1],
+            activePins: [],
+            activeRows: [10, 11, 12],
+            activeRails: ['L+', 'L-'],
+            showUsb: false,
+            showBuiltinFocus: false,
+            schActive: ['sch-dht'],
+            schDone: ['sch-mcu', 'sch-rails']
+          },
+          {
+            id: 3,
+            badge: '1.2/1.3 • STEP 3 / 3 • ต่อสายสัญญาณ DATA & พร้อมจำลอง!',
+            title: 'ต่อสายสัญญาณสีส้มจาก NodeMCU D5 (GPIO14) เข้า a10',
+            desc: 'เชื่อมสายสัญญาณสีส้มจากขา D5 ไปยังรู a10 (ร่วมแถวเดียวกับขา DATA ที่ e10) เมื่อตรวจสายครบแล้วจึงเสียบสาย USB และอัปโหลด Lab 1.2 หรือ Lab 1.3',
+            coords: [
+              { label: 'สายสัญญาณ DATA (ส้ม)', value: 'NodeMCU D5 → รู a10 (แถวเดียวกับ e10)', tone: 'orange' },
+              { label: 'Library ที่ใช้', value: 'DHT sensor library by Adafruit', tone: 'blue' }
+            ],
+            checklist: [
+              'ตรวจลำดับขา DATA / VCC / GND บน DHT11 ตรงกับสายส้ม / แดง / ดำ',
+              'ตั้ง Serial Monitor หรือ Serial Plotter เป็น 115200 baud (ห้ามเปิดชนกัน)',
+              'ทดลองปรับอุณหภูมิ/ความชื้น และกด "สายหลุด" ในแผง Simulator มุมล่างขวา!'
+            ],
+            callout: {
+              type: 'ok',
+              html: '<strong>วงจร Lab 1.2 &amp; 1.3 สมบูรณ์ครบทุกจุด!</strong> ลองกดปุ่ม <strong>เป่าปาก / กำมือ / สายหลุด</strong> และสลับดู <strong>1.2 Monitor</strong> กับ <strong>1.3 Plotter</strong> มุมล่างขวาได้เลยครับ'
+            },
+            camPos: [-1.1, 10.8, 11.0],
+            camTarget: [-1.1, 0.7, -0.6],
+            activePins: ['3V3', 'GND', 'D5'],
+            activeRows: [10, 11, 12],
+            activeRails: ['L+', 'L-'],
+            showUsb: true,
+            showBuiltinFocus: false,
+            schActive: ['sch-data'],
+            schDone: ['sch-mcu', 'sch-rails', 'sch-dht']
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 8. LIVE SIMULATOR ENGINE (Lab 1.1 Blink/Serial + Lab 1.2/1.3 DHT11/Plotter)
+    // =========================================================================
+    const simLiveDot = document.getElementById('simLiveDot');
+    const simTitleText = document.getElementById('simTitleText');
+    const dhtSubSwitch = document.getElementById('dhtSubSwitch');
+    const simPanel11 = document.getElementById('simPanel11');
+    const simPanel12 = document.getElementById('simPanel12');
+    const console11 = document.getElementById('console11');
+    const console12 = document.getElementById('console12');
+    const plotterWrap = document.getElementById('plotterWrap');
+    const plotterCanvas = document.getElementById('plotterCanvas');
+    const plotterCtx = plotterCanvas.getContext('2d');
+    const plotterStatusBadge = document.getElementById('plotterStatusBadge');
+    const led11Badge = document.getElementById('led11Badge');
+    const btn11Toggle = document.getElementById('btn11Toggle');
+    const btn11Reset = document.getElementById('btn11Reset');
+    const sliderTemp = document.getElementById('sliderTemp');
+    const sliderHum = document.getElementById('sliderHum');
+    const valTempLabel = document.getElementById('valTempLabel');
+    const valHumLabel = document.getElementById('valHumLabel');
+    const sim12Note = document.getElementById('sim12Note');
+
+    // Lab 1.1 State
+    const sim11 = {
+      running: true,
+      count: 0,
+      uptimeMs: 300,
+      cycleStartMs: performance.now(),
+      lastPrintedCycle: -1,
+      logs: ['<span class="log-hdr">DTM67-342 | Lab 1.1 | Board Ready</span>']
+    };
+
+    function renderConsole11() {
+      console11.innerHTML = sim11.logs.slice(-6).join('\n');
+      console11.scrollTop = console11.scrollHeight;
+    }
+
+    function resetSim11() {
+      sim11.count = 0;
+      sim11.uptimeMs = 300;
+      sim11.cycleStartMs = performance.now();
+      sim11.lastPrintedCycle = -1;
+      sim11.logs = ['<span class="log-hdr">DTM67-342 | Lab 1.1 | Board Ready</span>'];
+      renderConsole11();
+    }
+
+    btn11Toggle.addEventListener('click', () => {
+      sim11.running = !sim11.running;
+      btn11Toggle.textContent = sim11.running ? '⏸ หยุดชั่วคราว' : '▶ ทำงานต่อ';
+      btn11Toggle.classList.toggle('active', sim11.running);
+      if (sim11.running) {
+        sim11.cycleStartMs = performance.now() - (sim11.count * 2000);
+        sim11.lastPrintedCycle = sim11.count;
+      }
+    });
+    btn11Reset.addEventListener('click', resetSim11);
+
+    // Lab 1.2 / 1.3 State
+    const sim12 = {
+      subMode: '12', // '12' Monitor or '13' Plotter
+      preset: 'normal',
+      tempC: 23.2,
+      rhPct: 45.2,
+      fault: false,
+      timeMs: 0,
+      logs: ['<span class="log-hdr">DTM67-342 | Lab 1.2 | DHT11 Monitor</span>'],
+      history: []
+    };
+
+    // Seed initial plotter history so graph looks crisp immediately
+    for (let i = 0; i < 14; i++) {
+      sim12.history.push({ t: 23.2 + (Math.random() - 0.5) * 0.2, h: 45.2 + (Math.random() - 0.5) * 0.4 });
+    }
+
+    function pushDhtSample() {
+      sim12.timeMs += 2000;
+      if (sim12.fault) {
+        sim12.logs.push('<span class="log-err">ERROR: DHT11 read failed; check wiring.</span>');
+      } else {
+        const tVal = +(sim12.tempC + (Math.random() - 0.5) * 0.14).toFixed(1);
+        const hVal = +(sim12.rhPct + (Math.random() - 0.5) * 0.30).toFixed(1);
+        sim12.logs.push(`Time_ms=${sim12.timeMs} Temp C=${tVal.toFixed(1)} RH_pct=${hVal.toFixed(1)}`);
+        sim12.history.push({ t: tVal, h: hVal });
+        if (sim12.history.length > 26) sim12.history.shift();
+      }
+      if (sim12.logs.length > 24) sim12.logs.shift();
+      console12.innerHTML = sim12.logs.slice(-6).join('\n');
+      console12.scrollTop = console12.scrollHeight;
+      drawPlotter();
+    }
+
+    function drawPlotter() {
+      const W = plotterCanvas.width;
+      const H = plotterCanvas.height;
+      plotterCtx.fillStyle = '#020617';
+      plotterCtx.fillRect(0, 0, W, H);
+
+      // Horizontal grid lines (20, 40, 60, 80, 100)
+      plotterCtx.strokeStyle = 'rgba(148, 163, 184, 0.15)';
+      plotterCtx.lineWidth = 1;
+      plotterCtx.font = '600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      plotterCtx.fillStyle = '#64748b';
+      for (const v of [20, 40, 60, 80]) {
+        const y = H - ((v - 10) / 90) * (H - 10) - 5;
+        plotterCtx.beginPath(); plotterCtx.moveTo(24, y); plotterCtx.lineTo(W - 4, y); plotterCtx.stroke();
+        plotterCtx.fillText(String(v), 2, y + 3);
+      }
+
+      const pts = sim12.history;
+      if (pts.length < 2) return;
+      const plotW = W - 30;
+      const xAt = (i) => 26 + (i / (Math.max(pts.length - 1, 1))) * plotW;
+      const yAt = (v) => H - ((Math.max(10, Math.min(100, v)) - 10) / 90) * (H - 10) - 5;
+
+      // Humidity line (Orange)
+      plotterCtx.strokeStyle = '#fb923c';
+      plotterCtx.lineWidth = 2;
+      plotterCtx.beginPath();
+      pts.forEach((p, i) => {
+        const x = xAt(i), y = yAt(p.h);
+        if (i === 0) plotterCtx.moveTo(x, y); else plotterCtx.lineTo(x, y);
+      });
+      plotterCtx.stroke();
+
+      // Temp line (Sky Blue)
+      plotterCtx.strokeStyle = '#38bdf8';
+      plotterCtx.lineWidth = 2;
+      plotterCtx.beginPath();
+      pts.forEach((p, i) => {
+        const x = xAt(i), y = yAt(p.t);
+        if (i === 0) plotterCtx.moveTo(x, y); else plotterCtx.lineTo(x, y);
+      });
+      plotterCtx.stroke();
+
+      // Latest value pills
+      const last = pts[pts.length - 1];
+      plotterCtx.fillStyle = '#38bdf8';
+      plotterCtx.beginPath(); plotterCtx.arc(xAt(pts.length - 1), yAt(last.t), 3, 0, Math.PI * 2); plotterCtx.fill();
+      plotterCtx.fillStyle = '#fb923c';
+      plotterCtx.beginPath(); plotterCtx.arc(xAt(pts.length - 1), yAt(last.h), 3, 0, Math.PI * 2); plotterCtx.fill();
+    }
+
+    function updateSim12Visuals() {
+      valTempLabel.textContent = sim12.fault ? 'NaN' : `${sim12.tempC.toFixed(1)} °C`;
+      valHumLabel.textContent = sim12.fault ? 'NaN' : `${sim12.rhPct.toFixed(1)} %RH`;
+
+      document.querySelectorAll('#simPanel12 .sim-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.preset === sim12.preset);
+      });
+
+      const isPlotter = sim12.subMode === '13';
+      console12.style.display = isPlotter ? 'none' : 'block';
+      plotterWrap.style.display = isPlotter ? 'flex' : 'none';
+      document.getElementById('simSub12Btn').classList.toggle('active', !isPlotter);
+      document.getElementById('simSub13Btn').classList.toggle('active', isPlotter);
+
+      if (sim12.fault) {
+        simLiveDot.style.background = '#ef4444';
+        simLiveDot.style.boxShadow = '0 0 8px #ef4444';
+        plotterStatusBadge.textContent = 'NaN (Skipped)';
+        plotterStatusBadge.className = 'sim-state-badge error';
+        sim12Note.innerHTML = isPlotter
+          ? '<strong>Code 3 (isnan):</strong> เมื่ออ่านได้ <code>NaN</code> โค้ดจะ <code>return;</code> ข้ามรอบทันทีเพื่อไม่ให้เส้นกราฟตกเป็น 0!'
+          : '<strong>Code 2 (isnan):</strong> ตรวจพบค่า <code>NaN</code> (จำลองสาย DATA หลุด) → พิมพ์ <code>ERROR: DHT11 read failed</code> แทนการใส่ 0';
+      } else {
+        simLiveDot.style.background = '#22c55e';
+        simLiveDot.style.boxShadow = '0 0 8px #22c55e';
+        plotterStatusBadge.textContent = `T:${sim12.tempC.toFixed(1)} H:${sim12.rhPct.toFixed(1)}`;
+        plotterStatusBadge.className = 'sim-state-badge ok';
+        sim12Note.innerHTML = isPlotter
+          ? 'รูปแบบเอาต์พุต Code 3: <code>Temp_C:25.8\\tHumidity_pct:40.8</code> (ต้องปิด Serial Monitor ก่อนเปิด Plotter)'
+          : 'ลองกด <strong>เป่าปาก</strong> หรือเลื่อนสไลเดอร์ แล้วสลับดู <strong>1.3 Plotter</strong> หรือลองกด <strong>สายหลุด</strong> เพื่อทดสอบ <code>isnan()</code>';
+      }
+
+      // Visually disconnect orange DATA wire in 3D when simulating fault!
+      if (dhtDataWireObj && currentModeKey === 'm12' && currentStep === 3) {
+        dhtDataWireObj.position.y = sim12.fault ? 0.85 : 0;
+      }
+      drawPlotter();
+    }
+
+    document.querySelectorAll('#simPanel12 .sim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (currentModeKey === 'm12' && currentStep < 3) goToStep(3, true);
+        const p = btn.dataset.preset;
+        sim12.preset = p;
+        if (p === 'normal') { sim12.fault = false; sim12.tempC = 23.2; sim12.rhPct = 45.2; }
+        else if (p === 'breath') { sim12.fault = false; sim12.tempC = 24.8; sim12.rhPct = 79.2; }
+        else if (p === 'hand') { sim12.fault = false; sim12.tempC = 28.1; sim12.rhPct = 79.7; }
+        else if (p === 'fault') { sim12.fault = true; }
+        sliderTemp.value = sim12.tempC;
+        sliderHum.value = sim12.rhPct;
+        updateSim12Visuals();
+        pushDhtSample();
+      });
+    });
+
+    sliderTemp.addEventListener('input', () => {
+      if (currentModeKey === 'm12' && currentStep < 3) goToStep(3, true);
+      sim12.fault = false;
+      sim12.preset = 'custom';
+      sim12.tempC = parseFloat(sliderTemp.value);
+      updateSim12Visuals();
+    });
+
+    sliderHum.addEventListener('input', () => {
+      if (currentModeKey === 'm12' && currentStep < 3) goToStep(3, true);
+      sim12.fault = false;
+      sim12.preset = 'custom';
+      sim12.rhPct = parseFloat(sliderHum.value);
+      updateSim12Visuals();
+    });
+
+    document.querySelectorAll('#dhtSubSwitch .sim-lab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sim12.subMode = btn.dataset.sub;
+        updateSim12Visuals();
+      });
+    });
+
+    const simDock = document.getElementById('simDock');
+    const simCollapseBtn = document.getElementById('simCollapseBtn');
+    simCollapseBtn.addEventListener('click', () => {
+      const collapsed = simDock.classList.toggle('collapsed');
+      simCollapseBtn.textContent = collapsed ? '+' : '–';
+    });
+    if (window.innerWidth <= 960) {
+      simDock.classList.add('collapsed');
+      simCollapseBtn.textContent = '+';
+    }
+
+    // Periodic 1.2s simulated DHT11 tick (slightly faster than 2s for responsive demo)
+    setInterval(() => {
+      if (currentModeKey === 'm12' && currentStep >= 3) {
+        pushDhtSample();
+      }
+    }, 1200);
+
+    // =========================================================================
+    // 9. CAMERA CONTROLLER & STATE ENGINE
+    // =========================================================================
+    let currentModeKey = 'm11';
+    let currentStep = 0;
+    let camAnim = null;
+
+    function animateCameraTo(posArr, targetArr, durationMs = 650) {
+      camAnim = {
+        startTime: performance.now(),
+        duration: durationMs,
+        fromPos: camera.position.clone(),
+        toPos: new THREE.Vector3(...posArr),
+        fromTarget: controls.target.clone(),
+        toTarget: new THREE.Vector3(...targetArr)
+      };
+    }
+
+    controls.addEventListener('start', () => { camAnim = null; });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = MODES[currentModeKey].camPresets[btn.dataset.cam];
+        if (p) animateCameraTo(p.pos, p.target);
+      });
+    });
+
+    const stepContentEl = document.getElementById('stepContent');
+    const dotsBarEl = document.getElementById('dotsBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const hudStepText = document.getElementById('hudStepText');
+    const schematicSvg = document.getElementById('schematic-svg');
+    const schematicTitle = document.getElementById('schematicTitle');
+    const autoFocusToggle = document.getElementById('autoFocusToggle');
+    const traceToggle = document.getElementById('traceToggle');
+    const labelToggle = document.getElementById('labelToggle');
+
+    function updateTraces() {
+      const mode = MODES[currentModeKey];
+      const step = mode.steps[currentStep];
+      const show = traceToggle.checked && mode.usesBreadboard;
+      const activeRowSet = new Set(step.activeRows || []);
+      const activeRailSet = new Set(step.activeRails || []);
+
+      for (const [r, mesh] of Object.entries(rowTraceMeshes)) {
+        mesh.visible = show && activeRowSet.has(Number(r));
+      }
+      for (const [k, mesh] of Object.entries(railTraceMeshes)) {
+        mesh.visible = show && activeRailSet.has(k);
+      }
+    }
+    traceToggle.addEventListener('change', updateTraces);
+
+    function updateLabelVisibility() {
+      labelsEnabled = labelToggle.checked;
+      const mode = MODES[currentModeKey];
+      const usedPins = new Set(mode.steps[0].activePins);
+      allLabelSprites.forEach(sp => {
+        if (sp.userData.isPinLabel) {
+          const matchedKey = Object.keys(mcuObj.pinLabels).find(k => mcuObj.pinLabels[k] === sp);
+          sp.visible = labelsEnabled && usedPins.has(matchedKey);
+        } else if (sp.userData.isBuiltinLabel) {
+          sp.visible = labelsEnabled && currentModeKey === 'm11' && currentStep >= 2;
+        } else {
+          sp.visible = labelsEnabled;
+        }
+      });
+    }
+    labelToggle.addEventListener('change', updateLabelVisibility);
+
+    function switchMode(modeKey) {
+      currentModeKey = modeKey;
+      currentStep = 0;
+
+      document.querySelectorAll('.g3d-mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === modeKey);
+      });
+
+      const mode = MODES[modeKey];
+      for (const [k, grp] of Object.entries(modeGroups)) {
+        grp.visible = (k === modeKey);
+      }
+      breadboardGroup.visible = mode.usesBreadboard;
+
+      // Adapt Simulator Dock to active mode
+      const is11 = modeKey === 'm11';
+      simTitleText.textContent = is11 ? 'จำลอง Lab 1.1: LED_BUILTIN & Serial' : 'จำลอง Lab 1.2 / 1.3: DHT11 & Plotter';
+      dhtSubSwitch.style.display = is11 ? 'none' : 'inline-flex';
+      simPanel11.style.display = is11 ? 'flex' : 'none';
+      simPanel12.style.display = is11 ? 'none' : 'flex';
+      if (is11) {
+        resetSim11();
+      } else {
+        sim12.fault = false;
+        sim12.preset = 'normal';
+        updateSim12Visuals();
+      }
+
+      schematicTitle.textContent = mode.schTitle;
+      schematicSvg.innerHTML = SCHEMATICS[modeKey];
+
+      dotsBarEl.innerHTML = '';
+      mode.steps.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'step-dot-btn';
+        btn.textContent = s.id;
+        btn.title = s.title;
+        btn.addEventListener('click', () => goToStep(s.id));
+        dotsBarEl.appendChild(btn);
+      });
+
+      goToStep(0, true);
+    }
+
+    function goToStep(idx, forceCamera = false) {
+      const mode = MODES[currentModeKey];
+      const maxIdx = mode.steps.length - 1;
+      currentStep = Math.max(0, Math.min(maxIdx, idx));
+      const s = mode.steps[currentStep];
+
+      const objs = modeStepObjects[currentModeKey];
+      for (let k = 1; k <= maxIdx; k++) {
+        if (objs[k]) objs[k].visible = k <= currentStep;
+      }
+
+      mcuObj.usbCableGroup.visible = !!s.showUsb;
+      mcuObj.builtinRing.visible = !!s.showBuiltinFocus;
+      if (dhtDataWireObj) dhtDataWireObj.position.y = (currentModeKey === 'm12' && currentStep === 3 && sim12.fault) ? 0.85 : 0;
+
+      updateLabelVisibility();
+      updateTraces();
+      for (const [pinKey, ring] of Object.entries(mcuObj.pinRings)) {
+        ring.visible = s.activePins.includes(pinKey);
+      }
+
+      mode.allSchIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('sch-dim', 'sch-done', 'sch-active');
+        if (s.schActive.includes(id)) el.classList.add('sch-active');
+        else if (s.schDone.includes(id)) el.classList.add('sch-done');
+        else el.classList.add('sch-dim');
+      });
+
+      hudStepText.textContent = s.badge;
+      dotsBarEl.querySelectorAll('.step-dot-btn').forEach((b, i) => {
+        b.classList.remove('active', 'done');
+        if (i === currentStep) b.classList.add('active');
+        else if (i < currentStep) b.classList.add('done');
+      });
+
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.disabled = currentStep === maxIdx;
+      nextBtn.textContent = currentStep === maxIdx ? 'ครบทุกขั้นแล้ว ✓' : 'ขั้นถัดไป →';
+
+      let html = `
+        <div class="step-header">
+          <span class="step-tag">${s.badge}</span>
+        </div>
+        <h2 class="step-title">${s.title}</h2>
+        <p class="step-desc">${s.desc}</p>
+        <div class="coord-box">
+          ${s.coords.map(c => `
+            <div class="coord-row">
+              <span class="coord-label">${c.label}</span>
+              <span class="pin-chip ${c.tone}">${c.value}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      if (s.checklist) {
+        html += `
+          <ul class="checklist">
+            ${s.checklist.map(item => `<li><span class="check-icon">✓</span><span>${item}</span></li>`).join('')}
+          </ul>
+        `;
+      }
+
+      if (s.callout) {
+        html += `<div class="callout ${s.callout.type === 'warn' ? 'warn' : s.callout.type === 'ok' ? 'ok' : ''}">${s.callout.html}</div>`;
+      }
+
+      stepContentEl.innerHTML = html;
+      stepContentEl.scrollTop = 0;
+
+      if (autoFocusToggle.checked || forceCamera) {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        if (currentStep === 0) {
+          document.querySelector('.cam-btn[data-cam="overview"]')?.classList.add('active');
+        }
+        animateCameraTo(s.camPos, s.camTarget);
+      }
+    }
+
+    document.querySelectorAll('.g3d-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+    });
+
+    const resetCamBtn = document.getElementById('resetCamBtn');
+    const optionsBtn = document.getElementById('optionsBtn');
+    const optionsPopover = document.getElementById('optionsPopover');
+    const legendBtn = document.getElementById('legendBtn');
+    const legendPopover = document.getElementById('legendPopover');
+
+    resetCamBtn.addEventListener('click', () => {
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.cam-btn[data-cam="overview"]')?.classList.add('active');
+      const p = MODES[currentModeKey].camPresets.overview;
+      if (p) animateCameraTo(p.pos, p.target);
+    });
+
+    function setPopoverOpen(btn, pop, open) {
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    optionsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = optionsPopover.hidden;
+      setPopoverOpen(legendBtn, legendPopover, false);
+      setPopoverOpen(optionsBtn, optionsPopover, willOpen);
+    });
+
+    legendBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = legendPopover.hidden;
+      setPopoverOpen(optionsBtn, optionsPopover, false);
+      setPopoverOpen(legendBtn, legendPopover, willOpen);
+    });
+
+    optionsPopover.addEventListener('click', (e) => e.stopPropagation());
+    legendPopover.addEventListener('click', (e) => e.stopPropagation());
+
+    document.addEventListener('click', () => {
+      setPopoverOpen(optionsBtn, optionsPopover, false);
+      setPopoverOpen(legendBtn, legendPopover, false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setPopoverOpen(optionsBtn, optionsPopover, false);
+        setPopoverOpen(legendBtn, legendPopover, false);
+      }
+    });
+    prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+    nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToStep(currentStep + 1);
+      if (e.key === 'ArrowLeft') goToStep(currentStep - 1);
+      if (e.key === '1') switchMode('m11');
+      if (e.key === '2') switchMode('m12');
+    });
+
+    // =========================================================================
+    // 10. RESIZE & ANIMATION LOOP
+    // =========================================================================
+    function handleResize() {
+      const parent = canvas.parentElement;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+    }
+    window.addEventListener('resize', handleResize);
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(handleResize).observe(canvas.parentElement);
+    }
+    handleResize();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      if (camAnim) {
+        const t = Math.min(1, (now - camAnim.startTime) / camAnim.duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
+        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, ease);
+        if (t >= 1) camAnim = null;
+      }
+
+      const pulse = 1 + 0.14 * Math.sin(now * 0.006);
+      for (const ring of Object.values(mcuObj.pinRings)) {
+        if (ring.visible) ring.scale.set(pulse, pulse, 1);
+      }
+      if (mcuObj.builtinRing.visible) {
+        mcuObj.builtinRing.scale.set(pulse, pulse, 1);
+      }
+
+      // Drive Lab 1.1 Built-in Blue LED (Active-LOW: 250ms ON / 1750ms OFF)
+      if (currentModeKey === 'm11' && sim11.running) {
+        const elapsed = now - sim11.cycleStartMs;
+        const phase = elapsed % 2000;
+        const cycleNum = Math.floor(elapsed / 2000);
+        // Visually give a crisp 380ms glow so 250ms pulse feels natural and unmistakable
+        const ledOn = phase < 380;
+        mcuObj.setBuiltinLed(ledOn);
+
+        led11Badge.textContent = ledOn ? 'LED: LOW (ON)' : 'LED: HIGH (OFF)';
+        led11Badge.className = 'sim-state-badge ' + (ledOn ? 'on' : 'off');
+        simLiveDot.style.background = ledOn ? '#38bdf8' : '#64748b';
+        simLiveDot.style.boxShadow = ledOn ? '0 0 8px #38bdf8' : 'none';
+
+        if (cycleNum > sim11.lastPrintedCycle && cycleNum > 0) {
+          sim11.lastPrintedCycle = cycleNum;
+          sim11.count = cycleNum;
+          sim11.uptimeMs = 300 + cycleNum * 2000;
+          sim11.logs.push(`Count=${sim11.count} Uptime ms=${sim11.uptimeMs}`);
+          if (sim11.logs.length > 24) sim11.logs.shift();
+          renderConsole11();
+        }
+      } else {
+        mcuObj.setBuiltinLed(false);
+      }
+
+      // DHT11 Power LED glow when wired
+      if (dhtObj) {
+        dhtObj.pwrLedMat.emissiveIntensity = (currentModeKey === 'm12' && currentStep >= 2) ? 0.9 : 0.05;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    switchMode('m11');
+    requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

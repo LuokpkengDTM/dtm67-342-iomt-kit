@@ -1,0 +1,8 @@
+_EXPORT_EXAM_USB/
+_backups/
+DTM67-342_IoMT_Kit/_backups/
+libraries/
+แนวทางเอาตัวรอด iot.1/
+__pycache__/
+.DS_Store
+Thumbs.db

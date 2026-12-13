@@ -1,0 +1,238 @@
+{
+  "ir-flame-photodiode": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_ir_flame_photodiode_1797176374591.jpg"
+  },
+  "ldr-module": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/07-component_photoresistor.html",
+    "url": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/07_photoresistor_module.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/07_photoresistor_module.png"
+    ]
+  },
+  "dupont-jumper-wires": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_dupont_jumper_wires_v2_1797176587307.jpg"
+  },
+  "gy-max30102": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/15-component_max30102.html",
+    "url": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/15_gy_max30102_module.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/15_gy_max30102_module.png"
+    ]
+  },
+  "ldr-bare": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_photoresistor.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/photoresistor.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/photoresistor.png"
+    ]
+  },
+  "water-level-hw038": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_water_level_hw038_1797176388994.jpg"
+  },
+  "lm35dz": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_lm35dz_1797176362112.jpg"
+  },
+  "dht11-module": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_dht11_module.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/dht11_pic.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/dht11_pic.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/Dht11.png"
+    ]
+  },
+  "hc-sr04": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/01-component_ultrasonic_module.html",
+    "url": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/01_ultrasonic.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/01_ultrasonic.png",
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/01_ultrasonic_principle.png"
+    ]
+  },
+  "tilt-switch-sw520d": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_tilt_switch.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/tilt_switch.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/tilt_switch.png"
+    ]
+  },
+  "dot-matrix-8x8": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_led_matrix.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/matrix_pic.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/matrix_pic.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/matrix_pin.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/matrix_internal.png"
+    ]
+  },
+  "hc-sr501": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/13-component_pir_motion.html",
+    "url": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/13_pir_module.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/13_pir_module.png",
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/13_pir_working_principle.jpg",
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/13_pir_module_back.png"
+    ]
+  },
+  "oled-ssd1306": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/22-component_oled.html",
+    "url": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/22_OLED.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/22_OLED.png"
+    ]
+  },
+  "lcd-1602": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/21-component_i2c_lcd1602.html",
+    "url": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/21_i2c_lcd.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/21_i2c_lcd.png",
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/21_ic2_lcd_2.png",
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/21_i2c_address.jpg",
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/21_back_lcd1602.jpg"
+    ]
+  },
+  "rfid-rc522": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_mfrc522_module.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/image2301.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/image2301.png"
+    ]
+  },
+  "seven-seg-1digit": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_7_segment.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/7-seg.jpg",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/7-seg.jpg",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/segment_cathode.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/segment_code.png"
+    ]
+  },
+  "stepper-28byj48": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_stepper_motor.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/step_stepper.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/step_stepper.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/step_interal.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/step_uln2003.png"
+    ]
+  },
+  "led-5mm-colors": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_led.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/LED.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/LED.png"
+    ]
+  },
+  "servo-sg90": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_servo_sg90.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/servo.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/servo.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/servo_internal.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/servo_duty.png"
+    ]
+  },
+  "rgb-led-ky016": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/24-component_rgb.html",
+    "url": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/24_rgb_module.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/24_rgb_module.png",
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/24_rgb_module_2.png"
+    ]
+  },
+  "seven-seg-4digit": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_seven_seg_4digit_1797176560620.jpg"
+  },
+  "driver-uln2003": {
+    "source": "SunFounder Open Documentation",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/step_uln2003.png"
+  },
+  "passive-buzzer": {
+    "source": "SunFounder Open Documentation (cropped right: green PCB bottom)",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/buzzer.png"
+  },
+  "active-buzzer": {
+    "source": "SunFounder Open Documentation (cropped left: sealed bottom)",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/buzzer.png"
+  },
+  "potentiometer-b10k": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_potentiometer_b10k_1797176397845.jpg"
+  },
+  "resistors-assorted": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_resistor.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/resistor.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/resistor.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/resistance_card.jpg",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/220ohm.jpg"
+    ]
+  },
+  "ic-74hc595": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_shared/component/cpn_74hc595.html",
+    "url": "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/74HC595.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/74HC595.png",
+      "https://docs.sunfounder.com/projects/davinci-kit/en/latest/_images/74hc595_pin.png"
+    ]
+  },
+  "bag-left-joystick-relay": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/19-component_joystick.html",
+    "url": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/19_joystick.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/19_joystick.png",
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/19_joystick_xy.png"
+    ]
+  },
+  "keypad-4x4-tactile": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_keypad_4x4_tactile_1797176369678.jpg"
+  },
+  "bag-right-rtc-ds1302": {
+    "source": "SunFounder Open Documentation",
+    "page": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/16-component_rtc_ds1302.html",
+    "url": "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/16_DS1302_module.png",
+    "all_candidates": [
+      "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/_images/16_DS1302_module.png"
+    ]
+  },
+  "tactile-button-cap": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_tactile_button_cap_1797176381975.jpg"
+  },
+  "nodemcu-v3-base-shield": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_nodemcu_v3_base_shield_1797176366531.jpg"
+  },
+  "sound-sensor-hw484": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_sound_sensor_hw484_1797176376246.jpg"
+  },
+  "led-5mm-clear-ir": {
+    "source": "Studio Reference Render (White-BG)",
+    "file": "raw_led_5mm_clear_ir_1797176388421.jpg"
+  }
+}

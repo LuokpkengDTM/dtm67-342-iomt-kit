@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <title>DTM67-342 IoMT Lab 3: 3D Step-by-Step Wiring Guide</title>
+  <script>if (window.self !== window.top) document.documentElement.classList.add('in-iframe');</script>
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/tokens.css" />
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/guide3d.css" />
+  <script src="../DTM67-342_IoMT_Kit/assets/theme.js"></script>
+</head>
+<body>
+  <header class="g3d-header">
+    <div class="g3d-brand">
+      <a class="hub-back-link" href="../DTM67-342_IoMT_Kit/index.html" title="กลับหน้าหลัก DTM67-342 IoMT Offline Exam Kit">← IoMT Hub</a>
+      <span class="brand-badge">LAB 3</span>
+      <h1>คู่มือต่อวงจร 3D: NodeMCU + LDR Voltage Divider (A0)</h1>
+    </div>
+
+    <div class="g3d-actions">
+      <button type="button" class="g3d-icon-btn" id="resetCamBtn" aria-label="รีเซ็ตมุมกล้องกลับค่าเริ่มต้น" title="รีเซ็ตมุมกล้องกลับค่าเริ่มต้น">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>รีเซ็ตกล้อง</span>
+      </button>
+
+      <button type="button" class="g3d-icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดสี สว่าง/มืด" title="สลับเป็นโหมดมืด">
+        <span data-theme-icon="light" style="display:none" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+        <span data-theme-icon="dark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+        <span data-theme-label>โหมดมืด</span>
+      </button>
+
+      <div class="g3d-popover-wrap">
+        <button type="button" class="g3d-icon-btn" id="optionsBtn" aria-label="ตัวเลือกการแสดงผล 3D" aria-expanded="false" aria-controls="optionsPopover">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+          <span>ตัวเลือก</span>
+        </button>
+        <div class="g3d-popover" id="optionsPopover" hidden>
+          <div class="g3d-popover-title">ตัวเลือกการแสดงผล 3D</div>
+          <label class="g3d-check-row" title="เลื่อนกล้องไปยังจุดที่กำลังต่อสายอัตโนมัติ">
+            <span>โฟกัสกล้องอัตโนมัติ</span>
+            <input type="checkbox" id="autoFocusToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="แสดงแถบเชื่อมต่อภายในแถว Breadboard">
+            <span>แนวเชื่อม Breadboard</span>
+            <input type="checkbox" id="traceToggle" checked />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: 3D Interactive Viewport -->
+    <section class="viewport-wrap">
+      <canvas id="canvas3d"></canvas>
+
+      <div class="hud-top-left">
+        <div class="hud-pill">
+          <span class="step-dot-live"></span>
+          <span id="hudStepText">Step 0 / 6 • เตรียมอุปกรณ์</span>
+        </div>
+        <div class="legend-toggle-wrap">
+          <button type="button" class="legend-toggle-btn" id="legendBtn" aria-expanded="false" aria-controls="legendPopover">? สีสายไฟ</button>
+          <div class="legend-popover" id="legendPopover" hidden>
+            <div class="legend-item"><span class="swatch" style="background:#dc2626"></span>3V3 (แดง)</div>
+            <div class="legend-item"><span class="swatch" style="background:#1e293b"></span>GND (ดำ)</div>
+            <div class="legend-item"><span class="swatch" style="background:#eab308"></span>A0 (เหลือง)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-center">
+        <button class="cam-btn active" data-cam="overview">มุมมองรวม</button>
+        <button class="cam-btn" data-cam="top">มองจากด้านบน</button>
+        <button class="cam-btn" data-cam="breadboard">ซูม Breadboard</button>
+        <button class="cam-btn" data-cam="nodemcu">ซูม NodeMCU</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: 2D Schematic + Stepper Panel -->
+    <aside class="side-panel">
+      <div class="schematic-section">
+        <div class="section-label">
+          <span>ผังวงจร 2D (อ้างอิงใบแลปข้อ 5)</span>
+          <span class="sync-badge">ซิงก์กับ 3D</span>
+        </div>
+        <div class="schematic-card">
+          <svg id="schematic-svg" viewBox="0 0 380 205" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrLight" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#d97706" />
+              </marker>
+            </defs>
+
+            <!-- NodeMCU Box -->
+            <g id="sch-mcu" class="sch-item sch-done">
+              <rect x="28" y="24" width="96" height="162" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" />
+              <text x="76" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">NodeMCU</text>
+              <text x="76" y="120" text-anchor="middle" font-size="9" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">ESP8266</text>
+
+              <!-- Left Pins -->
+              <line x1="18" y1="42" x2="28" y2="42" stroke="#334155" stroke-width="1.5" />
+              <text x="33" y="45" font-size="9.5" font-weight="700" fill="#b45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">A0</text>
+              <text x="33" y="64" font-size="8" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">GND</text>
+              <text x="33" y="80" font-size="8" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">VV</text>
+              <text x="33" y="168" font-size="8" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">GND</text>
+              <text x="33" y="180" font-size="8" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">Vin</text>
+
+              <!-- Right Pins -->
+              <text x="119" y="45" text-anchor="end" font-size="8" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">D0–D4</text>
+              <line x1="124" y1="88" x2="136" y2="88" stroke="#dc2626" stroke-width="1.8" />
+              <text x="119" y="91" text-anchor="end" font-size="9.5" font-weight="700" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">3V3</text>
+              <text x="119" y="135" text-anchor="end" font-size="8" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">D5–D8</text>
+              <line x1="124" y1="172" x2="136" y2="172" stroke="#0f172a" stroke-width="1.8" />
+              <text x="119" y="175" text-anchor="end" font-size="9.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">GND</text>
+            </g>
+
+            <!-- Step 4: Wire 3V3 -> R1 -->
+            <g id="sch-wire-3v3" class="sch-item sch-dim">
+              <path class="sch-wire" d="M 134 88 L 164 88" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="136" cy="88" r="3" fill="#dc2626" />
+              <text x="148" y="81" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">a5</text>
+            </g>
+
+            <!-- Step 1: R1 (1k) -->
+            <g id="sch-r1" class="sch-item sch-dim">
+              <path class="sch-wire" d="M 164 88 L 171 88 L 175 80 L 181 96 L 187 80 L 193 96 L 199 80 L 203 88 L 214 88" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+              <text x="188" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">R1 1kΩ</text>
+              <text x="188" y="109" text-anchor="middle" font-size="8" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">e5 → e9</text>
+            </g>
+
+            <!-- Step 2: LDR -->
+            <g id="sch-ldr" class="sch-item sch-dim">
+              <line class="sch-wire" x1="214" y1="88" x2="236" y2="88" stroke="#d97706" stroke-width="2.2" />
+              <circle cx="258" cy="88" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.2" />
+              <path d="M 241 88 L 246 88 L 249 81 L 254 95 L 259 81 L 264 95 L 269 81 L 272 88 L 276 88" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" />
+              <line class="sch-wire" x1="278" y1="88" x2="316" y2="88" stroke="#d97706" stroke-width="2.2" />
+              <!-- Light arrows -->
+              <line x1="268" y1="54" x2="260" y2="64" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrLight)" />
+              <line x1="278" y1="58" x2="270" y2="68" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrLight)" />
+              <text x="250" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">LDR</text>
+              <text x="258" y="121" text-anchor="middle" font-size="8" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">d9 → d15</text>
+            </g>
+
+            <!-- Step 3: R2 (10k) -->
+            <g id="sch-r2" class="sch-item sch-dim">
+              <path class="sch-wire" d="M 316 88 L 316 108 L 308 112 L 324 118 L 308 124 L 324 130 L 308 136 L 324 142 L 316 146 L 316 172" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+              <text x="349" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">R2</text>
+              <text x="349" y="137" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">10kΩ</text>
+              <text x="349" y="150" text-anchor="middle" font-size="7.8" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">e15→e21</text>
+            </g>
+
+            <!-- Step 5: Wire GND -> R2 -->
+            <g id="sch-wire-gnd" class="sch-item sch-dim">
+              <path class="sch-wire" d="M 134 172 L 316 172" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="136" cy="172" r="3" fill="#0f172a" />
+              <circle cx="316" cy="172" r="3" fill="#0f172a" />
+              <text x="225" y="185" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">GND → รู a21</text>
+            </g>
+
+            <!-- Step 6: Wire A0 -> Junction (Row 15) -->
+            <g id="sch-wire-a0" class="sch-item sch-dim">
+              <path class="sch-wire" d="M 18 42 L 10 42 L 10 14 L 316 14 L 316 88" fill="none" stroke="#eab308" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+              <circle cx="316" cy="88" r="4.5" fill="#eab308" stroke="#854d0e" stroke-width="1.3" />
+              <rect x="132" y="4" width="106" height="16" rx="4" fill="#fefce8" stroke="#eab308" stroke-width="1" />
+              <text x="185" y="15" text-anchor="middle" font-size="8.5" font-weight="700" fill="#854d0e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Leelawadee UI', system-ui, sans-serif">A0 → แถว 15 (a15)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Dynamic Step Details -->
+      <div class="step-content" id="stepContent"></div>
+
+      <!-- Stepper Footer -->
+      <div class="step-footer">
+        <div class="dots-bar" id="dotsBar"></div>
+        <div class="nav-row">
+          <button class="nav-btn" id="prevBtn">← ย้อนกลับ</button>
+          <button class="nav-btn primary" id="nextBtn">ขั้นถัดไป →</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../DTM67-342_IoMT_Kit/vendor/three.bundle.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const THREE = window.THREE;
+      const OrbitControls = window.OrbitControls;
+
+    // =========================================================================
+    // 1. STEP DEFINITIONS (Synced between 3D Scene & 2D Schematic)
+    // =========================================================================
+    const STEPS = [
+      {
+        id: 0,
+        badge: 'STEP 0 / 6 • เตรียมความพร้อม',
+        title: 'จัดวาง NodeMCU คู่กับ Breadboard และเช็กความปลอดภัย',
+        desc: 'วางบอร์ด NodeMCU ESP8266 ไว้ด้านซ้ายของ Breadboard 400 รู เพื่อให้มองเห็นขา 3V3, GND และ A0 ชัดเจน (ใช้ได้ทั้งรุ่น LoLin และ Amica) ก่อนเริ่มต่อวงจรให้ถอดสาย USB ออกทุกครั้ง',
+        coords: [
+          { label: 'บอร์ดควบคุม', value: 'NodeMCU ESP8266', tone: 'blue' },
+          { label: 'ขาไฟเลี้ยงที่ใช้', value: '3V3 (ห้ามใช้ 5V / Vin)', tone: 'red' },
+          { label: 'ขาอ่านสัญญาณ', value: 'A0 (สูงสุด ~3.2 V)', tone: 'amber' }
+        ],
+        callout: {
+          type: 'warn',
+          html: '<strong>คำเตือนความปลอดภัย (ใบแลปหน้า 2):</strong> ห้ามต่อแรงดัน 5V เข้าขา A0 เด็ดขาด และตรวจสอบว่าถอดสาย USB ออกจากคอมพิวเตอร์แล้วก่อนลงมือเสียบสาย'
+        },
+        camPos: [0.2, 10.5, 11.2],
+        camTarget: [-0.4, 0.6, 0.0],
+        activeRows: [],
+        activePins: ['3V3', 'GND', 'A0'],
+        schActive: ['sch-mcu'],
+        schDone: []
+      },
+      {
+        id: 1,
+        badge: 'STEP 1 / 6 • ตัวต้านทานป้องกัน',
+        title: 'เสียบตัวต้านทาน R1 = 1 kΩ ลงบน Breadboard',
+        desc: 'เสียบขาของ R1 (1 kΩ) คร่อมจากแถว 5 ไปยังแถว 9 ที่คอลัมน์ e ตัวต้านทานตัวนี้ทำหน้าที่จำกัดกระแสและป้องกันไม่ให้แรงดันที่ขา A0 เกิน 3.0 V แม้ในกรณีที่แสงสว่างจัดจนความต้านทาน LDR เข้าใกล้ 0 Ω',
+        coords: [
+          { label: 'ขาที่ 1 ของ R1', value: 'รู e5 (แถวไฟเข้า 3V3)', tone: 'red' },
+          { label: 'ขาที่ 2 ของ R1', value: 'รู e9 (ต่อเข้า LDR)', tone: 'blue' },
+          { label: 'ขั้วบวก/ลบ', value: 'ไม่มีขั้ว (สลับด้านได้)', tone: '' }
+        ],
+        resistor: {
+          bands: ['#6b3e1b', '#111111', '#dc2626', '#d4af37'],
+          title: 'แถบสี R1 = 1 kΩ (4 แถบ)',
+          detail: 'น้ำตาล (1) – ดำ (0) – แดง (×100) – ทอง (±5%)'
+        },
+        callout: {
+          type: 'info',
+          html: '<strong>สังเกตแถบเรืองแสงบน Breadboard:</strong> รู a5–e5 เชื่อมถึงกันภายใน และรู a9–e9 เชื่อมถึงกันภายใน'
+        },
+        camPos: [4.2, 6.2, 3.8],
+        camTarget: [2.2, 0.9, -2.0],
+        activeRows: [5, 9],
+        activePins: [],
+        schActive: ['sch-r1'],
+        schDone: ['sch-mcu']
+      },
+      {
+        id: 2,
+        badge: 'STEP 2 / 6 • เซนเซอร์วัดแสง',
+        title: 'เสียบ LDR (ตัวต้านทานไวแสง 2 ขา) ต่ออนุกรมกับ R1',
+        desc: 'เสียบขาที่ 1 ของ LDR ลงที่รู d9 (แถว 9 เดียวกับขาออกของ R1) และเสียบขาที่ 2 ลงที่รู d15 เพื่อให้แสงส่องลงบนหน้าเซนเซอร์ได้เต็มที่ แถว 15 จะกลายเป็นจุดแบ่งแรงดันหลักของวงจร',
+        coords: [
+          { label: 'ขาที่ 1 ของ LDR', value: 'รู d9 (ร่วมแถวกับ R1)', tone: 'blue' },
+          { label: 'ขาที่ 2 ของ LDR', value: 'รู d15 (จุดแบ่งแรงดัน)', tone: 'amber' },
+          { label: 'ขั้วบวก/ลบ', value: 'ไม่มีขั้ว (หงายหน้าเซนเซอร์ขึ้น)', tone: '' }
+        ],
+        callout: {
+          type: 'info',
+          html: '<strong>หลักการทำงาน:</strong> เมื่อแสงมากขึ้น ความต้านทาน R_LDR จะลดลง ทำให้แรงดันที่จุดแถว 15 สูงขึ้น และค่า ADC เพิ่มขึ้นตามใบแลป 3.1'
+        },
+        camPos: [4.8, 5.8, 4.4],
+        camTarget: [2.2, 1.0, -0.7],
+        activeRows: [9, 15],
+        activePins: [],
+        schActive: ['sch-ldr'],
+        schDone: ['sch-mcu', 'sch-r1']
+      },
+      {
+        id: 3,
+        badge: 'STEP 3 / 6 • วงจรแบ่งแรงดัน',
+        title: 'เสียบตัวต้านทาน R2 = 10 kΩ จากจุดร่วมลงฝั่งกราวด์',
+        desc: 'เสียบ R2 (10 kΩ) จากรู e15 (แถว 15 เดียวกับขาออกของ LDR) ลงไปยังรู e21 ตัวต้านทานตัวนี้ทำหน้าที่แบ่งแรงดันร่วมกับ LDR ทำให้เราสามารถอ่านแรงดันตกคร่อม R2 ที่ขา A0 ได้',
+        coords: [
+          { label: 'ขาที่ 1 ของ R2', value: 'รู e15 (จุดร่วมกับ LDR)', tone: 'amber' },
+          { label: 'ขาที่ 2 ของ R2', value: 'รู e21 (แถวกราวด์ GND)', tone: 'black' },
+          { label: 'ขั้วบวก/ลบ', value: 'ไม่มีขั้ว (สลับด้านได้)', tone: '' }
+        ],
+        resistor: {
+          bands: ['#6b3e1b', '#111111', '#f97316', '#d4af37'],
+          title: 'แถบสี R2 = 10 kΩ (4 แถบ)',
+          detail: 'น้ำตาล (1) – ดำ (0) – ส้ม (×1k) – ทอง (±5%) • ระวังอย่าสลับกับ 1 kΩ!'
+        },
+        callout: {
+          type: 'info',
+          html: '<strong>สูตรแบ่งแรงดัน:</strong> V_A0 = 3.3 × 10k / (1k + R_LDR + 10k) (ค่าแรงดันสูงสุดไม่เกิน 3.0 V)'
+        },
+        camPos: [4.8, 5.8, 5.6],
+        camTarget: [2.2, 0.9, 0.7],
+        activeRows: [15, 21],
+        activePins: [],
+        schActive: ['sch-r2'],
+        schDone: ['sch-mcu', 'sch-r1', 'sch-ldr']
+      },
+      {
+        id: 4,
+        badge: 'STEP 4 / 6 • สายไฟเลี้ยง 3.3V',
+        title: 'ต่อสายสีแดงจากขา 3V3 ของ NodeMCU ไปยังรู a5',
+        desc: 'ใช้สายจัมเปอร์สีแดง (Female-to-Male) เสียบจากขา 3V3 ฝั่งขวาของ NodeMCU โยงไปเสียบที่รู a5 บน Breadboard เพื่อจ่ายไฟเลี้ยง 3.3V เข้าขาบนของตัวต้านทาน R1',
+        coords: [
+          { label: 'ต้นทาง (NodeMCU)', value: 'ขา 3V3 (ฝั่งขวา ใต้ D4)', tone: 'red' },
+          { label: 'ปลายทาง (Breadboard)', value: 'รู a5 (ร่วมแถว 5 กับ R1)', tone: 'red' },
+          { label: 'สีสายแนะนำ', value: 'สีแดง (ไฟเลี้ยง +3.3V)', tone: 'red' }
+        ],
+        callout: {
+          type: 'warn',
+          html: '<strong>เช็กขาให้ชัวร์:</strong> ต้องเสียบขา <strong>3V3</strong> เท่านั้น ห้ามเสียบขา <strong>Vin / VV</strong> เพราะแรงดัน 5V อาจทำให้ขา ADC เสียหายได้'
+        },
+        camPos: [-0.2, 7.2, 6.2],
+        camTarget: [-0.4, 1.0, -1.6],
+        activeRows: [5],
+        activePins: ['3V3'],
+        schActive: ['sch-wire-3v3'],
+        schDone: ['sch-mcu', 'sch-r1', 'sch-ldr', 'sch-r2']
+      },
+      {
+        id: 5,
+        badge: 'STEP 5 / 6 • สายกราวด์ GND',
+        title: 'ต่อสายสีดำจากขา GND ของ NodeMCU ไปยังรู a21',
+        desc: 'ใช้สายจัมเปอร์สีดำเสียบจากขา GND ฝั่งขวาด้านล่างของ NodeMCU (หรือขา GND ใดก็ได้บนบอร์ด) ไปเสียบที่รู a21 บน Breadboard เพื่อครบวงจรกราวด์ร่วมกับขาออกของ R2 (10 kΩ)',
+        coords: [
+          { label: 'ต้นทาง (NodeMCU)', value: 'ขา GND (ฝั่งขวาล่าง)', tone: 'black' },
+          { label: 'ปลายทาง (Breadboard)', value: 'รู a21 (ร่วมแถว 21 กับ R2)', tone: 'black' },
+          { label: 'สีสายแนะนำ', value: 'สีดำ (กราวด์ 0V)', tone: 'black' }
+        ],
+        callout: {
+          type: 'info',
+          html: '<strong>ทิป:</strong> หากสายกราวด์หลวม ค่า ADC ที่อ่านได้จะแกว่งผิดปกติหรือค้างที่ 1023 กดหัวจัมเปอร์ให้แน่นทั้งสองฝั่ง'
+        },
+        camPos: [-0.2, 7.2, 8.2],
+        camTarget: [-0.4, 1.0, 1.4],
+        activeRows: [21],
+        activePins: ['GND'],
+        schActive: ['sch-wire-gnd'],
+        schDone: ['sch-mcu', 'sch-r1', 'sch-ldr', 'sch-r2', 'sch-wire-3v3']
+      },
+      {
+        id: 6,
+        badge: 'STEP 6 / 6 • สายสัญญาณ A0 & ตรวจวงจร',
+        title: 'ต่อสายสีเหลืองจากขา A0 ไปยังจุดร่วมรู a15 (พร้อมทดลอง!)',
+        desc: 'ใช้สายจัมเปอร์สีเหลืองเสียบจากขา A0 (มุมซ้ายบนของ NodeMCU) โยงไปเสียบที่รู a15 ซึ่งเป็นจุดร่วมระหว่างขาออก LDR (d15) กับขาเข้า R2 (e15) เพื่อส่งแรงดันเข้าสู่ ADC 10-bit',
+        coords: [
+          { label: 'ต้นทาง (NodeMCU)', value: 'ขา A0 (มุมซ้ายบนสุด)', tone: 'amber' },
+          { label: 'ปลายทาง (Breadboard)', value: 'รู a15 (จุดร่วม LDR + R2)', tone: 'amber' },
+          { label: 'สีสายแนะนำ', value: 'สีเหลือง / ส้ม (สัญญาณ Analog)', tone: 'amber' }
+        ],
+        checklist: [
+          'สายสีแดงต่อที่ขา 3V3 (ไม่ใช่ Vin/5V) → แถว 5 (R1 1 kΩ)',
+          'R1 (น้ำตาล-ดำ-แดง) อยู่ด้านบน และ R2 (น้ำตาล-ดำ-ส้ม) อยู่ด้านล่าง',
+          'สาย A0 เสียบที่แถว 15 ตรงจุดร่วมระหว่าง LDR กับ R2',
+          'ตรวจครบแล้วจึงเสียบสาย USB และ Upload โค้ด Lab 3.1 (115200 baud)'
+        ],
+        callout: {
+          type: 'ok',
+          html: '<strong>ต่อวงจรเสร็จสมบูรณ์!</strong> วงจรชุดนี้ใช้ร่วมกันได้ทั้ง <strong>Lab 3.1, Lab 3.2 และ Lab 3.3</strong> โดยไม่ต้องรื้อสายใหม่'
+        },
+        camPos: [0.2, 9.6, 10.6],
+        camTarget: [-0.3, 0.8, 0.0],
+        activeRows: [5, 9, 15, 21],
+        activePins: ['A0', '3V3', 'GND'],
+        schActive: ['sch-wire-a0'],
+        schDone: ['sch-mcu', 'sch-r1', 'sch-ldr', 'sch-r2', 'sch-wire-3v3', 'sch-wire-gnd']
+      }
+    ];
+
+    // =========================================================================
+    // 2. THREE.JS SCENE SETUP
+    // =========================================================================
+    const canvas = document.getElementById('canvas3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+
+    const scene = new THREE.Scene();
+    const SCENE_BG_LIGHT = 0xf3f5f9;
+    const SCENE_BG_DARK = 0x131720;
+    scene.background = new THREE.Color(SCENE_BG_LIGHT);
+
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
+    camera.position.set(0.2, 10.5, 11.2);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 4.2;
+    controls.maxDistance = 26;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    controls.target.set(-0.4, 0.6, 0);
+
+    // Studio Lighting
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.15);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    dirLight.position.set(8, 16, 10);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(2048, 2048);
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 40;
+    const d = 12;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    dirLight.shadow.bias = -0.0005;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.55);
+    fillLight.position.set(-10, 8, -8);
+    scene.add(fillLight);
+
+    // Workbench Desk Mat
+    const deskGeo = new THREE.PlaneGeometry(46, 36);
+    const deskMat = new THREE.MeshStandardMaterial({ color: 0xe6edf5, roughness: 0.92, metalness: 0.0 });
+    const desk = new THREE.Mesh(deskGeo, deskMat);
+    desk.rotation.x = -Math.PI / 2;
+    desk.receiveShadow = true;
+    scene.add(desk);
+
+    const grid = new THREE.GridHelper(32, 32, 0xcbd5e1, 0xdbe4ee);
+    grid.position.y = 0.005;
+    scene.add(grid);
+
+    function applySceneTheme(theme) {
+      const isDark = theme === 'dark';
+      scene.background = new THREE.Color(isDark ? SCENE_BG_DARK : SCENE_BG_LIGHT);
+      deskMat.color.setHex(isDark ? 0x1a202c : 0xe6edf5);
+      if (grid.material) {
+        grid.material.color.setHex(isDark ? 0x2d3748 : 0xffffff);
+      }
+    }
+    applySceneTheme(window.IOMT_THEME ? window.IOMT_THEME.get() : (document.documentElement.getAttribute('data-theme') || 'light'));
+    window.addEventListener('iomt-theme-change', (e) => {
+      applySceneTheme(e?.detail?.theme || 'light');
+    });
+
+    // =========================================================================
+    // 3. HELPER: CRISP 3D SPRITE LABEL
+    // =========================================================================
+    function makeLabelSprite(text, bgColor = '#0f172a', textColor = '#ffffff', scale = 1.0) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 84;
+      const ctx = c.getContext('2d');
+      ctx.font = '700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      const w = Math.min(240, Math.max(100, ctx.measureText(text).width + 36));
+      const x = (256 - w) / 2;
+
+      ctx.fillStyle = bgColor;
+      ctx.beginPath();
+      ctx.roundRect(x, 14, w, 54, 14);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 128, 42);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+      const sp = new THREE.Sprite(mat);
+      sp.scale.set(1.55 * scale, 0.51 * scale, 1);
+      sp.renderOrder = 20;
+      return sp;
+    }
+
+    // =========================================================================
+    // 4. BUILD NODEMCU ESP8266 (Left side: x = -3.8, z = 0)
+    // =========================================================================
+    const MCU_X = -3.8;
+    const MCU_Y = 0.52;
+    const PIN_PITCH = 0.28;
+    const LEFT_PINS = ['A0','GND','VV','S3','S2','S1','SC','S0','SK','GND','3V3','EN','RST','GND','Vin'];
+    const RIGHT_PINS = ['D0','D1','D2','D3','D4','3V3','GND','D5','D6','D7','D8','RX','TX','GND','3V3'];
+
+    const pinWorldPos = {}; // 'A0', '3V3', 'GND' -> Vector3
+
+    function buildNodeMCU() {
+      const group = new THREE.Group();
+      group.position.set(MCU_X, MCU_Y, 0);
+
+      const boardW = 3.1;
+      const boardL = 5.4;
+      const boardH = 0.16;
+
+      // Top Silkscreen Texture
+      const pcbCanvas = document.createElement('canvas');
+      pcbCanvas.width = 512;
+      pcbCanvas.height = 896;
+      const ctx = pcbCanvas.getContext('2d');
+      ctx.fillStyle = '#102a4c';
+      ctx.fillRect(0, 0, 512, 896);
+
+      // Subtle copper traces
+      ctx.strokeStyle = '#183d6e';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 15; i++) {
+        const y = 118 + i * 46;
+        ctx.beginPath(); ctx.moveTo(46, y); ctx.lineTo(140, y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(372, y); ctx.lineTo(466, y); ctx.stroke();
+      }
+
+      // Pin labels on PCB
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < 15; i++) {
+        const y = 118 + i * 46;
+        const lName = LEFT_PINS[i];
+        const rName = RIGHT_PINS[i];
+
+        // Left pad & label
+        ctx.fillStyle = lName === 'A0' ? '#fde047' : '#e2e8f0';
+        ctx.textAlign = 'left';
+        ctx.fillText(lName, 64, y);
+
+        // Right pad & label
+        ctx.fillStyle = (rName === '3V3' && i === 5) ? '#fca5a5' : (rName === 'GND' && i === 13) ? '#cbd5e1' : '#e2e8f0';
+        ctx.textAlign = 'right';
+        ctx.fillText(rName, 448, y);
+      }
+
+      // Title text
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NodeMCU ESP8266', 256, 790);
+
+      // Gold Wi-Fi PCB antenna zig-zag at top
+      ctx.strokeStyle = '#e5b84b';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(155, 84);
+      ctx.lineTo(155, 34); ctx.lineTo(195, 34); ctx.lineTo(195, 74);
+      ctx.lineTo(235, 74); ctx.lineTo(235, 34); ctx.lineTo(275, 34);
+      ctx.lineTo(275, 74); ctx.lineTo(315, 74); ctx.lineTo(315, 34);
+      ctx.lineTo(355, 34); ctx.lineTo(355, 84);
+      ctx.stroke();
+
+      const pcbTex = new THREE.CanvasTexture(pcbCanvas);
+      pcbTex.colorSpace = THREE.SRGBColorSpace;
+
+      const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x0d223d, roughness: 0.5 });
+      const pcbTopMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.42, metalness: 0.1 });
+      const pcbGeo = new THREE.BoxGeometry(boardW, boardH, boardL);
+      const pcb = new THREE.Mesh(pcbGeo, [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]);
+      pcb.castShadow = true;
+      pcb.receiveShadow = true;
+      group.add(pcb);
+
+      // Standoff rubber feet under NodeMCU
+      const footMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+      for (const sx of [-1.2, 1.2]) {
+        for (const sz of [-2.3, 2.3]) {
+          const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, MCU_Y - boardH / 2, 12), footMat);
+          foot.position.set(sx, -(MCU_Y / 2), sz);
+          group.add(foot);
+        }
+      }
+
+      // ESP-12E Metallic Shield
+      const shieldCanvas = document.createElement('canvas');
+      shieldCanvas.width = 256;
+      shieldCanvas.height = 256;
+      const sctx = shieldCanvas.getContext('2d');
+      sctx.fillStyle = '#cfd6de';
+      sctx.fillRect(0, 0, 256, 256);
+      sctx.strokeStyle = '#94a3b8';
+      sctx.lineWidth = 8;
+      sctx.strokeRect(10, 10, 236, 236);
+      sctx.fillStyle = '#334155';
+      sctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      sctx.textAlign = 'center';
+      sctx.fillText('ESP-12E', 128, 112);
+      sctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      sctx.fillText('Wi-Fi 2.4G', 128, 148);
+      const shieldTex = new THREE.CanvasTexture(shieldCanvas);
+      shieldTex.colorSpace = THREE.SRGBColorSpace;
+
+      const shield = new THREE.Mesh(
+        new THREE.BoxGeometry(1.55, 0.28, 1.65),
+        new THREE.MeshStandardMaterial({ map: shieldTex, metalness: 0.72, roughness: 0.28 })
+      );
+      shield.position.set(0, boardH / 2 + 0.14, -1.15);
+      shield.castShadow = true;
+      group.add(shield);
+
+      // USB-UART IC Chip (CP2102)
+      const ic = new THREE.Mesh(
+        new THREE.BoxGeometry(0.68, 0.12, 0.68),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 })
+      );
+      ic.position.set(0, boardH / 2 + 0.06, 0.75);
+      ic.castShadow = true;
+      group.add(ic);
+
+      // Voltage Regulator (AMS1117)
+      const reg = new THREE.Mesh(
+        new THREE.BoxGeometry(0.45, 0.14, 0.32),
+        new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 })
+      );
+      reg.position.set(-0.62, boardH / 2 + 0.07, 1.45);
+      group.add(reg);
+
+      // Micro-USB Port (Bottom edge)
+      const usb = new THREE.Mesh(
+        new THREE.BoxGeometry(0.78, 0.26, 0.56),
+        new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.85, roughness: 0.22 })
+      );
+      usb.position.set(0, boardH / 2 + 0.13, boardL / 2 - 0.15);
+      usb.castShadow = true;
+      group.add(usb);
+
+      // RST and FLASH Buttons
+      const btnBaseMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.6, roughness: 0.3 });
+      const btnCapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+      for (const bx of [-0.68, 0.68]) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.12, 0.24), btnBaseMat);
+        b.position.set(bx, boardH / 2 + 0.06, 2.12);
+        group.add(b);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 12), btnCapMat);
+        cap.position.set(bx, boardH / 2 + 0.14, 2.12);
+        group.add(cap);
+      }
+
+      // 15+15 Pin Headers (sticking upward slightly for easy Female-to-Male visual wiring)
+      const headerMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+      const pinMetalMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.85, roughness: 0.25 });
+
+      const leftBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+      leftBar.position.set(-1.32, boardH / 2 + 0.08, 0);
+      group.add(leftBar);
+
+      const rightBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+      rightBar.position.set(1.32, boardH / 2 + 0.08, 0);
+      group.add(rightBar);
+
+      for (let i = 0; i < 15; i++) {
+        const pz = (i - 7) * PIN_PITCH;
+        for (const side of [-1, 1]) {
+          const px = side * 1.32;
+          const pin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.36, 0.06), pinMetalMat);
+          pin.position.set(px, boardH / 2 + 0.22, pz);
+          group.add(pin);
+
+          // Record key pins in world coordinates
+          if (side === -1 && i === 0) {
+            pinWorldPos['A0'] = new THREE.Vector3(MCU_X + px, MCU_Y + boardH / 2 + 0.34, pz);
+          }
+          if (side === 1 && i === 5) {
+            pinWorldPos['3V3'] = new THREE.Vector3(MCU_X + px, MCU_Y + boardH / 2 + 0.34, pz);
+          }
+          if (side === 1 && i === 13) {
+            pinWorldPos['GND'] = new THREE.Vector3(MCU_X + px, MCU_Y + boardH / 2 + 0.34, pz);
+          }
+        }
+      }
+
+      // Highlight rings for A0, 3V3, GND pins
+      const pinRings = {};
+      const ringGeo = new THREE.RingGeometry(0.14, 0.23, 24);
+      const pinColors = { 'A0': 0xeab308, '3V3': 0xdc2626, 'GND': 0x0f172a };
+      for (const key of ['A0', '3V3', 'GND']) {
+        const ring = new THREE.Mesh(
+          ringGeo,
+          new THREE.MeshBasicMaterial({ color: pinColors[key], side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pinWorldPos[key].x, MCU_Y + boardH / 2 + 0.18, pinWorldPos[key].z);
+        scene.add(ring);
+        pinRings[key] = ring;
+      }
+
+      // Floating Pin Labels
+      const lblA0 = makeLabelSprite('A0', '#ca8a04', '#ffffff', 0.65);
+      lblA0.position.set(pinWorldPos['A0'].x - 0.55, pinWorldPos['A0'].y + 0.55, pinWorldPos['A0'].z);
+      scene.add(lblA0);
+
+      const lbl3V3 = makeLabelSprite('3V3', '#dc2626', '#ffffff', 0.65);
+      lbl3V3.position.set(pinWorldPos['3V3'].x + 0.52, pinWorldPos['3V3'].y + 0.55, pinWorldPos['3V3'].z);
+      scene.add(lbl3V3);
+
+      const lblGND = makeLabelSprite('GND', '#0f172a', '#ffffff', 0.65);
+      lblGND.position.set(pinWorldPos['GND'].x + 0.52, pinWorldPos['GND'].y + 0.55, pinWorldPos['GND'].z);
+      scene.add(lblGND);
+
+      scene.add(group);
+      return { group, pinRings };
+    }
+
+    const mcuObj = buildNodeMCU();
+
+    // =========================================================================
+    // 5. BUILD 400-POINT BREADBOARD (Right side: x = +2.35, z = 0)
+    // =========================================================================
+    const BB_X = 2.35;
+    const BB_H = 0.72;
+    const BB_PITCH = 0.26; // spacing per hole
+    const BB_ROWS = 30;
+    const BB_W = 4.6;
+    const BB_L = 8.4;
+
+    // Column X offsets relative to BB_X
+    const COL_OFFSETS = {
+      a: -1.30, b: -1.04, c: -0.78, d: -0.52, e: -0.26,
+      f:  0.26, g:  0.52, h:  0.78, i:  1.04, j:  1.30
+    };
+
+    function holePos(col, row) {
+      const x = BB_X + COL_OFFSETS[col];
+      const z = (row - 15.5) * BB_PITCH;
+      return new THREE.Vector3(x, BB_H, z);
+    }
+
+    const rowTraceMeshes = {};
+
+    function buildBreadboard() {
+      const group = new THREE.Group();
+
+      // Top Texture with printed column letters, row numbers, and power rails
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1860;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fafaf8';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Subtle border
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+      // Power rail lines (Red + / Blue -)
+      const toPxX = (relX) => ((relX + BB_W / 2) / BB_W) * c.width;
+      const toPxY = (relZ) => ((relZ + BB_L / 2) / BB_L) * c.height;
+
+      // Left rail lines
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(toPxX(-2.06), 95); ctx.lineTo(toPxX(-2.06), c.height - 95); ctx.stroke();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(toPxX(-1.60), 95); ctx.lineTo(toPxX(-1.60), c.height - 95); ctx.stroke();
+
+      // Right rail lines
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(toPxX(1.60), 95); ctx.lineTo(toPxX(1.60), c.height - 95); ctx.stroke();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(toPxX(2.06), 95); ctx.lineTo(toPxX(2.06), c.height - 95); ctx.stroke();
+
+      // Center ravine trough
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fillRect(toPxX(-0.13), 40, toPxX(0.13) - toPxX(-0.13), c.height - 80);
+
+      // Column headers (a-e, f-j)
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (const [col, ox] of Object.entries(COL_OFFSETS)) {
+        const px = toPxX(ox);
+        ctx.fillText(col, px, 42);
+        ctx.fillText(col, px, c.height - 38);
+      }
+
+      // Row numbers (highlight active rows 5, 9, 15, 21 + every 5th)
+      const keyRows = new Set([1, 5, 9, 10, 15, 20, 21, 25, 30]);
+      for (let r = 1; r <= BB_ROWS; r++) {
+        const py = toPxY((r - 15.5) * BB_PITCH);
+        if (keyRows.has(r)) {
+          const isLabRow = [5, 9, 15, 21].includes(r);
+          ctx.fillStyle = isLabRow ? '#0284c7' : '#64748b';
+          ctx.font = isLabRow ? '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif' : '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", system-ui, sans-serif';
+          ctx.fillText(String(r), toPxX(-1.46), py);
+          ctx.fillText(String(r), toPxX(1.46), py);
+        }
+      }
+
+      // Draw crisp holes onto canvas texture (fast & razor sharp)
+      for (let r = 1; r <= BB_ROWS; r++) {
+        const py = toPxY((r - 15.5) * BB_PITCH);
+        for (const ox of Object.values(COL_OFFSETS)) {
+          const px = toPxX(ox);
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(px - 10, py - 10, 20, 20);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(px - 6, py - 6, 12, 12);
+        }
+        // Power rail holes (grouped in 5s)
+        if (r <= 25) {
+          for (const rx of [-1.93, -1.73, 1.73, 1.93]) {
+            const px = toPxX(rx);
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(px - 9, py - 9, 18, 18);
+          }
+        }
+      }
+
+      const bbTex = new THREE.CanvasTexture(c);
+      bbTex.colorSpace = THREE.SRGBColorSpace;
+      bbTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+      const sideMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f0, roughness: 0.65 });
+      const topMat = new THREE.MeshStandardMaterial({ map: bbTex, roughness: 0.55 });
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(BB_W, BB_H, BB_L),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+      );
+      body.position.set(BB_X, BB_H / 2, 0);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      group.add(body);
+
+      // Internal Row Connection Highlight Bars (a–e for rows 5, 9, 15, 21)
+      const rowColors = { 5: 0xef4444, 9: 0x0284c7, 15: 0xeab308, 21: 0x334155 };
+      for (const [rStr, colHex] of Object.entries(rowColors)) {
+        const r = Number(rStr);
+        const bar = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.36, 0.22),
+          new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 0.32, side: THREE.DoubleSide })
+        );
+        bar.rotation.x = -Math.PI / 2;
+        bar.position.set(BB_X - 0.78, BB_H + 0.008, (r - 15.5) * BB_PITCH);
+        bar.visible = false;
+        group.add(bar);
+        rowTraceMeshes[r] = bar;
+      }
+
+      scene.add(group);
+    }
+
+    buildBreadboard();
+
+    // =========================================================================
+    // 6. BUILD STEP COMPONENTS (R1, LDR, R2, WIRES)
+    // =========================================================================
+    const stepObjects = {}; // stepId -> THREE.Group
+
+    // Helper: Axial Resistor with authentic 4 color bands
+    function createResistor(col, rowA, rowB, bandHexes, labelText, labelColor) {
+      const g = new THREE.Group();
+      const p1 = holePos(col, rowA);
+      const p2 = holePos(col, rowB);
+      const midZ = (p1.z + p2.z) / 2;
+      const bodyY = BB_H + 0.42;
+
+      // Metallic leads
+      const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.88, roughness: 0.22 });
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(p1.x, BB_H - 0.05, p1.z),
+        new THREE.Vector3(p1.x, bodyY, p1.z),
+        new THREE.Vector3(p1.x, bodyY, p2.z),
+        new THREE.Vector3(p2.x, BB_H - 0.05, p2.z)
+      ], false, 'catmullrom', 0.08);
+      const leadMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.03, 8, false), leadMat);
+      leadMesh.castShadow = true;
+      g.add(leadMesh);
+
+      // Ceramic body
+      const bodyLen = Math.abs(p2.z - p1.z) * 0.62;
+      const bodyGeo = new THREE.CylinderGeometry(0.115, 0.115, bodyLen, 20);
+      bodyGeo.rotateX(Math.PI / 2);
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xe6cfa3, roughness: 0.52 });
+      const body = new THREE.Mesh(bodyGeo, bodyMat);
+      body.position.set(p1.x, bodyY, midZ);
+      body.castShadow = true;
+      g.add(body);
+
+      // 4 Color bands
+      const bandPositions = [-0.28, -0.11, 0.06, 0.26];
+      bandHexes.forEach((hex, idx) => {
+        const bGeo = new THREE.CylinderGeometry(0.121, 0.121, bodyLen * 0.11, 20);
+        bGeo.rotateX(Math.PI / 2);
+        const bMat = new THREE.MeshStandardMaterial({ color: hex, roughness: 0.35, metalness: idx === 3 ? 0.65 : 0.05 });
+        const bMesh = new THREE.Mesh(bGeo, bMat);
+        bMesh.position.set(p1.x, bodyY, midZ + bandPositions[idx] * bodyLen);
+        g.add(bMesh);
+      });
+
+      // Hole markers
+      for (const pt of [p1, p2]) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.07, 0.12, 16),
+          new THREE.MeshBasicMaterial({ color: labelColor, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pt.x, BB_H + 0.012, pt.z);
+        g.add(ring);
+      }
+
+      const lbl = makeLabelSprite(labelText, labelColor, '#ffffff', 0.72);
+      lbl.position.set(p1.x + 0.75, bodyY + 0.52, midZ);
+      g.add(lbl);
+
+      g.visible = false;
+      scene.add(g);
+      return g;
+    }
+
+    // Step 1: R1 (1 kΩ) e5 -> e9 (Brown, Black, Red, Gold)
+    stepObjects[1] = createResistor('e', 5, 9, [0x6b3e1b, 0x111111, 0xdc2626, 0xd4af37], 'R1 1kΩ', '#0284c7');
+
+    // Step 2: LDR (Photoresistor) d9 -> d15
+    function createLDR() {
+      const g = new THREE.Group();
+      const p1 = holePos('d', 9);
+      const p2 = holePos('d', 15);
+      const midZ = (p1.z + p2.z) / 2;
+      const headY = BB_H + 0.88;
+
+      const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.88, roughness: 0.22 });
+      // Two curved leads into d9 and d15
+      for (const [pt, offsetZ] of [[p1, -0.14], [p2, 0.14]]) {
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(pt.x, BB_H - 0.05, pt.z),
+          new THREE.Vector3(pt.x, BB_H + 0.42, pt.z),
+          new THREE.Vector3(pt.x, headY - 0.05, midZ + offsetZ)
+        ]);
+        const leg = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.028, 8, false), leadMat);
+        leg.castShadow = true;
+        g.add(leg);
+      }
+
+      // LDR Sensor Disc with realistic red CdS zigzag pattern
+      const lc = document.createElement('canvas');
+      lc.width = 256;
+      lc.height = 256;
+      const lctx = lc.getContext('2d');
+      lctx.fillStyle = '#f8f4ec';
+      lctx.fillRect(0, 0, 256, 256);
+
+      // Metallic rim
+      lctx.strokeStyle = '#cbd5e1';
+      lctx.lineWidth = 22;
+      lctx.beginPath(); lctx.arc(128, 128, 114, 0, Math.PI * 2); lctx.stroke();
+
+      // Red wavy photosensitive track
+      lctx.strokeStyle = '#c2410c';
+      lctx.lineWidth = 11;
+      lctx.lineCap = 'round';
+      lctx.lineJoin = 'round';
+      for (let row = 0; row < 5; row++) {
+        const y = 66 + row * 31;
+        lctx.beginPath();
+        for (let x = 52; x <= 204; x += 19) {
+          const dy = ((x - 52) / 19) % 2 === 0 ? -9 : 9;
+          if (x === 52) lctx.moveTo(x, y + dy);
+          else lctx.lineTo(x, y + dy);
+        }
+        lctx.stroke();
+      }
+
+      const ldrTex = new THREE.CanvasTexture(lc);
+      ldrTex.colorSpace = THREE.SRGBColorSpace;
+
+      const discSideMat = new THREE.MeshStandardMaterial({ color: 0xe2d5be, roughness: 0.45 });
+      const discTopMat = new THREE.MeshStandardMaterial({ map: ldrTex, roughness: 0.25, metalness: 0.1 });
+      const disc = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.32, 0.14, 28),
+        [discSideMat, discTopMat, discSideMat]
+      );
+      disc.position.set(p1.x, headY, midZ);
+      disc.castShadow = true;
+      g.add(disc);
+
+      // Hole markers
+      for (const pt of [p1, p2]) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.07, 0.12, 16),
+          new THREE.MeshBasicMaterial({ color: 0xd97706, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pt.x, BB_H + 0.012, pt.z);
+        g.add(ring);
+      }
+
+      const lbl = makeLabelSprite('LDR', '#d97706', '#ffffff', 0.68);
+      lbl.position.set(p1.x - 0.52, headY + 0.56, midZ);
+      g.add(lbl);
+
+      g.visible = false;
+      scene.add(g);
+      return g;
+    }
+
+    stepObjects[2] = createLDR();
+
+    // Step 3: R2 (10 kΩ) e15 -> e21 (Brown, Black, Orange, Gold)
+    stepObjects[3] = createResistor('e', 15, 21, [0x6b3e1b, 0x111111, 0xf97316, 0xd4af37], 'R2 10kΩ', '#7c3aed');
+
+    // Helper: 3D Jumper Wire with black Dupont connector ends
+    function createJumperWire(startPt, endPt, midCtrlPts, wireHex, labelText, labelBg) {
+      const g = new THREE.Group();
+      const dupontMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+      const wireMat = new THREE.MeshStandardMaterial({ color: wireHex, roughness: 0.38, metalness: 0.05 });
+
+      // Dupont housing at start (NodeMCU pin)
+      const h1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.16), dupontMat);
+      h1.position.set(startPt.x, startPt.y + 0.12, startPt.z);
+      h1.castShadow = true;
+      g.add(h1);
+
+      // Dupont housing at end (Breadboard hole)
+      const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.36, 0.15), dupontMat);
+      h2.position.set(endPt.x, endPt.y + 0.22, endPt.z);
+      h2.castShadow = true;
+      g.add(h2);
+
+      // Metal male pin entering breadboard hole
+      const tip = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.025, 0.025, 0.18, 8),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.2 })
+      );
+      tip.position.set(endPt.x, endPt.y + 0.02, endPt.z);
+      g.add(tip);
+
+      // Smooth 3D wire curve
+      const pts = [
+        new THREE.Vector3(startPt.x, startPt.y + 0.32, startPt.z),
+        ...midCtrlPts,
+        new THREE.Vector3(endPt.x, endPt.y + 0.39, endPt.z)
+      ];
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 44, 0.055, 12, false), wireMat);
+      tube.castShadow = true;
+      g.add(tube);
+
+      // Hole ring on breadboard
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.08, 0.14, 18),
+        new THREE.MeshBasicMaterial({ color: wireHex, side: THREE.DoubleSide })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(endPt.x, BB_H + 0.014, endPt.z);
+      g.add(ring);
+
+      // Midpoint label
+      const midPt = curve.getPoint(0.5);
+      const lbl = makeLabelSprite(labelText, labelBg, '#ffffff', 0.64);
+      lbl.position.set(midPt.x, midPt.y + 0.42, midPt.z);
+      g.add(lbl);
+
+      g.visible = false;
+      scene.add(g);
+      return g;
+    }
+
+    // Step 4: Red Wire (3V3 -> a5)
+    const p3V3 = pinWorldPos['3V3'];
+    const pA5 = holePos('a', 5);
+    stepObjects[4] = createJumperWire(
+      p3V3, pA5,
+      [
+        new THREE.Vector3(p3V3.x + 0.45, 2.35, p3V3.z - 0.55),
+        new THREE.Vector3((p3V3.x + pA5.x) / 2, 2.65, (p3V3.z + pA5.z) / 2 - 0.35),
+        new THREE.Vector3(pA5.x - 0.45, 2.15, pA5.z)
+      ],
+      0xdc2626, '3V3 → a5', '#dc2626'
+    );
+
+    // Step 5: Black Wire (GND -> a21)
+    const pGND = pinWorldPos['GND'];
+    const pA21 = holePos('a', 21);
+    stepObjects[5] = createJumperWire(
+      pGND, pA21,
+      [
+        new THREE.Vector3(pGND.x + 0.5, 2.15, pGND.z + 0.1),
+        new THREE.Vector3((pGND.x + pA21.x) / 2, 2.35, (pGND.z + pA21.z) / 2 + 0.25),
+        new THREE.Vector3(pA21.x - 0.45, 1.95, pA21.z)
+      ],
+      0x1e293b, 'GND → a21', '#0f172a'
+    );
+
+    // Step 6: Yellow Wire (A0 -> a15) arching cleanly over NodeMCU
+    const pA0 = pinWorldPos['A0'];
+    const pA15 = holePos('a', 15);
+    stepObjects[6] = createJumperWire(
+      pA0, pA15,
+      [
+        new THREE.Vector3(pA0.x, 3.05, pA0.z - 0.3),
+        new THREE.Vector3(-2.6, 3.65, -2.55),
+        new THREE.Vector3(-0.6, 3.10, -1.45),
+        new THREE.Vector3(pA15.x - 0.55, 2.25, pA15.z - 0.25)
+      ],
+      0xeab308, 'A0 → a15', '#ca8a04'
+    );
+
+    // =========================================================================
+    // 7. CAMERA TRANSITION & PRESETS
+    // =========================================================================
+    let camAnim = null;
+
+    function animateCameraTo(posArr, targetArr, durationMs = 650) {
+      camAnim = {
+        startTime: performance.now(),
+        duration: durationMs,
+        fromPos: camera.position.clone(),
+        toPos: new THREE.Vector3(...posArr),
+        fromTarget: controls.target.clone(),
+        toTarget: new THREE.Vector3(...targetArr)
+      };
+    }
+
+    const CAM_PRESETS = {
+      overview:   { pos: [0.2, 10.2, 11.0], target: [-0.4, 0.6, 0.0] },
+      top:        { pos: [-0.4, 15.2, 0.01], target: [-0.4, 0.6, 0.0] },
+      breadboard: { pos: [5.4, 6.2, 5.2], target: [2.0, 0.85, -0.3] },
+      nodemcu:    { pos: [-6.4, 6.4, 5.4], target: [-3.8, 0.8, 0.0] }
+    };
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = CAM_PRESETS[btn.dataset.cam];
+        animateCameraTo(p.pos, p.target);
+      });
+    });
+
+    // Cancel auto-animation if user manually drags
+    controls.addEventListener('start', () => { camAnim = null; });
+
+    // =========================================================================
+    // 8. UI RENDER & STEP CONTROLLER
+    // =========================================================================
+    let currentStep = 0;
+    const stepContentEl = document.getElementById('stepContent');
+    const dotsBarEl = document.getElementById('dotsBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const hudStepText = document.getElementById('hudStepText');
+    const autoFocusToggle = document.getElementById('autoFocusToggle');
+    const traceToggle = document.getElementById('traceToggle');
+
+    // Build Step Dots
+    STEPS.forEach((s) => {
+      const btn = document.createElement('button');
+      btn.className = 'step-dot-btn';
+      btn.textContent = s.id;
+      btn.title = s.title;
+      btn.addEventListener('click', () => goToStep(s.id));
+      dotsBarEl.appendChild(btn);
+    });
+
+    function updateTraces() {
+      const show = traceToggle.checked;
+      const activeSet = new Set(STEPS[currentStep].activeRows);
+      for (const [r, mesh] of Object.entries(rowTraceMeshes)) {
+        mesh.visible = show && activeSet.has(Number(r));
+      }
+    }
+    traceToggle.addEventListener('change', updateTraces);
+
+    function goToStep(idx) {
+      currentStep = Math.max(0, Math.min(STEPS.length - 1, idx));
+      const s = STEPS[currentStep];
+
+      // 1. Update 3D visibility
+      for (let k = 1; k <= 6; k++) {
+        stepObjects[k].visible = k <= currentStep;
+      }
+
+      // 2. Update breadboard row traces & NodeMCU pin rings
+      updateTraces();
+      for (const [pinKey, ring] of Object.entries(mcuObj.pinRings)) {
+        ring.visible = s.activePins.includes(pinKey);
+      }
+
+      // 3. Update 2D SVG Schematic synced highlights
+      const allSchIds = ['sch-mcu', 'sch-r1', 'sch-ldr', 'sch-r2', 'sch-wire-3v3', 'sch-wire-gnd', 'sch-wire-a0'];
+      allSchIds.forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('sch-dim', 'sch-done', 'sch-active');
+        if (s.schActive.includes(id)) el.classList.add('sch-active');
+        else if (s.schDone.includes(id)) el.classList.add('sch-done');
+        else el.classList.add('sch-dim');
+      });
+
+      // 4. Update HUD & Dots
+      hudStepText.textContent = `Step ${s.id} / 6 • ${s.title.split(' ')[0]} ${s.title.split(' ')[1] || ''}`;
+      document.querySelectorAll('.step-dot-btn').forEach((b, i) => {
+        b.classList.remove('active', 'done');
+        if (i === currentStep) b.classList.add('active');
+        else if (i < currentStep) b.classList.add('done');
+      });
+
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.disabled = currentStep === STEPS.length - 1;
+      nextBtn.textContent = currentStep === STEPS.length - 1 ? 'ครบทุกขั้นแล้ว ✓' : 'ขั้นถัดไป →';
+
+      // 5. Render right-panel instruction card
+      let html = `
+        <div class="step-header">
+          <span class="step-tag">${s.badge}</span>
+        </div>
+        <h2 class="step-title">${s.title}</h2>
+        <p class="step-desc">${s.desc}</p>
+        <div class="coord-box">
+          ${s.coords.map(c => `
+            <div class="coord-row">
+              <span class="coord-label">${c.label}</span>
+              <span class="pin-chip ${c.tone}">${c.value}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      if (s.resistor) {
+        html += `
+          <div class="resistor-bands">
+            <div class="resistor-graphic">
+              ${s.resistor.bands.map(b => `<span class="band" style="background:${b}"></span>`).join('')}
+            </div>
+            <div class="band-text">
+              <strong>${s.resistor.title}</strong>
+              ${s.resistor.detail}
+            </div>
+          </div>
+        `;
+      }
+
+      if (s.checklist) {
+        html += `
+          <ul class="checklist">
+            ${s.checklist.map(item => `<li><span class="check-icon">✓</span><span>${item}</span></li>`).join('')}
+          </ul>
+        `;
+      }
+
+      if (s.callout) {
+        html += `<div class="callout ${s.callout.type === 'warn' ? 'warn' : s.callout.type === 'ok' ? 'ok' : ''}">${s.callout.html}</div>`;
+      }
+
+      stepContentEl.innerHTML = html;
+
+      // 6. Auto-Focus Camera
+      if (autoFocusToggle.checked) {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        animateCameraTo(s.camPos, s.camTarget);
+      }
+    }
+
+    prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+    nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+
+    const resetCamBtn = document.getElementById('resetCamBtn');
+    const optionsBtn = document.getElementById('optionsBtn');
+    const optionsPopover = document.getElementById('optionsPopover');
+    const legendBtn = document.getElementById('legendBtn');
+    const legendPopover = document.getElementById('legendPopover');
+
+    resetCamBtn.addEventListener('click', () => {
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.cam-btn[data-cam="overview"]')?.classList.add('active');
+      const p = CAM_PRESETS.overview;
+      if (p) animateCameraTo(p.pos, p.target);
+    });
+
+    function setPopoverOpen(btn, pop, open) {
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    optionsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = optionsPopover.hidden;
+      setPopoverOpen(legendBtn, legendPopover, false);
+      setPopoverOpen(optionsBtn, optionsPopover, willOpen);
+    });
+
+    legendBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = legendPopover.hidden;
+      setPopoverOpen(optionsBtn, optionsPopover, false);
+      setPopoverOpen(legendBtn, legendPopover, willOpen);
+    });
+
+    optionsPopover.addEventListener('click', (e) => e.stopPropagation());
+    legendPopover.addEventListener('click', (e) => e.stopPropagation());
+
+    document.addEventListener('click', () => {
+      setPopoverOpen(optionsBtn, optionsPopover, false);
+      setPopoverOpen(legendBtn, legendPopover, false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setPopoverOpen(optionsBtn, optionsPopover, false);
+        setPopoverOpen(legendBtn, legendPopover, false);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToStep(currentStep + 1);
+      if (e.key === 'ArrowLeft') goToStep(currentStep - 1);
+    });
+
+    // =========================================================================
+    // 9. RESIZE & ANIMATION LOOP
+    // =========================================================================
+    function handleResize() {
+      const parent = canvas.parentElement;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+    }
+    window.addEventListener('resize', handleResize);
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(handleResize).observe(canvas.parentElement);
+    }
+    handleResize();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      // Smooth camera transition
+      if (camAnim) {
+        const t = Math.min(1, (now - camAnim.startTime) / camAnim.duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
+        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, ease);
+        if (t >= 1) camAnim = null;
+      }
+
+      // Subtle pulse on active pin rings
+      const pulse = 1 + 0.14 * Math.sin(now * 0.006);
+      for (const ring of Object.values(mcuObj.pinRings)) {
+        if (ring.visible) ring.scale.set(pulse, pulse, 1);
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // Initialize at Step 0
+    goToStep(0);
+    requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
