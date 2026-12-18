@@ -475,34 +475,78 @@
       },
       {
         id: 'ultrasonic_hcsr04',
-        name: 'Ultrasonic HC-SR04 / RCWL-1601 (Distance)',
-        labTags: ['Lab 6–10'],
-        category: 'Future Lab 6–10',
-        power: '5V (HC-SR04 ต้องแบ่งแรงดันขา ECHO เหลือ 3.3V!)',
+        name: 'Ultrasonic HC-SR04 (Distance + Divider 2.2kΩ/3.3kΩ)',
+        labTags: ['Lab 6'],
+        category: 'Motion, Proximity & Tilt',
+        power: '5V จากขา VV (ขา ECHO ต้องผ่าน Voltage Divider 2.2kΩ/3.3kΩ เหลือ 3.0V!)',
         requiredPins: [
           {
             role: 'TRIG',
+            defaultPin: 'D5',
+            needsInterrupt: false,
+            analog: false,
+            i2c: false,
+            preferredAlts: ['D5', 'D6', 'D0', 'D7']
+          },
+          {
+            role: 'ECHO',
             defaultPin: 'D6',
             needsInterrupt: false,
             analog: false,
             i2c: false,
-            preferredAlts: ['D6', 'D5', 'D0', 'D7']
-          },
+            preferredAlts: ['D6', 'D7', 'D5']
+          }
+        ],
+        defineLines: [
+          'const uint8_t TRIG_PIN = {{TRIG}};',
+          'const uint8_t ECHO_PIN = {{ECHO}};  // ผ่าน Voltage Divider R1=2.2kΩ + R2=3.3kΩ (5V → 3.0V) เสมอ!'
+        ],
+        breadboardHint: 'เสียบ HC-SR04 ที่ j17–j20, วาง R1 2.2kΩ คร่อมร่องกลาง f19→e19, R2 3.3kΩ d19→d22→L-, ต่อ a19→D6',
+        notes: 'ห้ามต่อขา ECHO (5V) เข้า GPIO ของ ESP8266 โดยตรง และหาก pulseIn คืนค่า 0 คือ NO_ECHO / SENSOR_FAULT ไม่ใช่ระยะ 0 cm'
+      },
+      {
+        id: 'pir_hcsr501',
+        name: 'PIR Motion Sensor HC-SR501 (Infrared)',
+        labTags: ['Lab 6'],
+        category: 'Motion, Proximity & Tilt',
+        power: '5V จากขา VV (เอาต์พุต OUT เป็นลอจิก 3.3V โดยตรง)',
+        requiredPins: [
           {
-            role: 'ECHO',
+            role: 'PIR_OUT',
             defaultPin: 'D7',
             needsInterrupt: false,
             analog: false,
             i2c: false,
-            preferredAlts: ['D7', 'D5', 'D6']
+            preferredAlts: ['D7', 'D6', 'D5', 'D2']
           }
         ],
         defineLines: [
-          '#define PIN_TRIG {{TRIG}}',
-          '#define PIN_ECHO {{ECHO}}  // หากใช้ HC-SR04 5V ต้องผ่าน Voltage Divider 1kΩ/2kΩ เหลือ 3.3V!'
+          'const uint8_t PIR_PIN = {{PIR_OUT}};  // รอ Warm-up 60 วินาที (WARMUP_MS = 60000UL)'
         ],
-        breadboardHint: 'TRIG ส่งพัลส์ 10 µs, ECHO รับพัลส์สะท้อนกลับ (ระยะ cm = duration * 0.0343 / 2)',
-        notes: 'หากใช้รุ่น 5V ห้ามต่อขา ECHO เข้า GPIO ของ ESP8266 ตรง ๆ ต้องลดระดับแรงดันเป็น 3.3V ก่อน'
+        breadboardHint: 'วางด้านขวา Breadboard: VCC→R+(5V), GND→R-(GND), OUT→D7; หมุน Time-Delay CCW ต่ำสุดเพื่อทดสอบไว',
+        notes: 'ภายในมี 3.3V Regulator (BISS0001) จึงต่อ OUT เข้า GPIO ได้ตรง ต้องรอช่วง Warm-up 60 วินาทีและระวังค่า HIGH ค้างตาม Time-Delay'
+      },
+      {
+        id: 'tilt_sw520d',
+        name: 'Tilt Switch SW-520D (2-Pin Orientation)',
+        labTags: ['Lab 6'],
+        category: 'Motion, Proximity & Tilt',
+        power: 'ไม่ต้องใช้ไฟเลี้ยง (ต่อระหว่าง GPIO INPUT_PULLUP กับ GND)',
+        requiredPins: [
+          {
+            role: 'TILT',
+            defaultPin: 'D2',
+            needsInterrupt: false,
+            analog: false,
+            i2c: false,
+            preferredAlts: ['D2', 'D5', 'D6', 'D7']
+          }
+        ],
+        defineLines: [
+          'const uint8_t TILT_PIN = {{TILT}};  // pinMode(TILT_PIN, INPUT_PULLUP) + Debounce 80 ms'
+        ],
+        breadboardHint: 'เสียบ SW-520D ที่ e13–e15 (a13→D2, a15→L- GND) หรือใช้สาย M–F ยาวออกมาเพื่อให้เอียง 90° สะดวก',
+        notes: 'ใช้ INPUT_PULLUP ป้องกันขา Floating และใช้ Debouncing 80 ms กรอง Switch Bounce ของลูกบอลโลหะด้านใน'
       },
       {
         id: 'i2c_sensor_extra',
@@ -608,6 +652,12 @@
         device: 'รางไฟ 3.3V / GND และจอ I2C (OLED / LCD)',
         pins: 'NodeMCU 3V3→L+, GND→L-, D2→SDA (น้ำเงิน), D1→SCL (เขียว) — LCD ใช้ 5V จาก HW-228 + Common GND',
         labs: ['Lab 1', 'Lab 2', 'Lab 4', 'Lab 5']
+      },
+      {
+        rows: 'Lab 6 Unified Zones (Rows 2–29)',
+        device: 'HC-SR04 + Divider 2.2k/3.3k + PIR + Tilt + LEDs + Buzzer',
+        pins: '5V(VV)→L+/R+ • Buzzer d2/d5 (D0) • Red LED b9/b11 (D1) • Tilt e13/e15 (D2) • HC-SR04 j17–j20 (D5/D6 ผ่าน R1 f19→e19 + R2 d19→d22) • PIR (D7) • Green LED b27/b29 (D8)',
+        labs: ['Lab 6']
       }
     ]
   };

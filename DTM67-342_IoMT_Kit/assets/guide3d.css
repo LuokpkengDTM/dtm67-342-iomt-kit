@@ -1566,14 +1566,14 @@ main {
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     padding: 3px;
-    gap: 4px;
+    gap: 3px;
   }
 
   .g3d-mode-btn {
-    font-size: var(--text-xs);
-    padding: 6px 9px;
+    font-size: 0.7rem;
+    padding: 5px 7px;
     min-height: 40px;
-    gap: 5px;
+    gap: 4px;
     flex-shrink: 0;
   }
 
@@ -1583,12 +1583,14 @@ main {
     flex-wrap: nowrap;
     justify-content: flex-start;
     -webkit-overflow-scrolling: touch;
-    padding: 4px 6px;
+    padding: 3px 5px;
+    gap: 3px;
   }
 
   .cam-btn {
     flex-shrink: 0;
-    padding: 6px 10px;
+    font-size: 0.7rem;
+    padding: 6px 8px;
   }
 }
 

@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <title>DTM67-342 IoMT Lab 6 · 3D Step-by-Step Wiring Guide &amp; Live Simulator</title>
+  <script>if (window.self !== window.top) document.documentElement.classList.add('in-iframe');</script>
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/tokens.css" />
+  <link rel="stylesheet" href="../DTM67-342_IoMT_Kit/assets/guide3d.css" />
+  <script src="../DTM67-342_IoMT_Kit/assets/theme.js"></script>
+  <style>
+    .sim-dock {
+      width: 318px;
+      max-width: calc(100% - 28px);
+    }
+    .sim-dock:not(.visible) {
+      display: none;
+    }
+    .sim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+    .sim-row strong {
+      color: var(--ink);
+      font-family: var(--font-mono);
+    }
+    .sim-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 2px 0 8px;
+      cursor: pointer;
+    }
+    .sim-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .sim-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .sim-preset-btn {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 4px 3px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      line-height: 1.15;
+      transition: all 0.14s ease;
+    }
+    .sim-preset-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--ink);
+      background: var(--bg-surface);
+    }
+    .sim-preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .sim-serial-box {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      line-height: 1.35;
+      background: #0f172a;
+      color: #a7f3d0;
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-top: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .sim-progress-track {
+      height: 5px;
+      width: 100%;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 4px;
+      border: 1px solid var(--border);
+    }
+    .sim-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #f59e0b;
+      transition: width 0.08s linear;
+    }
+    .pin-chip.purple {
+      background: rgba(147, 51, 234, 0.12);
+      border-color: rgba(147, 51, 234, 0.35);
+      color: #7e22ce;
+    }
+    [data-theme="dark"] .pin-chip.purple {
+      color: #d8b4fe;
+    }
+    .pin-chip.amber {
+      background: rgba(217, 119, 6, 0.12);
+      border-color: rgba(217, 119, 6, 0.35);
+      color: #b45309;
+    }
+    [data-theme="dark"] .pin-chip.amber {
+      color: #fcd34d;
+    }
+    .pin-chip.rose {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .sim-state-badge.warmup {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    [data-theme="dark"] .sim-state-badge.warmup {
+      color: #fcd34d;
+    }
+    .sim-state-badge.fault {
+      background: rgba(220, 38, 38, 0.16);
+      color: #b91c1c;
+      border: 1px solid rgba(220, 38, 38, 0.45);
+    }
+    [data-theme="dark"] .sim-state-badge.fault {
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <header class="g3d-header">
+    <div class="g3d-brand">
+      <a class="hub-back-link" href="../DTM67-342_IoMT_Kit/index.html" title="กลับหน้าหลัก DTM67-342 IoMT Offline Exam Kit">← Hub</a>
+      <span class="brand-badge">LAB 6</span>
+      <h1>ต่อวงจร 3D · Ultrasonic, PIR &amp; Tilt</h1>
+    </div>
+
+    <nav class="g3d-modes" id="modeTabs" aria-label="เลือกวงจร Lab 6">
+      <button type="button" class="g3d-mode-btn active" data-mode="m51"><span class="tab-code">5.1</span> HC-SR04 (6.1)</button>
+      <button type="button" class="g3d-mode-btn" data-mode="m52"><span class="tab-code">5.2</span> PIR (6.2)</button>
+      <button type="button" class="g3d-mode-btn" data-mode="m53"><span class="tab-code">5.3</span> Tilt (6.3)</button>
+      <button type="button" class="g3d-mode-btn" data-mode="m54"><span class="tab-code">5.4</span> รวมระบบ (6.4)</button>
+    </nav>
+
+    <div class="g3d-actions">
+      <button type="button" class="g3d-icon-btn" id="resetCamBtn" aria-label="รีเซ็ตมุมกล้องเริ่มต้น" title="รีเซ็ตมุมกล้องเริ่มต้น">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>รีเซ็ตมุมมอง</span>
+      </button>
+
+      <button type="button" class="g3d-icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดสี สว่าง/มืด" title="สลับโหมดสี สว่าง/มืด">
+        <span data-theme-icon="light" aria-hidden="true" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></span>
+        <span data-theme-icon="dark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span data-theme-label>โหมดมืด</span>
+      </button>
+
+      <div class="g3d-popover-wrap">
+        <button type="button" class="g3d-icon-btn" id="optionsToggleBtn" aria-label="ตัวเลือกการแสดงผล 3D" aria-expanded="false" aria-controls="displayOptionsPopover">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>ตัวเลือก</span>
+        </button>
+        <div class="g3d-popover" id="displayOptionsPopover" hidden>
+          <div class="g3d-popover-title">การแสดงผล 3D</div>
+          <label class="g3d-check-row" title="เลื่อนมุมกล้องไปยังตำแหน่งของขั้นตอนปัจจุบันอัตโนมัติ">
+            <span>โฟกัสกล้องอัตโนมัติ</span>
+            <input type="checkbox" id="autoFocusToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="แสดงแถบเรืองแสงแนวเชื่อมต่อภายใน Breadboard">
+            <span>แนวเชื่อม Breadboard</span>
+            <input type="checkbox" id="traceToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="แสดง/ซ่อนป้ายชื่อขาและสายไฟในฉาก 3 มิติ">
+            <span>ป้ายชื่อ 3D</span>
+            <input type="checkbox" id="labelToggle" checked />
+          </label>
+          <label class="g3d-check-row" title="เปิดเสียงบี๊ปจำลองเมื่อ Buzzer ทำงาน">
+            <span>เสียง Buzzer จำลอง</span>
+            <input type="checkbox" id="audioToggle" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: 3D Interactive Workbench -->
+    <section class="viewport-wrap">
+      <canvas id="canvas3d"></canvas>
+
+      <div class="hud-top-left">
+        <div class="hud-pill">
+          <span class="step-dot-live"></span>
+          <span id="hudStepText">5.1 • STEP 0 / 5 • เตรียมอุปกรณ์</span>
+        </div>
+
+        <div class="legend-toggle-wrap">
+          <button type="button" class="legend-toggle-btn" id="legendToggleBtn" aria-expanded="false" aria-controls="wireLegendPopover">
+            ? สีสายไฟ
+          </button>
+          <div class="legend-popover" id="wireLegendPopover" hidden>
+            <div class="g3d-popover-title">สีสายไฟ Lab 6 (ต่อสะสมไม่ชนกัน)</div>
+            <span class="legend-item"><i class="swatch" style="background:#dc2626"></i>VV (5V USB → ราง +)</span>
+            <span class="legend-item"><i class="swatch" style="background:#1e293b"></i>GND (กราวด์ร่วม → ราง -)</span>
+            <span class="legend-item"><i class="swatch" style="background:#ea580c"></i>D5 (HC-SR04 TRIG)</span>
+            <span class="legend-item"><i class="swatch" style="background:#ca8a04"></i>D6 (ECHO 3.0V ผ่าน Divider)</span>
+            <span class="legend-item"><i class="swatch" style="background:#9333ea"></i>D7 (PIR HC-SR501 OUT)</span>
+            <span class="legend-item"><i class="swatch" style="background:#2563eb"></i>D2 (Tilt Switch SW-520D)</span>
+            <span class="legend-item"><i class="swatch" style="background:#e11d48"></i>D1 (LED แดง + 330 Ω)</span>
+            <span class="legend-item"><i class="swatch" style="background:#059669"></i>D8 (LED เขียว + 330 Ω)</span>
+            <span class="legend-item"><i class="swatch" style="background:#0891b2"></i>D0 (Active Buzzer)</span>
+            <div style="font-size:0.74rem;color:var(--ink-muted);padding-top:4px;border-top:1px solid var(--border);">ลากหมุน · ซูม · ปุ่ม ← / → เปลี่ยนขั้น · 1–4 สลับวงจร</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live 3D Simulator Dock -->
+      <div class="sim-dock visible" id="simDock">
+        <div class="sim-head">
+          <div class="sim-title">
+            <span class="sim-live-dot" id="simLiveDot"></span>
+            <span id="simDockTitle">จำลองการทำงาน Lab 6 บน 3D</span>
+          </div>
+          <button type="button" class="sim-collapse-btn" id="simCollapseBtn" title="ย่อ/ขยายแผงจำลอง">–</button>
+        </div>
+        <div class="sim-body" id="simBody">
+          <!-- Ultrasonic Distance Controls -->
+          <div id="simUltrasonicBlock">
+            <div class="sim-row">
+              <span>ระยะวัตถุหน้า HC-SR04</span>
+              <strong id="simDistReadout">35.0 cm (2041 µs)</strong>
+            </div>
+            <input type="range" class="sim-slider" id="simDistSlider" min="5" max="150" step="1" value="35" />
+          </div>
+
+          <!-- Sensor & Command Buttons -->
+          <div class="sim-toggle-grid" id="simControlGrid">
+            <button type="button" class="sim-cmd-btn" id="simNoEchoBtn"><strong>NO_ECHO</strong><span>ไม่พบสะท้อน</span></button>
+            <button type="button" class="sim-cmd-btn" id="simPirBtn"><strong>PIR: LOW</strong><span>กดจำลองเคลื่อนไหว</span></button>
+            <button type="button" class="sim-cmd-btn" id="simTiltBtn"><strong>TILT: 0°</strong><span>กดเอียง 90°</span></button>
+            <button type="button" class="sim-cmd-btn" id="simCaptureBtn"><strong>ส่ง C</strong><span>ตั้งแนวอ้างอิง</span></button>
+            <button type="button" class="sim-cmd-btn" id="simWarmupBtn"><strong>WARM: 60s</strong><span>พร้อมทำงานแล้ว</span></button>
+            <button type="button" class="sim-cmd-btn danger" id="simAckBtn"><strong>ส่ง A</strong><span>รับทราบ (ACK)</span></button>
+          </div>
+
+          <!-- Status Bar & Confirm Timer Progress -->
+          <div class="sim-status-bar">
+            <span id="simReadingText">Near:1 | PIR:0 | Tilt:0</span>
+            <span class="sim-state-badge normal" id="simStateBadge">READY</span>
+          </div>
+          <div class="sim-progress-track" id="simProgressTrack" title="ตัวนับเวลายืนยัน 750 ms / Re-arm 1000 ms">
+            <div class="sim-progress-fill" id="simProgressFill"></div>
+          </div>
+
+          <!-- Serial Output Preview -->
+          <div class="sim-serial-box" id="simSerialBox">Echo_us = 2041 | Distance_cm = 35.0</div>
+
+          <!-- 8 Presets matching Lab 6.4 Table -->
+          <div class="sim-preset-grid" id="simPresetGrid" aria-label="เคสทดสอบ 8 สถานการณ์ Lab 6.4">
+            <button type="button" class="sim-preset-btn" data-preset="warmup">1.Warm</button>
+            <button type="button" class="sim-preset-btn" data-preset="far_pir">2.ไกล+PIR</button>
+            <button type="button" class="sim-preset-btn" data-preset="near_idle">3.ใกล้/นิ่ง</button>
+            <button type="button" class="sim-preset-btn" data-preset="near_pir">4.ใกล้+PIR</button>
+            <button type="button" class="sim-preset-btn" data-preset="near_tilt">5.ใกล้+Tilt</button>
+            <button type="button" class="sim-preset-btn" data-preset="no_echo">6.No Echo</button>
+            <button type="button" class="sim-preset-btn" data-preset="ack">7.ส่ง A</button>
+            <button type="button" class="sim-preset-btn" data-preset="capture">8.ส่ง C</button>
+          </div>
+
+          <div class="sim-note" id="simExplainText">
+            เลื่อนระยะวัตถุหรือกดปุ่มจำลองเพื่อดูคลื่นอัลตราโซนิก, โดม PIR, การเอียง Tilt Switch 3D และไฟ LED/Buzzer แบบเรียลไทม์
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-center">
+        <button type="button" class="cam-btn active" data-cam="overview">ภาพรวม</button>
+        <button type="button" class="cam-btn" data-cam="top">มองด้านบน</button>
+        <button type="button" class="cam-btn" data-cam="divider">ซูม Divider 2.2k/3.3k</button>
+        <button type="button" class="cam-btn" data-cam="nodemcu">ซูม NodeMCU</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: Dynamic 2D Schematic + Stepper Panel -->
+    <aside class="side-panel">
+      <div class="schematic-section">
+        <div class="section-label">
+          <span id="schematicTitle">ผังวงจร 2D • วงจรที่ 5.1 (Lab 6.1)</span>
+          <span class="sync-badge">ซิงก์กับ 3D</span>
+        </div>
+        <div class="schematic-card">
+          <svg id="schematic-svg" viewBox="0 0 390 215" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <!-- Dynamic Step Details -->
+      <div class="step-content" id="stepContent"></div>
+
+      <!-- Stepper Footer -->
+      <div class="step-footer">
+        <div class="dots-bar" id="dotsBar"></div>
+        <div class="nav-row">
+          <button type="button" class="nav-btn" id="prevBtn">← ย้อนกลับ</button>
+          <button type="button" class="nav-btn primary" id="nextBtn">ขั้นถัดไป →</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../DTM67-342_IoMT_Kit/vendor/three.bundle.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const THREE = window.THREE;
+      const OrbitControls = window.OrbitControls;
+
+      // =========================================================================
+      // 1. THREE.JS STUDIO SETUP
+      // =========================================================================
+      const canvas = document.getElementById('canvas3d');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xeef2f7);
+
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 150);
+      camera.position.set(0.4, 12.2, 13.6);
+
+      const controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.minDistance = 3.8;
+      controls.maxDistance = 36;
+      controls.maxPolarAngle = Math.PI / 2 - 0.04;
+      controls.target.set(0.4, 0.7, 0);
+
+      // Lighting
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.18));
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
+      dirLight.position.set(11, 19, 13);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.set(2048, 2048);
+      dirLight.shadow.camera.near = 2;
+      dirLight.shadow.camera.far = 52;
+      const dShadow = 17;
+      dirLight.shadow.camera.left = -dShadow;
+      dirLight.shadow.camera.right = dShadow;
+      dirLight.shadow.camera.top = dShadow;
+      dirLight.shadow.camera.bottom = -dShadow;
+      dirLight.shadow.bias = -0.0005;
+      scene.add(dirLight);
+
+      const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.50);
+      fillLight.position.set(-12, 9, -8);
+      scene.add(fillLight);
+
+      // Workbench Desk Mat
+      const desk = new THREE.Mesh(
+        new THREE.PlaneGeometry(60, 48),
+        new THREE.MeshStandardMaterial({ color: 0xe6edf5, roughness: 0.92 })
+      );
+      desk.rotation.x = -Math.PI / 2;
+      desk.receiveShadow = true;
+      scene.add(desk);
+
+      const grid = new THREE.GridHelper(44, 44, 0xcbd5e1, 0xdbe4ee);
+      grid.position.y = 0.005;
+      scene.add(grid);
+
+      // Label Sprites Registry
+      const allLabelSprites = [];
+      let labelsEnabled = true;
+
+      function makeLabelSprite(text, bgColor = '#0f172a', textColor = '#ffffff', scale = 1.0) {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 84;
+        const ctx = c.getContext('2d');
+        ctx.font = '700 26px "Google Sans", sans-serif';
+        const w = Math.min(490, Math.max(116, ctx.measureText(text).width + 44));
+        const x = (512 - w) / 2;
+
+        ctx.fillStyle = bgColor;
+        ctx.beginPath();
+        ctx.roundRect(x, 14, w, 54, 14);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = textColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 256, 42);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+        const sp = new THREE.Sprite(mat);
+        sp.scale.set(2.65 * scale, 0.44 * scale, 1);
+        sp.renderOrder = 22;
+        sp.visible = labelsEnabled;
+        allLabelSprites.push(sp);
+        return sp;
+      }
+
+      // =========================================================================
+      // 2. SHARED NODEMCU ESP8266 LOLIN V3 (Fixed Left: x = -4.35, z = 0)
+      // =========================================================================
+      const MCU_X = -4.35;
+      const MCU_Y = 0.52;
+      const PIN_PITCH = 0.28;
+      const LEFT_PINS = ['A0','GND','VV','S3','S2','S1','SC','S0','SK','GND','3V3','EN','RST','GND','Vin'];
+      const RIGHT_PINS = ['D0','D1','D2','D3','D4','3V3','GND','D5','D6','D7','D8','RX','TX','GND','3V3'];
+      const pinWorldPos = {};
+
+      function buildNodeMCU() {
+        const group = new THREE.Group();
+        group.position.set(MCU_X, MCU_Y, 0);
+
+        const boardW = 3.1;
+        const boardL = 5.4;
+        const boardH = 0.16;
+
+        const pcbCanvas = document.createElement('canvas');
+        pcbCanvas.width = 512;
+        pcbCanvas.height = 896;
+        const ctx = pcbCanvas.getContext('2d');
+        ctx.fillStyle = '#102a4c';
+        ctx.fillRect(0, 0, 512, 896);
+
+        ctx.strokeStyle = '#183d6e';
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 15; i++) {
+          const y = 118 + i * 46;
+          ctx.beginPath(); ctx.moveTo(46, y); ctx.lineTo(140, y); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(372, y); ctx.lineTo(466, y); ctx.stroke();
+        }
+
+        ctx.font = '700 22px "Google Sans", sans-serif';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i < 15; i++) {
+          const y = 118 + i * 46;
+          const lName = LEFT_PINS[i];
+          const rName = RIGHT_PINS[i];
+
+          let lCol = '#94a3b8';
+          if (i === 2) lCol = '#fca5a5'; // VV 5V!
+          else if (i === 1) lCol = '#e2e8f0';
+          ctx.fillStyle = lCol;
+          ctx.textAlign = 'left';
+          ctx.fillText(lName, 64, y);
+
+          let rCol = '#cbd5e1';
+          if (i === 0) rCol = '#67e8f9';      // D0 Buzzer
+          else if (i === 1) rCol = '#fda4af'; // D1 Red LED
+          else if (i === 2) rCol = '#93c5fd'; // D2 Tilt
+          else if (i === 6) rCol = '#e2e8f0'; // GND
+          else if (i === 7) rCol = '#fdba74'; // D5 TRIG
+          else if (i === 8) rCol = '#fde047'; // D6 ECHO 3V
+          else if (i === 9) rCol = '#d8b4fe'; // D7 PIR OUT
+          else if (i === 10) rCol = '#6ee7b7'; // D8 Green LED
+          ctx.fillStyle = rCol;
+          ctx.textAlign = 'right';
+          ctx.fillText(rName, 448, y);
+        }
+
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = '700 21px "Google Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('NodeMCU LoLin V3', 256, 792);
+
+        // Gold Wi-Fi PCB antenna
+        ctx.strokeStyle = '#e5b84b';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(155, 84);
+        ctx.lineTo(155, 34); ctx.lineTo(195, 34); ctx.lineTo(195, 74);
+        ctx.lineTo(235, 74); ctx.lineTo(235, 34); ctx.lineTo(275, 34);
+        ctx.lineTo(275, 74); ctx.lineTo(315, 74); ctx.lineTo(315, 34);
+        ctx.lineTo(355, 34); ctx.lineTo(355, 84);
+        ctx.stroke();
+
+        const pcbTex = new THREE.CanvasTexture(pcbCanvas);
+        pcbTex.colorSpace = THREE.SRGBColorSpace;
+
+        const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x0d223d, roughness: 0.5 });
+        const pcbTopMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.42, metalness: 0.1 });
+        const pcb = new THREE.Mesh(
+          new THREE.BoxGeometry(boardW, boardH, boardL),
+          [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]
+        );
+        pcb.castShadow = true;
+        pcb.receiveShadow = true;
+        group.add(pcb);
+
+        // Standoff feet
+        const footMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+        for (const sx of [-1.2, 1.2]) {
+          for (const sz of [-2.3, 2.3]) {
+            const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, MCU_Y - boardH / 2, 12), footMat);
+            foot.position.set(sx, -(MCU_Y / 2), sz);
+            group.add(foot);
+          }
+        }
+
+        // ESP-12E Metal Shield
+        const sc = document.createElement('canvas');
+        sc.width = 256; sc.height = 256;
+        const sctx = sc.getContext('2d');
+        sctx.fillStyle = '#cfd6de'; sctx.fillRect(0, 0, 256, 256);
+        sctx.strokeStyle = '#94a3b8'; sctx.lineWidth = 8; sctx.strokeRect(10, 10, 236, 236);
+        sctx.fillStyle = '#334155'; sctx.font = '700 28px "Google Sans", sans-serif';
+        sctx.textAlign = 'center';
+        sctx.fillText('ESP-12E', 128, 112);
+        sctx.font = '600 20px "Google Sans", sans-serif';
+        sctx.fillText('3.3V Logic', 128, 148);
+        const shieldTex = new THREE.CanvasTexture(sc);
+        shieldTex.colorSpace = THREE.SRGBColorSpace;
+        const shield = new THREE.Mesh(
+          new THREE.BoxGeometry(1.55, 0.28, 1.65),
+          new THREE.MeshStandardMaterial({ map: shieldTex, metalness: 0.72, roughness: 0.28 })
+        );
+        shield.position.set(0, boardH / 2 + 0.14, -1.15);
+        shield.castShadow = true;
+        group.add(shield);
+
+        // USB-UART IC, Regulator, Micro-USB, Reset/Flash Buttons
+        const ic = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.12, 0.68), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 }));
+        ic.position.set(0, boardH / 2 + 0.06, 0.75);
+        group.add(ic);
+
+        const reg = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.14, 0.32), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 }));
+        reg.position.set(-0.62, boardH / 2 + 0.07, 1.45);
+        group.add(reg);
+
+        const usb = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.26, 0.56), new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.85, roughness: 0.22 }));
+        usb.position.set(0, boardH / 2 + 0.13, boardL / 2 - 0.15);
+        usb.castShadow = true;
+        group.add(usb);
+
+        const btnBaseMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.6, roughness: 0.3 });
+        const btnCapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+        for (const bx of [-0.68, 0.68]) {
+          const b = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.12, 0.24), btnBaseMat);
+          b.position.set(bx, boardH / 2 + 0.06, 2.12);
+          group.add(b);
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 12), btnCapMat);
+          cap.position.set(bx, boardH / 2 + 0.14, 2.12);
+          group.add(cap);
+        }
+
+        // 15+15 Header Pins
+        const headerMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+        const pinMetalMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.85, roughness: 0.25 });
+
+        const leftBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+        leftBar.position.set(-1.32, boardH / 2 + 0.08, 0);
+        group.add(leftBar);
+
+        const rightBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 15 * PIN_PITCH), headerMat);
+        rightBar.position.set(1.32, boardH / 2 + 0.08, 0);
+        group.add(rightBar);
+
+        for (let i = 0; i < 15; i++) {
+          const pz = (i - 7) * PIN_PITCH;
+          for (const side of [-1, 1]) {
+            const px = side * 1.32;
+            const pin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.36, 0.06), pinMetalMat);
+            pin.position.set(px, boardH / 2 + 0.22, pz);
+            group.add(pin);
+
+            const wPos = new THREE.Vector3(MCU_X + px, MCU_Y + boardH / 2 + 0.34, pz);
+            if (side === -1) {
+              if (i === 1) pinWorldPos['GND_L'] = wPos;
+              if (i === 2) pinWorldPos['VV'] = wPos;
+            } else {
+              if (i === 0) pinWorldPos['D0'] = wPos;
+              if (i === 1) pinWorldPos['D1'] = wPos;
+              if (i === 2) pinWorldPos['D2'] = wPos;
+              if (i === 6) pinWorldPos['GND'] = wPos;
+              if (i === 7) pinWorldPos['D5'] = wPos;
+              if (i === 8) pinWorldPos['D6'] = wPos;
+              if (i === 9) pinWorldPos['D7'] = wPos;
+              if (i === 10) pinWorldPos['D8'] = wPos;
+            }
+          }
+        }
+
+        // Highlight Rings & Pin Labels
+        const pinRings = {};
+        const pinLabels = {};
+        const ringGeo = new THREE.RingGeometry(0.13, 0.22, 24);
+        const pinMeta = {
+          'VV':  { hex: 0xdc2626, bg: '#dc2626', text: 'VV (5V)',  dx: -1.10, dy: 0.55, dz:  0.00 },
+          'D0':  { hex: 0x0891b2, bg: '#0e7490', text: 'D0 BUZZ',  dx: -0.95, dy: 0.56, dz: -0.22 },
+          'D1':  { hex: 0xe11d48, bg: '#be123c', text: 'D1 RED',   dx: -0.95, dy: 0.52, dz:  0.00 },
+          'D2':  { hex: 0x2563eb, bg: '#1d4ed8', text: 'D2 TILT',  dx: -0.95, dy: 0.48, dz:  0.22 },
+          'GND': { hex: 0x0f172a, bg: '#0f172a', text: 'GND',      dx: -0.82, dy: 0.48, dz: -0.05 },
+          'D5':  { hex: 0xea580c, bg: '#c2410c', text: 'D5 TRIG',  dx: -0.95, dy: 0.54, dz:  0.05 },
+          'D6':  { hex: 0xca8a04, bg: '#a16207', text: 'D6 ECHO',  dx: -0.95, dy: 0.52, dz:  0.12 },
+          'D7':  { hex: 0x9333ea, bg: '#7e22ce', text: 'D7 PIR',   dx: -0.95, dy: 0.50, dz:  0.20 },
+          'D8':  { hex: 0x059669, bg: '#047857', text: 'D8 GRN',   dx: -0.95, dy: 0.48, dz:  0.30 }
+        };
+
+        for (const [key, m] of Object.entries(pinMeta)) {
+          const ring = new THREE.Mesh(
+            ringGeo,
+            new THREE.MeshBasicMaterial({ color: m.hex, side: THREE.DoubleSide })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(pinWorldPos[key].x, MCU_Y + boardH / 2 + 0.18, pinWorldPos[key].z);
+          ring.visible = false;
+          scene.add(ring);
+          pinRings[key] = ring;
+
+          const lbl = makeLabelSprite(m.text, m.bg, '#ffffff', 0.54);
+          lbl.position.set(pinWorldPos[key].x + m.dx, pinWorldPos[key].y + m.dy, pinWorldPos[key].z + m.dz);
+          lbl.userData.isPinLabel = true;
+          scene.add(lbl);
+          pinLabels[key] = lbl;
+        }
+
+        scene.add(group);
+        return { group, pinRings, pinLabels };
+      }
+
+      const mcuObj = buildNodeMCU();
+
+      // =========================================================================
+      // 3. SHARED BREADBOARD (30-Row Section: Unified across 5.1, 5.2, 5.3, 5.4)
+      // =========================================================================
+      const BB_X = 0.95;
+      const BB_H = 0.72;
+      const BB_PITCH = 0.26;
+      const BB_ROWS = 30;
+      const BB_W = 4.6;
+      const BB_L = 8.4;
+
+      const COL_OFFSETS = {
+        a: -1.30, b: -1.04, c: -0.78, d: -0.52, e: -0.26,
+        f:  0.26, g:  0.52, h:  0.78, i:  1.04, j:  1.30
+      };
+
+      function holePos(col, row) {
+        return new THREE.Vector3(BB_X + COL_OFFSETS[col], BB_H, (row - 15.5) * BB_PITCH);
+      }
+
+      function railPos(side, polarity, row) {
+        let rx = 0;
+        if (side === 'L') rx = polarity === '+' ? -1.93 : -1.73;
+        else rx = polarity === '+' ? 1.73 : 1.93;
+        return new THREE.Vector3(BB_X + rx, BB_H, (row - 15.5) * BB_PITCH);
+      }
+
+      const rowTraceMeshes = {};
+      const railTraceMeshes = {};
+
+      function buildBreadboard() {
+        const group = new THREE.Group();
+
+        const c = document.createElement('canvas');
+        c.width = 1024;
+        c.height = 1860;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fafaf8';
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+        const toPxX = (relX) => ((relX + BB_W / 2) / BB_W) * c.width;
+        const toPxY = (relZ) => ((relZ + BB_L / 2) / BB_L) * c.height;
+
+        // Power rail colored stripes
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(toPxX(-2.07), 78); ctx.lineTo(toPxX(-2.07), c.height - 78); ctx.stroke();
+        ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(toPxX(-1.60), 78); ctx.lineTo(toPxX(-1.60), c.height - 78); ctx.stroke();
+
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(toPxX(1.60), 78); ctx.lineTo(toPxX(1.60), c.height - 78); ctx.stroke();
+        ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(toPxX(2.07), 78); ctx.lineTo(toPxX(2.07), c.height - 78); ctx.stroke();
+
+        // + / - indicators
+        ctx.font = '700 28px "Google Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#dc2626';
+        ctx.fillText('5V', toPxX(-1.93), 40); ctx.fillText('5V', toPxX(1.73), 40);
+        ctx.fillText('+', toPxX(-1.93), c.height - 38); ctx.fillText('+', toPxX(1.73), c.height - 38);
+        ctx.fillStyle = '#2563eb';
+        ctx.fillText('-', toPxX(-1.73), 40); ctx.fillText('-', toPxX(1.93), 40);
+        ctx.fillText('-', toPxX(-1.73), c.height - 38); ctx.fillText('-', toPxX(1.93), c.height - 38);
+
+        // Center trench
+        ctx.fillStyle = '#e5e7eb';
+        ctx.fillRect(toPxX(-0.13), 36, toPxX(0.13) - toPxX(-0.13), c.height - 72);
+
+        // Column headers
+        ctx.fillStyle = '#334155';
+        ctx.font = '700 28px "Google Sans", sans-serif';
+        for (const [col, ox] of Object.entries(COL_OFFSETS)) {
+          const px = toPxX(ox);
+          ctx.fillText(col, px, 38);
+          ctx.fillText(col, px, c.height - 34);
+        }
+
+        // Row numbers (highlight Lab 6 active rows)
+        const labRows = new Set([1, 2, 5, 7, 9, 11, 13, 15, 17, 18, 19, 20, 22, 25, 27, 29]);
+        const showRows = new Set([1, 2, 5, 7, 9, 11, 13, 15, 17, 18, 19, 20, 22, 25, 27, 29, 30]);
+        for (let r = 1; r <= BB_ROWS; r++) {
+          const py = toPxY((r - 15.5) * BB_PITCH);
+          if (showRows.has(r)) {
+            const hi = labRows.has(r);
+            ctx.fillStyle = hi ? '#0284c7' : '#64748b';
+            ctx.font = hi ? '700 25px "Google Sans", sans-serif' : '600 21px "Google Sans", sans-serif';
+            ctx.fillText(String(r), toPxX(-1.46), py);
+            ctx.fillText(String(r), toPxX(1.46), py);
+          }
+        }
+
+        // Breadboard Holes
+        for (let r = 1; r <= BB_ROWS; r++) {
+          const py = toPxY((r - 15.5) * BB_PITCH);
+          for (const ox of Object.values(COL_OFFSETS)) {
+            const px = toPxX(ox);
+            ctx.fillStyle = '#334155'; ctx.fillRect(px - 10, py - 10, 20, 20);
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 6, py - 6, 12, 12);
+          }
+          if (r >= 1 && r <= 30) {
+            for (const rx of [-1.93, -1.73, 1.73, 1.93]) {
+              const px = toPxX(rx);
+              ctx.fillStyle = '#475569'; ctx.fillRect(px - 9, py - 9, 18, 18);
+            }
+          }
+        }
+
+        const bbTex = new THREE.CanvasTexture(c);
+        bbTex.colorSpace = THREE.SRGBColorSpace;
+        bbTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+        const sideMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f0, roughness: 0.65 });
+        const topMat = new THREE.MeshStandardMaterial({ map: bbTex, roughness: 0.55 });
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(BB_W, BB_H, BB_L),
+          [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+        );
+        body.position.set(BB_X, BB_H / 2, 0);
+        body.castShadow = true;
+        body.receiveShadow = true;
+        group.add(body);
+
+        // Internal Row Highlight Bars (left half a-e: 'L:<row>', right half f-j: 'R:<row>')
+        const leftRowColors = {
+          2: 0x0891b2, 5: 0x334155,
+          7: 0xe11d48, 9: 0xf43f5e, 11: 0x334155,
+          13: 0x2563eb, 15: 0x334155,
+          19: 0xca8a04, 22: 0x334155,
+          25: 0x059669, 27: 0x10b981, 29: 0x334155
+        };
+        for (const [rStr, colHex] of Object.entries(leftRowColors)) {
+          const r = Number(rStr);
+          const bar = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.34, 0.22),
+            new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 0.36, side: THREE.DoubleSide })
+          );
+          bar.rotation.x = -Math.PI / 2;
+          bar.position.set(BB_X - 0.78, BB_H + 0.008, (r - 15.5) * BB_PITCH);
+          bar.visible = false;
+          group.add(bar);
+          rowTraceMeshes['L:' + r] = bar;
+        }
+
+        const rightRowColors = {
+          17: 0xdc2626, 18: 0xea580c, 19: 0xef4444, 20: 0x334155
+        };
+        for (const [rStr, colHex] of Object.entries(rightRowColors)) {
+          const r = Number(rStr);
+          const bar = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.34, 0.22),
+            new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 0.36, side: THREE.DoubleSide })
+          );
+          bar.rotation.x = -Math.PI / 2;
+          bar.position.set(BB_X + 0.78, BB_H + 0.008, (r - 15.5) * BB_PITCH);
+          bar.visible = false;
+          group.add(bar);
+          rowTraceMeshes['R:' + r] = bar;
+        }
+
+        // Power Rail Highlight Strips
+        const railDefs = {
+          'L+': { rx: -1.93, col: 0xef4444 },
+          'L-': { rx: -1.73, col: 0x2563eb },
+          'R+': { rx:  1.73, col: 0xef4444 },
+          'R-': { rx:  1.93, col: 0x2563eb }
+        };
+        for (const [k, rd] of Object.entries(railDefs)) {
+          const strip = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.18, 7.8),
+            new THREE.MeshBasicMaterial({ color: rd.col, transparent: true, opacity: 0.32, side: THREE.DoubleSide })
+          );
+          strip.rotation.x = -Math.PI / 2;
+          strip.position.set(BB_X + rd.rx, BB_H + 0.009, 0);
+          strip.visible = false;
+          group.add(strip);
+          railTraceMeshes[k] = strip;
+        }
+
+        scene.add(group);
+        return group;
+      }
+
+      buildBreadboard();
+
+      // =========================================================================
+      // 4. PROCEDURAL 3D COMPONENT BUILDERS
+      // =========================================================================
+
+      // 4A. Jumper Wire with Dupont Connectors
+      function createJumperWire(startPt, endPt, midCtrlPts, wireHex, labelText, labelBg, startIsBreadboard = false, endIsBreadboard = true) {
+        const g = new THREE.Group();
+        const dupontMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+        const wireMat = new THREE.MeshStandardMaterial({ color: wireHex, roughness: 0.36, metalness: 0.05 });
+
+        const addEnd = (pt, isBB) => {
+          const h = new THREE.Mesh(new THREE.BoxGeometry(0.14, isBB ? 0.32 : 0.34, 0.14), dupontMat);
+          h.position.set(pt.x, pt.y + (isBB ? 0.19 : 0.09), pt.z);
+          h.castShadow = true;
+          g.add(h);
+
+          if (isBB) {
+            const tip = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.024, 0.024, 0.16, 8),
+              new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.2 })
+            );
+            tip.position.set(pt.x, pt.y + 0.02, pt.z);
+            g.add(tip);
+
+            const ring = new THREE.Mesh(
+              new THREE.RingGeometry(0.070, 0.124, 18),
+              new THREE.MeshBasicMaterial({ color: wireHex, side: THREE.DoubleSide })
+            );
+            ring.rotation.x = -Math.PI / 2;
+            ring.position.set(pt.x, pt.y + 0.014, pt.z);
+            g.add(ring);
+          }
+        };
+
+        addEnd(startPt, startIsBreadboard);
+        addEnd(endPt, endIsBreadboard);
+
+        const pts = [
+          new THREE.Vector3(startPt.x, startPt.y + (startIsBreadboard ? 0.34 : 0.24), startPt.z),
+          ...midCtrlPts,
+          new THREE.Vector3(endPt.x, endPt.y + (endIsBreadboard ? 0.34 : 0.24), endPt.z)
+        ];
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 44, 0.048, 12, false), wireMat);
+        tube.castShadow = true;
+        g.add(tube);
+
+        if (labelText) {
+          const midPt = curve.getPoint(0.5);
+          const lbl = makeLabelSprite(labelText, labelBg, '#ffffff', 0.52);
+          lbl.position.set(midPt.x, midPt.y + 0.32, midPt.z);
+          g.add(lbl);
+        }
+        return g;
+      }
+
+      // 4B. Axial Resistor (supports both vertical same-column and horizontal across-trench!)
+      function createResistorBetween(p1, p2, bandHexes, labelText, labelColor, labelOffset = { dx: 0.55, dy: 0.44, dz: 0 }) {
+        const g = new THREE.Group();
+        const midX = (p1.x + p2.x) / 2;
+        const midZ = (p1.z + p2.z) / 2;
+        const bodyY = BB_H + 0.36;
+
+        const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.88, roughness: 0.22 });
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(p1.x, BB_H - 0.05, p1.z),
+          new THREE.Vector3(p1.x, bodyY, p1.z),
+          new THREE.Vector3(p2.x, bodyY, p2.z),
+          new THREE.Vector3(p2.x, BB_H - 0.05, p2.z)
+        ], false, 'catmullrom', 0.08);
+        const leadMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.025, 8, false), leadMat);
+        leadMesh.castShadow = true;
+        g.add(leadMesh);
+
+        const dir = new THREE.Vector3(p2.x - p1.x, 0, p2.z - p1.z);
+        const span = dir.length();
+        const bodyLen = Math.min(0.62, Math.max(0.36, span * 0.66));
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.set(midX, bodyY, midZ);
+        // Align cylinder local Y axis along dir
+        const yaw = Math.atan2(dir.x, dir.z);
+        bodyGroup.rotation.y = yaw;
+
+        const bodyGeo = new THREE.CylinderGeometry(0.095, 0.095, bodyLen, 20);
+        bodyGeo.rotateX(Math.PI / 2);
+        const body = new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ color: 0xe6cfa3, roughness: 0.52 }));
+        body.castShadow = true;
+        bodyGroup.add(body);
+
+        const bandPos = [-0.28, -0.10, 0.08, 0.28];
+        bandHexes.forEach((hex, idx) => {
+          const bGeo = new THREE.CylinderGeometry(0.101, 0.101, bodyLen * 0.11, 20);
+          bGeo.rotateX(Math.PI / 2);
+          const bMesh = new THREE.Mesh(bGeo, new THREE.MeshStandardMaterial({
+            color: hex, roughness: 0.35, metalness: idx === 3 ? 0.65 : 0.05
+          }));
+          bMesh.position.z = bandPos[idx] * bodyLen;
+          bodyGroup.add(bMesh);
+        });
+        g.add(bodyGroup);
+
+        for (const pt of [p1, p2]) {
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.060, 0.108, 16),
+            new THREE.MeshBasicMaterial({ color: labelColor, side: THREE.DoubleSide })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(pt.x, BB_H + 0.012, pt.z);
+          g.add(ring);
+        }
+
+        if (labelText) {
+          const lbl = makeLabelSprite(labelText, labelColor, '#ffffff', 0.54);
+          lbl.position.set(midX + labelOffset.dx, bodyY + labelOffset.dy, midZ + labelOffset.dz);
+          g.add(lbl);
+        }
+        return g;
+      }
+
+      // 4C. HC-SR04 Ultrasonic Sensor (Plugged vertically into j17=VCC, j18=TRIG, j19=ECHO, j20=GND, facing +X)
+      function createHCSR04() {
+        const g = new THREE.Group();
+        const pVcc  = holePos('j', 17);
+        const pTrig = holePos('j', 18);
+        const pEcho = holePos('j', 19);
+        const pGnd  = holePos('j', 20);
+        const midZ  = (pTrig.z + pEcho.z) / 2;
+        const baseX = pVcc.x;
+
+        // 4 Header Pins plugged into j17..j20
+        const pinMetal = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.88, roughness: 0.22 });
+        const pinCols = [0xdc2626, 0xea580c, 0xca8a04, 0x1e293b];
+        [pVcc, pTrig, pEcho, pGnd].forEach((pt, idx) => {
+          const pin = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.34, 0.048), pinMetal);
+          pin.position.set(pt.x, BB_H + 0.14, pt.z);
+          g.add(pin);
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.064, 0.112, 16),
+            new THREE.MeshBasicMaterial({ color: pinCols[idx], side: THREE.DoubleSide })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(pt.x, BB_H + 0.014, pt.z);
+          g.add(ring);
+        });
+
+        // Standing Blue PCB (1.72 Z-width x 1.05 Y-height x 0.10 X-thickness)
+        const pc = document.createElement('canvas');
+        pc.width = 512; pc.height = 320;
+        const pctx = pc.getContext('2d');
+        pctx.fillStyle = '#1d4ed8';
+        pctx.fillRect(0, 0, 512, 320);
+        pctx.strokeStyle = '#93c5fd';
+        pctx.lineWidth = 6;
+        pctx.strokeRect(8, 8, 496, 304);
+        pctx.fillStyle = '#ffffff';
+        pctx.font = '700 28px "Google Sans", sans-serif';
+        pctx.textAlign = 'center';
+        pctx.fillText('HC-SR04', 256, 46);
+        pctx.font = '700 24px "Google Sans", sans-serif';
+        pctx.fillStyle = '#fca5a5'; pctx.fillText('VCC', 110, 286);
+        pctx.fillStyle = '#fdba74'; pctx.fillText('TRIG', 208, 286);
+        pctx.fillStyle = '#fde047'; pctx.fillText('ECHO', 308, 286);
+        pctx.fillStyle = '#e2e8f0'; pctx.fillText('GND', 404, 286);
+
+        const pcbTex = new THREE.CanvasTexture(pc);
+        pcbTex.colorSpace = THREE.SRGBColorSpace;
+        const sideMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.45 });
+        const faceMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.38 });
+        const pcbY = BB_H + 0.80;
+        const pcb = new THREE.Mesh(
+          new THREE.BoxGeometry(0.11, 1.04, 1.84),
+          [faceMat, faceMat, sideMat, sideMat, sideMat, sideMat]
+        );
+        pcb.position.set(baseX, pcbY, midZ);
+        pcb.castShadow = true;
+        g.add(pcb);
+
+        // Twin silver ultrasonic transducers (T and R) protruding toward +X
+        const metalMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, metalness: 0.86, roughness: 0.22 });
+        const meshMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.75, metalness: 0.4 });
+        for (const dz of [-0.50, 0.50]) {
+          const canGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.48, 24);
+          canGeo.rotateZ(Math.PI / 2);
+          const can = new THREE.Mesh(canGeo, metalMat);
+          can.position.set(baseX + 0.28, pcbY + 0.04, midZ + dz);
+          can.castShadow = true;
+          g.add(can);
+
+          const grillGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.04, 20);
+          grillGeo.rotateZ(Math.PI / 2);
+          const grill = new THREE.Mesh(grillGeo, meshMat);
+          grill.position.set(baseX + 0.51, pcbY + 0.04, midZ + dz);
+          g.add(grill);
+        }
+
+        // Silver quartz crystal oscillator in center
+        const xtal = new THREE.Mesh(
+          new THREE.BoxGeometry(0.16, 0.14, 0.32),
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.2 })
+        );
+        xtal.position.set(baseX + 0.12, pcbY + 0.36, midZ);
+        g.add(xtal);
+
+        // Animated Ultrasonic Wave Rings (in +X direction)
+        const waveRings = [];
+        for (let i = 0; i < 3; i++) {
+          const wGeo = new THREE.RingGeometry(0.24, 0.30, 24);
+          const wMat = new THREE.MeshBasicMaterial({
+            color: 0x38bdf8, transparent: true, opacity: 0, side: THREE.DoubleSide
+          });
+          const wr = new THREE.Mesh(wGeo, wMat);
+          wr.rotation.y = Math.PI / 2;
+          wr.position.set(baseX + 0.65, pcbY + 0.04, midZ);
+          g.add(wr);
+          waveRings.push({ mesh: wr, mat: wMat, phase: i / 3 });
+        }
+
+        // Movable 3D Target Reflector Block (visualizes Distance Slider & NO_ECHO!)
+        const targetGroup = new THREE.Group();
+        const tc = document.createElement('canvas');
+        tc.width = 256; tc.height = 256;
+        const tctx = tc.getContext('2d');
+        tctx.fillStyle = '#0f172a';
+        tctx.fillRect(0, 0, 256, 256);
+        tctx.strokeStyle = '#38bdf8';
+        tctx.lineWidth = 10;
+        tctx.strokeRect(10, 10, 236, 236);
+        tctx.fillStyle = '#38bdf8';
+        tctx.font = '700 34px "Google Sans", sans-serif';
+        tctx.textAlign = 'center';
+        tctx.fillText('TARGET', 128, 108);
+        tctx.fillStyle = '#e2e8f0';
+        tctx.font = '700 28px "Google Sans", sans-serif';
+        tctx.fillText('35 cm', 128, 158);
+        const targetTex = new THREE.CanvasTexture(tc);
+        targetTex.colorSpace = THREE.SRGBColorSpace;
+        const targetFaceMat = new THREE.MeshStandardMaterial({ map: targetTex, roughness: 0.4 });
+        const targetSideMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+        const targetMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(0.26, 1.35, 1.45),
+          [targetSideMat, targetFaceMat, targetSideMat, targetSideMat, targetSideMat, targetSideMat]
+        );
+        targetMesh.position.y = 0.72;
+        targetMesh.castShadow = true;
+        targetMesh.receiveShadow = true;
+        targetGroup.add(targetMesh);
+
+        // Stand base
+        const baseStand = new THREE.Mesh(
+          new THREE.BoxGeometry(0.65, 0.08, 1.55),
+          new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7 })
+        );
+        baseStand.position.y = 0.04;
+        targetGroup.add(baseStand);
+
+        targetGroup.position.set(baseX + 2.4, 0, midZ);
+        g.add(targetGroup);
+
+        const badge = makeLabelSprite('HC-SR04 (j17-j20)', '#1d4ed8', '#ffffff', 0.60);
+        badge.position.set(baseX + 0.15, pcbY + 0.96, midZ);
+        g.add(badge);
+
+        function updateTarget(distCm, noEcho, active, now) {
+          targetGroup.visible = active && !noEcho;
+          if (!noEcho) {
+            const xOff = 1.25 + ((Math.min(150, Math.max(5, distCm)) - 5) / 145) * 3.1;
+            targetGroup.position.x = baseX + xOff;
+            // Update label canvas only when rounded cm changes
+            const key = Math.round(distCm);
+            if (targetGroup.userData.lastCm !== key) {
+              targetGroup.userData.lastCm = key;
+              tctx.fillStyle = '#0f172a';
+              tctx.fillRect(0, 0, 256, 256);
+              tctx.strokeStyle = distCm < 60 ? '#f59e0b' : '#38bdf8';
+              tctx.lineWidth = 10;
+              tctx.strokeRect(10, 10, 236, 236);
+              tctx.fillStyle = distCm < 60 ? '#fbbf24' : '#38bdf8';
+              tctx.font = '700 32px "Google Sans", sans-serif';
+              tctx.fillText(distCm < 60 ? 'NEAR!' : 'TARGET', 128, 106);
+              tctx.fillStyle = '#ffffff';
+              tctx.font = '700 34px "Google Sans", sans-serif';
+              tctx.fillText(key + ' cm', 128, 162);
+              targetTex.needsUpdate = true;
+            }
+          }
+          const maxSpan = noEcho ? 3.2 : Math.max(0.6, targetGroup.position.x - (baseX + 0.62));
+          waveRings.forEach(w => {
+            if (!active) {
+              w.mat.opacity = 0;
+              return;
+            }
+            const t = ((now * 0.0014) + w.phase) % 1;
+            w.mesh.position.x = baseX + 0.60 + t * maxSpan;
+            const s = 0.7 + t * 1.3;
+            w.mesh.scale.set(s, s, 1);
+            w.mat.color.setHex(noEcho ? 0xef4444 : (distCm < 60 ? 0xf59e0b : 0x38bdf8));
+            w.mat.opacity = (1 - t) * 0.65;
+          });
+        }
+
+        return { group: g, updateTarget };
+      }
+
+      // 4D. PIR HC-SR501 Motion Sensor (Right workbench stand: x = 5.45, z = -1.95)
+      const PIR_X = 5.45;
+      const PIR_Y = 0.56;
+      const PIR_Z = -1.95;
+
+      function createPIRModule() {
+        const g = new THREE.Group();
+        g.position.set(PIR_X, PIR_Y, PIR_Z);
+
+        // PCB Texture showing VCC / OUT / GND and Trimpot hints
+        const pc = document.createElement('canvas');
+        pc.width = 512; pc.height = 384;
+        const pctx = pc.getContext('2d');
+        pctx.fillStyle = '#15803d';
+        pctx.fillRect(0, 0, 512, 384);
+        pctx.strokeStyle = '#86efac';
+        pctx.lineWidth = 6;
+        pctx.strokeRect(8, 8, 496, 368);
+        pctx.fillStyle = '#ffffff';
+        pctx.font = '700 28px "Google Sans", sans-serif';
+        pctx.textAlign = 'center';
+        pctx.fillText('PIR HC-SR501', 270, 44);
+        pctx.font = '700 24px "Google Sans", sans-serif';
+        pctx.textAlign = 'left';
+        pctx.fillStyle = '#fca5a5'; pctx.fillText('VCC', 22, 118);
+        pctx.fillStyle = '#d8b4fe'; pctx.fillText('OUT', 22, 192);
+        pctx.fillStyle = '#e2e8f0'; pctx.fillText('GND', 22, 266);
+        pctx.fillStyle = '#fde68a';
+        pctx.font = '700 18px "Google Sans", sans-serif';
+        pctx.fillText('SENS   DELAY', 180, 356);
+
+        const pcbTex = new THREE.CanvasTexture(pc);
+        pcbTex.colorSpace = THREE.SRGBColorSpace;
+        const sideMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.5 });
+        const topMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.42 });
+
+        const pcbW = 2.05, pcbH = 0.12, pcbL = 1.65;
+        const pcb = new THREE.Mesh(
+          new THREE.BoxGeometry(pcbW, pcbH, pcbL),
+          [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+        );
+        pcb.castShadow = true;
+        pcb.receiveShadow = true;
+        g.add(pcb);
+
+        // Standoff legs
+        const legMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7 });
+        for (const lx of [-0.85, 0.85]) {
+          for (const lz of [-0.65, 0.65]) {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, PIR_Y - pcbH / 2, 10), legMat);
+            leg.position.set(lx, -(PIR_Y / 2), lz);
+            g.add(leg);
+          }
+        }
+
+        // Translucent White Fresnel Dome (glows warm orange when motion detected!)
+        const domeMat = new THREE.MeshStandardMaterial({
+          color: 0xf8fafc,
+          emissive: 0xf97316,
+          emissiveIntensity: 0.04,
+          roughness: 0.35,
+          transparent: true,
+          opacity: 0.90
+        });
+        const domeBase = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.14, 1.18), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.4 }));
+        domeBase.position.set(0.18, pcbH / 2 + 0.07, -0.05);
+        g.add(domeBase);
+
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.56, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), domeMat);
+        dome.position.set(0.18, pcbH / 2 + 0.14, -0.05);
+        dome.castShadow = true;
+        g.add(dome);
+
+        // Two Orange Adjustment Trimpots (Sensitivity & Time-Delay) on front edge (+Z)
+        const potMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.45 });
+        const slotMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7, roughness: 0.3 });
+        for (const px of [-0.22, 0.34]) {
+          const pot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.24), potMat);
+          pot.position.set(px, pcbH / 2 + 0.08, 0.66);
+          g.add(pot);
+          const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.04, 12), slotMat);
+          dial.position.set(px, pcbH / 2 + 0.17, 0.66);
+          g.add(dial);
+        }
+
+        // Yellow H/L Repeat Trigger Jumper
+        const jmp = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.12), new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.4 }));
+        jmp.position.set(0.76, pcbH / 2 + 0.09, 0.62);
+        g.add(jmp);
+
+        // 3 Header Pins on left edge (-X)
+        const pinMetal = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.85, roughness: 0.25 });
+        const pins = {};
+        const pinZ = { VCC: -0.32, OUT: 0.00, GND: 0.32 };
+        for (const [k, dz] of Object.entries(pinZ)) {
+          const pin = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.32, 0.055), pinMetal);
+          pin.position.set(-0.88, pcbH / 2 + 0.16, dz);
+          g.add(pin);
+          pins[k] = new THREE.Vector3(PIR_X - 0.88, PIR_Y + pcbH / 2 + 0.26, PIR_Z + dz);
+        }
+
+        // Motion Glow PointLight
+        const pirLight = new THREE.PointLight(0xf97316, 0, 3.6, 2);
+        pirLight.position.set(0.18, pcbH / 2 + 0.85, -0.05);
+        g.add(pirLight);
+
+        const badge = makeLabelSprite('PIR HC-SR501 (5V / D7)', '#7e22ce', '#ffffff', 0.62);
+        badge.position.set(0.15, pcbH / 2 + 1.25, -0.05);
+        g.add(badge);
+
+        function setMotion(isMotion, isWarmup, now) {
+          if (isWarmup) {
+            const wPulse = 0.25 + 0.2 * Math.sin(now * 0.005);
+            domeMat.emissive.setHex(0xf59e0b);
+            domeMat.emissiveIntensity = wPulse;
+            pirLight.color.setHex(0xf59e0b);
+            pirLight.intensity = wPulse * 1.4;
+          } else if (isMotion) {
+            domeMat.emissive.setHex(0xf97316);
+            domeMat.emissiveIntensity = 1.45;
+            pirLight.color.setHex(0xf97316);
+            pirLight.intensity = 2.4;
+          } else {
+            domeMat.emissiveIntensity = 0.03;
+            pirLight.intensity = 0;
+          }
+        }
+
+        return { group: g, pins, setMotion };
+      }
+
+      // 4E. SW-520D 2-Pin Metal Ball Tilt Switch (e13 & e15, tilts smoothly 90 deg!)
+      function createTiltSwitch() {
+        const g = new THREE.Group();
+        const p1 = holePos('e', 13);
+        const p2 = holePos('e', 15);
+        const midZ = (p1.z + p2.z) / 2;
+
+        const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.9, roughness: 0.2 });
+        for (const [pt, ringHex] of [[p1, 0x2563eb], [p2, 0x0f172a]]) {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.34, 8), leadMat);
+          leg.position.set(pt.x, BB_H + 0.14, pt.z);
+          g.add(leg);
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.068, 0.120, 16),
+            new THREE.MeshBasicMaterial({ color: ringHex, side: THREE.DoubleSide })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(pt.x, BB_H + 0.014, pt.z);
+          g.add(ring);
+        }
+
+        // Pivot group for 3D animated 90-degree tilt!
+        const pivot = new THREE.Group();
+        pivot.position.set(p1.x, BB_H + 0.36, midZ);
+
+        // Brass/Black cylindrical SW-520D body
+        const barrelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.35, roughness: 0.35 });
+        const capMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.85, roughness: 0.22 });
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.56, 20), barrelMat);
+        barrel.position.y = 0.28;
+        barrel.castShadow = true;
+        pivot.add(barrel);
+
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.12, 20), capMat);
+        cap.position.y = 0.56;
+        pivot.add(cap);
+
+        // Status indicator ring around barrel
+        const statusRingMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.3 });
+        const statusRing = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.07, 20), statusRingMat);
+        statusRing.position.y = 0.30;
+        pivot.add(statusRing);
+
+        g.add(pivot);
+
+        const badge = makeLabelSprite('Tilt SW-520D (e13-e15)', '#1d4ed8', '#ffffff', 0.56);
+        badge.position.set(p1.x + 0.55, BB_H + 1.18, midZ);
+        g.add(badge);
+
+        let curAngle = 0;
+        function updateTilt(isTilted, isChanged) {
+          const targetAngle = isTilted ? -Math.PI / 2.2 : 0;
+          curAngle += (targetAngle - curAngle) * 0.18;
+          pivot.rotation.z = curAngle;
+          statusRingMat.color.setHex(isChanged ? 0xf59e0b : 0x38bdf8);
+          statusRingMat.emissive.setHex(isChanged ? 0xf59e0b : 0x38bdf8);
+          statusRingMat.emissiveIntensity = isChanged ? 1.5 : 0.25;
+        }
+
+        return { group: g, updateTilt };
+      }
+
+      // 4F. 5mm Through-Hole LED
+      function createLED(col, rowAnode, rowCathode, baseHex, emissiveHex, labelText, labelBg) {
+        const g = new THREE.Group();
+        const pA = holePos(col, rowAnode);
+        const pK = holePos(col, rowCathode);
+        const midZ = (pA.z + pK.z) / 2;
+        const baseY = BB_H + 0.34;
+
+        const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.9, roughness: 0.2 });
+        const legA = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.40, 8), leadMat);
+        legA.position.set(pA.x, BB_H + 0.17, pA.z);
+        g.add(legA);
+
+        const legK = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.40, 8), leadMat);
+        legK.position.set(pK.x, BB_H + 0.17, pK.z);
+        g.add(legK);
+
+        const leadBridge = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, Math.abs(pK.z - pA.z)), leadMat);
+        leadBridge.position.set(pA.x, baseY - 0.02, midZ);
+        g.add(leadBridge);
+
+        const rA = new THREE.Mesh(new THREE.RingGeometry(0.066, 0.114, 16), new THREE.MeshBasicMaterial({ color: baseHex, side: THREE.DoubleSide }));
+        rA.rotation.x = -Math.PI / 2; rA.position.set(pA.x, BB_H + 0.014, pA.z); g.add(rA);
+        const rK = new THREE.Mesh(new THREE.RingGeometry(0.066, 0.114, 16), new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide }));
+        rK.rotation.x = -Math.PI / 2; rK.position.set(pK.x, BB_H + 0.014, pK.z); g.add(rK);
+
+        const ledMat = new THREE.MeshStandardMaterial({
+          color: baseHex, emissive: emissiveHex, emissiveIntensity: 0.16,
+          roughness: 0.18, metalness: 0.05, transparent: true, opacity: 0.88
+        });
+
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.07, 20), ledMat);
+        rim.position.set(pA.x, baseY + 0.035, midZ); rim.castShadow = true; g.add(rim);
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.168, 0.24, 20), ledMat);
+        shaft.position.set(pA.x, baseY + 0.19, midZ); shaft.castShadow = true; g.add(shaft);
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.168, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), ledMat);
+        dome.position.set(pA.x, baseY + 0.31, midZ); g.add(dome);
+
+        const ptLight = new THREE.PointLight(emissiveHex, 0, 3.2, 2);
+        ptLight.position.set(pA.x, baseY + 0.55, midZ);
+        g.add(ptLight);
+
+        const hc = document.createElement('canvas');
+        hc.width = 128; hc.height = 128;
+        const hctx = hc.getContext('2d');
+        const grad = hctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+        const colCss = '#' + emissiveHex.toString(16).padStart(6, '0');
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.28, colCss);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        hctx.fillStyle = grad; hctx.fillRect(0, 0, 128, 128);
+        const haloTex = new THREE.CanvasTexture(hc);
+        const haloMat = new THREE.SpriteMaterial({
+          map: haloTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0
+        });
+        const halo = new THREE.Sprite(haloMat);
+        halo.position.set(pA.x, baseY + 0.32, midZ);
+        halo.scale.set(1.25, 1.25, 1);
+        g.add(halo);
+
+        const lbl = makeLabelSprite(labelText, labelBg, '#ffffff', 0.54);
+        lbl.position.set(pA.x - 0.10, baseY + 0.88, midZ);
+        g.add(lbl);
+
+        function setLit(isOn) {
+          ledMat.emissiveIntensity = isOn ? 2.4 : 0.12;
+          ptLight.intensity = isOn ? 2.6 : 0;
+          haloMat.opacity = isOn ? 0.85 : 0;
+        }
+        return { group: g, setLit };
+      }
+
+      // 4G. 2-Pin Active Buzzer with Animated Sound Waves
+      function createActiveBuzzer(col, rowPlus, rowMinus) {
+        const g = new THREE.Group();
+        const pP = holePos(col, rowPlus);
+        const pM = holePos(col, rowMinus);
+        const midZ = (pP.z + pM.z) / 2;
+
+        const leadMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.9, roughness: 0.2 });
+        for (const [pt, ringHex] of [[pP, 0x0891b2], [pM, 0x0f172a]]) {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.26, 8), leadMat);
+          leg.position.set(pt.x, BB_H + 0.08, pt.z); g.add(leg);
+          const ring = new THREE.Mesh(new THREE.RingGeometry(0.070, 0.124, 16), new THREE.MeshBasicMaterial({ color: ringHex, side: THREE.DoubleSide }));
+          ring.rotation.x = -Math.PI / 2; ring.position.set(pt.x, BB_H + 0.014, pt.z); g.add(ring);
+        }
+
+        const bc = document.createElement('canvas');
+        bc.width = 256; bc.height = 256;
+        const bctx = bc.getContext('2d');
+        bctx.fillStyle = '#18181b'; bctx.fillRect(0, 0, 256, 256);
+        bctx.strokeStyle = '#3f3f46'; bctx.lineWidth = 10;
+        bctx.beginPath(); bctx.arc(128, 128, 118, 0, Math.PI * 2); bctx.stroke();
+        bctx.fillStyle = '#f8fafc'; bctx.font = '700 48px "Google Sans", sans-serif';
+        bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+        bctx.fillText('+', 128, 52);
+        bctx.fillStyle = '#94a3b8'; bctx.font = '700 38px "Google Sans", sans-serif';
+        bctx.fillText('-', 128, 206);
+        bctx.fillStyle = '#09090b';
+        bctx.beginPath(); bctx.arc(128, 128, 30, 0, Math.PI * 2); bctx.fill();
+        bctx.fillStyle = '#d4af37';
+        bctx.beginPath(); bctx.arc(128, 128, 16, 0, Math.PI * 2); bctx.fill();
+
+        const topTex = new THREE.CanvasTexture(bc);
+        topTex.colorSpace = THREE.SRGBColorSpace;
+        const sideMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.45 });
+        const capMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.4 });
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.48, 28), [sideMat, capMat, sideMat]);
+        cyl.position.set(pP.x, BB_H + 0.30, midZ);
+        cyl.castShadow = true;
+        g.add(cyl);
+
+        const soundRings = [];
+        for (let i = 0; i < 3; i++) {
+          const rMat = new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0, side: THREE.DoubleSide });
+          const ring = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.38, 28), rMat);
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(pP.x, BB_H + 0.56, midZ);
+          g.add(ring);
+          soundRings.push({ mesh: ring, mat: rMat, phase: i / 3 });
+        }
+
+        const lbl = makeLabelSprite('Active Buzzer (d2+/d5-)', '#0e7490', '#ffffff', 0.56);
+        lbl.position.set(pP.x + 0.55, BB_H + 1.05, midZ);
+        g.add(lbl);
+
+        function updateBuzz(isBeeping, now) {
+          soundRings.forEach(r => {
+            if (!isBeeping) {
+              r.mat.opacity = 0;
+              return;
+            }
+            const t = ((now * 0.0022) + r.phase) % 1;
+            const s = 1 + t * 2.1;
+            r.mesh.scale.set(s, s, 1);
+            r.mesh.position.y = BB_H + 0.56 + t * 0.65;
+            r.mat.opacity = (1 - t) * 0.78;
+          });
+        }
+        return { group: g, updateBuzz };
+      }
+
+      // =========================================================================
+      // 5. BUILD SHARED LAB 6 HARDWARE OBJECTS (Reused Across All 4 Modes!)
+      // =========================================================================
+      const hwGroup = new THREE.Group();
+      scene.add(hwGroup);
+
+      // Power rails wires (VV 5V & GND + Bridges at Row 1)
+      const wVV_Lplus = createJumperWire(
+        pinWorldPos['VV'], railPos('L', '+', 4),
+        [
+          new THREE.Vector3(MCU_X - 2.2, 2.25, -1.6),
+          new THREE.Vector3(-2.3, 2.45, -2.8),
+          new THREE.Vector3(BB_X - 1.93, 1.90, -2.9)
+        ],
+        0xdc2626, 'VV (5V) → L+', '#dc2626', false, true
+      );
+      const wBridge5V = createJumperWire(
+        railPos('L', '+', 1), railPos('R', '+', 1),
+        [new THREE.Vector3(BB_X, 1.55, (1 - 15.5) * BB_PITCH)],
+        0xdc2626, '5V Rail Bridge', '#dc2626', true, true
+      );
+      const wGND_Lminus = createJumperWire(
+        pinWorldPos['GND'], railPos('L', '-', 10),
+        [
+          new THREE.Vector3(-1.95, 1.85, -0.35),
+          new THREE.Vector3(BB_X - 1.73, 1.55, -1.35)
+        ],
+        0x1e293b, 'GND → L-', '#0f172a', false, true
+      );
+      const wBridgeGND = createJumperWire(
+        railPos('L', '-', 2), railPos('R', '-', 2),
+        [new THREE.Vector3(BB_X, 1.38, (2 - 15.5) * BB_PITCH)],
+        0x1e293b, null, '#0f172a', true, true
+      );
+
+      // 5.1 Ultrasonic HC-SR04 + Voltage Divider (R1 2.2kΩ + R2 3.3kΩ)
+      const hcsr04Obj = createHCSR04();
+      const wUS_VCC = createJumperWire(
+        holePos('f', 17), railPos('R', '+', 17),
+        [new THREE.Vector3(BB_X + 1.0, 1.38, holePos('f', 17).z)],
+        0xdc2626, 'VCC 5V', '#dc2626', true, true
+      );
+      const wUS_GND = createJumperWire(
+        holePos('f', 20), railPos('R', '-', 20),
+        [new THREE.Vector3(BB_X + 1.1, 1.36, holePos('f', 20).z)],
+        0x1e293b, null, '#0f172a', true, true
+      );
+      const wUS_TRIG = createJumperWire(
+        pinWorldPos['D5'], holePos('f', 18),
+        [
+          new THREE.Vector3(-1.6, 2.05, 0.35),
+          new THREE.Vector3(BB_X - 0.1, 1.85, holePos('f', 18).z)
+        ],
+        0xea580c, 'D5 → TRIG', '#c2410c', false, true
+      );
+      // R1 = 2.2 kΩ (Red-Red-Red-Gold) bridging center trench f19 -> e19!
+      const resR1_2k2 = createResistorBetween(
+        holePos('f', 19), holePos('e', 19),
+        [0xdc2626, 0xdc2626, 0xdc2626, 0xd4af37],
+        'R1 2.2kΩ (f19→e19)', '#b91c1c',
+        { dx: 0.0, dy: 0.56, dz: -0.25 }
+      );
+      // R2 = 3.3 kΩ (Orange-Orange-Red-Gold) d19 -> d22
+      const resR2_3k3 = createResistorBetween(
+        holePos('d', 19), holePos('d', 22),
+        [0xf97316, 0xf97316, 0xdc2626, 0xd4af37],
+        'R2 3.3kΩ (d19→d22)', '#b45309',
+        { dx: -0.68, dy: 0.44, dz: 0.15 }
+      );
+      const wDivGND = createJumperWire(
+        holePos('a', 22), railPos('L', '-', 22),
+        [new THREE.Vector3(BB_X - 1.52, 1.25, holePos('a', 22).z)],
+        0x1e293b, null, '#0f172a', true, true
+      );
+      const wUS_ECHO = createJumperWire(
+        pinWorldPos['D6'], holePos('a', 19),
+        [
+          new THREE.Vector3(-1.7, 1.85, 0.65),
+          new THREE.Vector3(BB_X - 1.4, 1.55, holePos('a', 19).z)
+        ],
+        0xca8a04, 'D6 ← ECHO (3.0V)', '#a16207', false, true
+      );
+
+      // 5.2 PIR HC-SR501
+      const pirObj = createPIRModule();
+      const wPIR_VCC = createJumperWire(
+        railPos('R', '+', 7), pirObj.pins.VCC,
+        [new THREE.Vector3(3.65, 1.65, -2.25)],
+        0xdc2626, 'PIR 5V', '#dc2626', true, false
+      );
+      const wPIR_GND = createJumperWire(
+        railPos('R', '-', 9), pirObj.pins.GND,
+        [new THREE.Vector3(3.75, 1.52, -1.65)],
+        0x1e293b, 'PIR GND', '#0f172a', true, false
+      );
+      const wPIR_OUT = createJumperWire(
+        pinWorldPos['D7'], pirObj.pins.OUT,
+        [
+          new THREE.Vector3(-1.4, 2.55, 0.85),
+          new THREE.Vector3(1.1, 2.65, -1.55),
+          new THREE.Vector3(3.4, 2.15, -1.95)
+        ],
+        0x9333ea, 'D7 ← PIR OUT (3.3V)', '#7e22ce', false, false
+      );
+
+      // 5.3 Tilt Switch SW-520D
+      const tiltObj = createTiltSwitch();
+      const wTilt_D2 = createJumperWire(
+        pinWorldPos['D2'], holePos('a', 13),
+        [
+          new THREE.Vector3(-1.85, 1.90, -1.25),
+          new THREE.Vector3(BB_X - 1.45, 1.55, holePos('a', 13).z)
+        ],
+        0x2563eb, 'D2 ↔ Tilt', '#1d4ed8', false, true
+      );
+      const wTilt_GND = createJumperWire(
+        holePos('a', 15), railPos('L', '-', 15),
+        [new THREE.Vector3(BB_X - 1.52, 1.25, holePos('a', 15).z)],
+        0x1e293b, null, '#0f172a', true, true
+      );
+
+      // 5.4 Actuators: Red LED (D1), Green LED (D8), Active Buzzer (D0)
+      const resR4_Red = createResistorBetween(
+        holePos('d', 7), holePos('d', 9),
+        [0xf97316, 0xf97316, 0x78350f, 0xd4af37],
+        'R4 330Ω (d7→d9)', '#be123c',
+        { dx: 0.65, dy: 0.42, dz: 0 }
+      );
+      const wRed_D1 = createJumperWire(
+        pinWorldPos['D1'], holePos('a', 7),
+        [
+          new THREE.Vector3(-1.85, 1.98, -1.85),
+          new THREE.Vector3(BB_X - 1.42, 1.55, holePos('a', 7).z)
+        ],
+        0xe11d48, 'D1 → RED', '#be123c', false, true
+      );
+      const redLedObj = createLED('b', 9, 11, 0xef4444, 0xff2244, 'LED แดง (+b9/-b11)', '#be123c');
+      const wRed_GND = createJumperWire(
+        holePos('a', 11), railPos('L', '-', 11),
+        [new THREE.Vector3(BB_X - 1.52, 1.24, holePos('a', 11).z)],
+        0x1e293b, null, '#0f172a', true, true
+      );
+
+      const resR3_Grn = createResistorBetween(
+        holePos('d', 25), holePos('d', 27),
+        [0xf97316, 0xf97316, 0x78350f, 0xd4af37],
+        'R3 330Ω (d25→d27)', '#047857',
+        { dx: 0.65, dy: 0.42, dz: 0 }
+      );
+      const wGrn_D8 = createJumperWire(
+        pinWorldPos['D8'], holePos('a', 25),
+        [
+          new THREE.Vector3(-1.80, 1.88, 1.55),
+          new THREE.Vector3(BB_X - 1.42, 1.55, holePos('a', 25).z)
+        ],
+        0x059669, 'D8 → GREEN', '#047857', false, true
+      );
+      const greenLedObj = createLED('b', 27, 29, 0x10b981, 0x22c55e, 'LED เขียว (+b27/-b29)', '#047857');
+      const wGrn_GND = createJumperWire(
+        holePos('a', 29), railPos('L', '-', 29),
+        [new THREE.Vector3(BB_X - 1.52, 1.24, holePos('a', 29).z)],
+        0x1e293b, null, '#0f172a', true, true
+      );
+
+      const buzzerObj = createActiveBuzzer('d', 2, 5);
+      const wBuzz_D0 = createJumperWire(
+        pinWorldPos['D0'], holePos('a', 2),
+        [
+          new THREE.Vector3(-1.95, 2.25, -2.55),
+          new THREE.Vector3(BB_X - 1.45, 1.85, holePos('a', 2).z)
+        ],
+        0x0891b2, 'D0 → BUZZ (+)', '#0e7490', false, true
+      );
+      const wBuzz_GND = createJumperWire(
+        holePos('a', 5), railPos('L', '-', 5),
+        [new THREE.Vector3(BB_X - 1.52, 1.24, holePos('a', 5).z)],
+        0x1e293b, null, '#0f172a', true, true
+      );
+
+      const PARTS = {
+        vvRail:   [wVV_Lplus, wBridge5V],
+        gndRail:  [wGND_Lminus, wBridgeGND],
+        gndLeft:  [wGND_Lminus],
+        hcsr04:   [hcsr04Obj.group],
+        usPwrTrig:[wUS_VCC, wUS_GND, wUS_TRIG],
+        divider:  [resR1_2k2, resR2_3k3, wDivGND],
+        usEcho:   [wUS_ECHO],
+        pirMod:   [pirObj.group],
+        pirPwr:   [wPIR_VCC, wPIR_GND],
+        pirOut:   [wPIR_OUT],
+        tiltMod:  [tiltObj.group],
+        tiltWires:[wTilt_D2, wTilt_GND],
+        redRes:   [resR4_Red, wRed_D1],
+        redLed:   [redLedObj.group, wRed_GND],
+        grnRes:   [resR3_Grn, wGrn_D8],
+        grnLed:   [greenLedObj.group, wGrn_GND],
+        buzzer:   [buzzerObj.group, wBuzz_D0, wBuzz_GND]
+      };
+
+      const allPartMeshes = new Set();
+      Object.values(PARTS).forEach(arr => arr.forEach(m => {
+        if (!allPartMeshes.has(m)) {
+          allPartMeshes.add(m);
+          hwGroup.add(m);
+        }
+      }));
+
+      // =========================================================================
+      // 6. 2D SVG SCHEMATICS (Synced to Every Step of 5.1, 5.2, 5.3, 5.4)
+      // =========================================================================
+      const SVG_SCHEMATICS = {
+        m51: `
+          <rect x="12" y="16" width="84" height="178" rx="7" fill="var(--bg-subtle)" stroke="var(--ink-secondary)" stroke-width="1.6"/>
+          <text x="54" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">NodeMCU</text>
+          <text x="88" y="60" text-anchor="end" font-size="9" font-weight="700" fill="#dc2626">VV (5V)</text>
+          <text x="88" y="96" text-anchor="end" font-size="9" font-weight="700" fill="#ea580c">D5</text>
+          <text x="88" y="132" text-anchor="end" font-size="9" font-weight="700" fill="#ca8a04">D6</text>
+          <text x="88" y="176" text-anchor="end" font-size="9" font-weight="700" fill="var(--ink-secondary)">GND</text>
+
+          <g id="s51_rail">
+            <path d="M96 56 H276" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+            <path d="M96 172 H340 V142 H296" fill="none" stroke="#334155" stroke-width="2.2"/>
+          </g>
+          <g id="s51_hcsr">
+            <rect x="276" y="42" width="96" height="114" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="324" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">HC-SR04</text>
+            <text x="284" y="60" font-size="8.5" font-weight="700" fill="#dc2626">VCC</text>
+            <text x="284" y="96" font-size="8.5" font-weight="700" fill="#ea580c">TRIG</text>
+            <text x="284" y="130" font-size="8.5" font-weight="700" fill="#b45309">ECHO 5V</text>
+            <text x="284" y="147" font-size="8.5" font-weight="700" fill="#334155">GND</text>
+          </g>
+          <g id="s51_trig">
+            <path d="M96 92 H276" fill="none" stroke="#ea580c" stroke-width="2.4"/>
+          </g>
+          <g id="s51_div">
+            <path d="M276 128 H246" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+            <rect x="200" y="120" width="46" height="16" rx="3" fill="#fef3c7" stroke="#b91c1c" stroke-width="1.6"/>
+            <text x="223" y="131" text-anchor="middle" font-size="8" font-weight="700" fill="#991b1b">2.2kΩ</text>
+            <path d="M200 128 H172" fill="none" stroke="#ca8a04" stroke-width="2.2"/>
+            <circle cx="172" cy="128" r="3.5" fill="#ca8a04"/>
+            <path d="M172 128 V142" fill="none" stroke="#b45309" stroke-width="2"/>
+            <rect x="150" y="142" width="44" height="16" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+            <text x="172" y="153" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">3.3kΩ</text>
+            <path d="M172 158 V172" fill="none" stroke="#334155" stroke-width="2"/>
+            <text x="172" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="#a16207">3.0V Safe</text>
+          </g>
+          <g id="s51_echo">
+            <path d="M96 128 H172" fill="none" stroke="#ca8a04" stroke-width="2.5"/>
+          </g>
+        `,
+        m52: `
+          <rect x="16" y="20" width="90" height="170" rx="7" fill="var(--bg-subtle)" stroke="var(--ink-secondary)" stroke-width="1.6"/>
+          <text x="61" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">NodeMCU</text>
+          <text x="98" y="72" text-anchor="end" font-size="9.5" font-weight="700" fill="#dc2626">VV (5V)</text>
+          <text x="98" y="112" text-anchor="end" font-size="9.5" font-weight="700" fill="#9333ea">D7</text>
+          <text x="98" y="154" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--ink-secondary)">GND</text>
+
+          <g id="s52_pir">
+            <rect x="242" y="44" width="126" height="126" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+            <circle cx="326" cy="104" r="30" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+            <text x="326" y="108" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">PIR</text>
+            <text x="305" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">HC-SR501</text>
+            <text x="252" y="72" font-size="8.5" font-weight="700" fill="#dc2626">VCC</text>
+            <text x="252" y="112" font-size="8.5" font-weight="700" fill="#7e22ce">OUT</text>
+            <text x="252" y="154" font-size="8.5" font-weight="700" fill="#334155">GND</text>
+          </g>
+          <g id="s52_pwr">
+            <path d="M106 68 H242" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+            <path d="M106 150 H242" fill="none" stroke="#334155" stroke-width="2.4"/>
+          </g>
+          <g id="s52_out">
+            <path d="M106 108 H242" fill="none" stroke="#9333ea" stroke-width="2.6"/>
+            <text x="174" y="100" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7e22ce">3.3V Digital HIGH/LOW</text>
+          </g>
+        `,
+        m53: `
+          <rect x="18" y="24" width="94" height="164" rx="7" fill="var(--bg-subtle)" stroke="var(--ink-secondary)" stroke-width="1.6"/>
+          <text x="65" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">NodeMCU</text>
+          <text x="104" y="88" text-anchor="end" font-size="9.5" font-weight="700" fill="#2563eb">D2</text>
+          <text x="104" y="148" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--ink-secondary)">GND</text>
+          <text x="65" y="108" text-anchor="middle" font-size="8" font-weight="600" fill="#1d4ed8">INPUT_PULLUP</text>
+
+          <g id="s53_gnd">
+            <path d="M112 144 H270 V132" fill="none" stroke="#334155" stroke-width="2.4"/>
+          </g>
+          <g id="s53_tilt">
+            <rect x="234" y="72" width="76" height="60" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="272" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Tilt Switch</text>
+            <text x="272" y="112" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1d4ed8">SW-520D</text>
+            <text x="272" y="125" text-anchor="middle" font-size="7.5" fill="#475569">2-Pin (ไม่แยกขั้ว)</text>
+          </g>
+          <g id="s53_d2">
+            <path d="M112 84 H234" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+            <text x="174" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">LOW=ปิด / HIGH=เปิด</text>
+          </g>
+        `,
+        m54: `
+          <rect x="8" y="10" width="76" height="196" rx="6" fill="var(--bg-subtle)" stroke="var(--ink-secondary)" stroke-width="1.5"/>
+          <text x="46" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink)">NodeMCU</text>
+          <text x="78" y="44" text-anchor="end" font-size="8" font-weight="700" fill="#0891b2">D0</text>
+          <text x="78" y="66" text-anchor="end" font-size="8" font-weight="700" fill="#e11d48">D1</text>
+          <text x="78" y="92" text-anchor="end" font-size="8" font-weight="700" fill="#2563eb">D2</text>
+          <text x="78" y="118" text-anchor="end" font-size="8" font-weight="700" fill="#ea580c">D5</text>
+          <text x="78" y="138" text-anchor="end" font-size="8" font-weight="700" fill="#ca8a04">D6</text>
+          <text x="78" y="160" text-anchor="end" font-size="8" font-weight="700" fill="#9333ea">D7</text>
+          <text x="78" y="182" text-anchor="end" font-size="8" font-weight="700" fill="#059669">D8</text>
+          <text x="78" y="198" text-anchor="end" font-size="8" font-weight="700" fill="#334155">GND/VV</text>
+
+          <!-- Common GND bus right -->
+          <path d="M84 195 H376 V38" fill="none" stroke="#334155" stroke-width="1.8" opacity="0.65"/>
+
+          <g id="s54_sensors">
+            <path d="M84 89 H230" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+            <rect x="230" y="79" width="74" height="20" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+            <text x="267" y="92" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a8a">Tilt SW-520D</text>
+            <path d="M304 89 H376" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+            <path d="M84 115 H230" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+            <path d="M84 135 H182" fill="none" stroke="#ca8a04" stroke-width="1.8"/>
+            <rect x="182" y="128" width="40" height="14" rx="2" fill="#fef3c7" stroke="#b91c1c" stroke-width="1.2"/>
+            <text x="202" y="138" text-anchor="middle" font-size="7" font-weight="700" fill="#991b1b">2k2/3k3</text>
+            <path d="M222 135 H230" fill="none" stroke="#ef4444" stroke-width="1.6"/>
+            <rect x="230" y="108" width="74" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3"/>
+            <text x="267" y="129" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">HC-SR04 (5V)</text>
+            <path d="M304 126 H376" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+            <path d="M84 157 H230" fill="none" stroke="#9333ea" stroke-width="1.8"/>
+            <rect x="230" y="148" width="74" height="20" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+            <text x="267" y="161" text-anchor="middle" font-size="8" font-weight="700" fill="#166534">PIR HC-SR501</text>
+            <path d="M304 157 H376" fill="none" stroke="#334155" stroke-width="1.5"/>
+          </g>
+
+          <g id="s54_red">
+            <path d="M84 63 H132" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+            <rect x="132" y="56" width="40" height="14" rx="2" fill="#fee2e2" stroke="#be123c" stroke-width="1.4"/>
+            <text x="152" y="66" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9f1239">330Ω</text>
+            <path d="M172 63 H230" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+            <circle cx="256" cy="63" r="10" fill="#fecdd3" stroke="#be123c" stroke-width="1.6"/>
+            <text x="256" y="66" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9f1239">RED</text>
+            <path d="M266 63 H376" fill="none" stroke="#334155" stroke-width="1.8"/>
+          </g>
+
+          <g id="s54_grn">
+            <path d="M84 179 H132" fill="none" stroke="#059669" stroke-width="2.2"/>
+            <rect x="132" y="172" width="40" height="14" rx="2" fill="#d1fae5" stroke="#047857" stroke-width="1.4"/>
+            <text x="152" y="182" text-anchor="middle" font-size="7.5" font-weight="700" fill="#065f46">330Ω</text>
+            <path d="M172 179 H230" fill="none" stroke="#059669" stroke-width="2.2"/>
+            <circle cx="256" cy="179" r="10" fill="#a7f3d0" stroke="#047857" stroke-width="1.6"/>
+            <text x="256" y="182" text-anchor="middle" font-size="7.5" font-weight="700" fill="#065f46">GRN</text>
+            <path d="M266 179 H376" fill="none" stroke="#334155" stroke-width="1.8"/>
+          </g>
+
+          <g id="s54_buzz">
+            <path d="M84 41 H232" fill="none" stroke="#0891b2" stroke-width="2.2"/>
+            <rect x="232" y="30" width="72" height="22" rx="11" fill="#cffafe" stroke="#0e7490" stroke-width="1.6"/>
+            <text x="268" y="44" text-anchor="middle" font-size="8" font-weight="700" fill="#155e75">BUZZER (+)</text>
+            <path d="M304 41 H376" fill="none" stroke="#334155" stroke-width="1.8"/>
+          </g>
+        `
+      };
+
+      // =========================================================================
+      // 7. MODE & STEP-BY-STEP DEFINITIONS (5.1, 5.2, 5.3, 5.4)
+      // =========================================================================
+      const MODES = {
+        m51: {
+          title: 'ผังวงจร 2D • วงจรที่ 5.1 (Lab 6.1: Ultrasonic HC-SR04)',
+          allSchIds: ['s51_rail', 's51_hcsr', 's51_trig', 's51_div', 's51_echo'],
+          camPresets: {
+            overview: { pos: [0.3, 11.4, 12.6], target: [0.4, 0.8, 0.5] },
+            top:      { pos: [0.4, 15.8, 0.2],  target: [0.4, 0.7, 0.5] },
+            divider:  { pos: [1.3, 5.2, 5.8],   target: [0.95, 0.9, 1.1] },
+            nodemcu:  { pos: [-4.1, 6.2, 5.6],  target: [-4.2, 0.8, 0.2] }
+          },
+          steps: [
+            {
+              badge: '5.1 • STEP 0 / 5 • เตรียมอุปกรณ์',
+              title: 'เตรียม NodeMCU + HC-SR04 + ตัวต้านทานแบ่งแรงดัน',
+              desc: 'ถอดสาย USB ตัดไฟออกจาก NodeMCU ก่อนทุกครั้ง แยกตัวต้านทานแบ่งแรงดัน ECHO ทั้ง 2 ค่า (2.2 kΩ และ 3.3 kΩ) ให้ถูกต้องก่อนเริ่มเสียบสาย',
+              parts: [],
+              activePins: [],
+              rows: [],
+              rails: [],
+              schActive: [],
+              schDone: [],
+              coords: [
+                { label: 'บอร์ดหลัก', value: 'NodeMCU LoLin V3 (ขา VV = 5V)', tone: 'red' },
+                { label: 'เซนเซอร์', value: 'HC-SR04 (VCC / TRIG / ECHO / GND)', tone: 'blue' },
+                { label: 'Voltage Divider', value: 'R1 = 2.2 kΩ + R2 = 3.3 kΩ', tone: 'amber' }
+              ],
+              callout: {
+                type: 'warn',
+                html: '<strong>ความปลอดภัยสำคัญ:</strong> ขา <code>ECHO</code> ของ HC-SR04 ส่งลอจิก <strong>5 V</strong> แต่ NodeMCU รับได้สูงสุด <strong>3.3 V</strong> ห้ามต่อตรงเด็ดขาด ต้องผ่าน <code>2.2 kΩ / 3.3 kΩ</code> เหลือ <strong>3.0 V</strong> เสมอ!'
+              },
+              camPos: [0.3, 11.4, 12.6], camTarget: [0.4, 0.8, 0.5]
+            },
+            {
+              badge: '5.1 • STEP 1 / 5 • รางไฟ 5V (VV) & GND',
+              title: 'จ่ายไฟ 5V จากขา VV และกราวด์ร่วมลงราง Breadboard',
+              desc: 'ดึงไฟ 5V จากขา VV (ซ้ายบนลำดับที่ 3 ของ NodeMCU LoLin) เข้าสู่รางแดง L+ แล้วเชื่อมข้ามไป R+ แถว 1 และเชื่อม GND เข้าสู่รางน้ำเงิน L- / R- เพื่อให้ทั้งสองฝั่งพร้อมใช้สำหรับ 6.1–6.4',
+              parts: ['vvRail', 'gndRail'],
+              activePins: ['VV', 'GND'],
+              rows: [],
+              rails: ['L+', 'L-', 'R+', 'R-'],
+              schActive: ['s51_rail'],
+              schDone: [],
+              coords: [
+                { label: 'ไฟเลี้ยง 5V (แดง)', value: 'NodeMCU VV → ราง L+ ↔ R+', tone: 'red' },
+                { label: 'กราวด์ร่วม (ดำ)', value: 'NodeMCU GND → ราง L- ↔ R-', tone: 'dark' }
+              ],
+              callout: {
+                type: 'warn',
+                html: 'รางแดงนี้คือไฟ <strong>5 V (VV)</strong> สำหรับเลี้ยง HC-SR04 และ PIR เท่านั้น ห้ามเผลอต่อไฟจากรางนี้เข้าขา GPIO ตรง ๆ!'
+              },
+              camPos: [-1.8, 9.2, 8.8], camTarget: [-1.4, 0.9, -1.6]
+            },
+            {
+              badge: '5.1 • STEP 2 / 5 • เสียบโมดูล HC-SR04',
+              title: 'เสียบ HC-SR04 ลงคอลัมน์ j (แถว 17–20)',
+              desc: 'เสียบขาทั้ง 4 ของ HC-SR04 ลงคอลัมน์ j ให้ตัวส่ง-รับอัลตราโซนิกหันออกด้านขวา (พื้นที่โล่งสำหรับวางวัตถุทดสอบระยะ 20–100 cm) โดยให้ VCC อยู่แถว 17 และ GND อยู่แถว 20',
+              parts: ['vvRail', 'gndRail', 'hcsr04'],
+              activePins: [],
+              rows: ['R:17', 'R:18', 'R:19', 'R:20'],
+              rails: ['L+', 'L-', 'R+', 'R-'],
+              schActive: ['s51_hcsr'],
+              schDone: ['s51_rail'],
+              coords: [
+                { label: 'ขา VCC (5V)', value: 'รู j17', tone: 'red' },
+                { label: 'ขา TRIG', value: 'รู j18', tone: 'orange' },
+                { label: 'ขา ECHO (5V Out)', value: 'รู j19', tone: 'amber' },
+                { label: 'ขา GND', value: 'รู j20', tone: 'dark' }
+              ],
+              camPos: [3.2, 7.6, 8.2], camTarget: [2.2, 1.1, 0.8]
+            },
+            {
+              badge: '5.1 • STEP 3 / 5 • ไฟเลี้ยง HC-SR04 & สาย TRIG',
+              title: 'ต่อไฟ 5V / GND ให้ HC-SR04 และเชื่อม TRIG เข้า D5',
+              desc: 'ต่อสายแดงจาก f17 ไปราง R+ (5V), สายดำจาก f20 ไปราง R- (GND) และต่อสายส้มจากขา D5 (GPIO14) ของ NodeMCU มายังรู f18 (ร่วมแถวกับ TRIG j18)',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig'],
+              activePins: ['D5'],
+              rows: ['R:17', 'R:18', 'R:20'],
+              rails: ['R+', 'R-'],
+              schActive: ['s51_trig'],
+              schDone: ['s51_rail', 's51_hcsr'],
+              coords: [
+                { label: 'VCC (สายแดง)', value: 'f17 → R+ (5V)', tone: 'red' },
+                { label: 'GND (สายดำ)', value: 'f20 → R- (GND)', tone: 'dark' },
+                { label: 'TRIG (สายส้ม)', value: 'NodeMCU D5 → f18', tone: 'orange' }
+              ],
+              camPos: [0.5, 8.6, 9.6], camTarget: [0.5, 1.0, 0.6]
+            },
+            {
+              badge: '5.1 • STEP 4 / 5 • Voltage Divider (2.2 kΩ / 3.3 kΩ)',
+              title: 'วาง R1 (2.2 kΩ) คร่อมร่องกลาง + R2 (3.3 kΩ) ลง GND',
+              desc: 'วาง R1 (2.2 kΩ) คร่อมร่องกลางจาก f19 ไป e19 เพื่อลดแรงดันฝั่ง ECHO 5V มาที่จุดกึ่งกลางแถว 19 (ฝั่งซ้าย a19–e19 = 3.0 V) แล้วต่อ R2 (3.3 kΩ) จาก d19 ลงไป d22 และเชื่อม a22 ลงราง L- (GND)',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig', 'divider'],
+              activePins: [],
+              rows: ['R:19', 'L:19', 'L:22'],
+              rails: ['L-'],
+              schActive: ['s51_div'],
+              schDone: ['s51_rail', 's51_hcsr', 's51_trig'],
+              coords: [
+                { label: 'R1 = 2.2 kΩ (คร่อมร่อง)', value: 'f19 (5V) → e19 (3.0V)', tone: 'red' },
+                { label: 'R2 = 3.3 kΩ (ลงกราวด์)', value: 'd19 (3.0V) → d22', tone: 'amber' },
+                { label: 'กราวด์ Divider (ดำ)', value: 'a22 → L- (GND)', tone: 'dark' }
+              ],
+              resistor: {
+                title: 'R1 = 2.2 kΩ (แดง-แดง-แดง-ทอง) | R2 = 3.3 kΩ (ส้ม-ส้ม-แดง-ทอง)',
+                detail: 'V_D6 = 5.0 × 3.3 / (2.2 + 3.3) = 3.00 V ปลอดภัยต่อ ESP8266 — ห้ามสลับตำแหน่ง R1 กับ R2!',
+                bands: ['#dc2626', '#dc2626', '#dc2626', '#d4af37']
+              },
+              camPos: [1.2, 5.2, 5.8], camTarget: [0.95, 0.9, 1.1]
+            },
+            {
+              badge: '5.1 • STEP 5 / 5 • สายสัญญาณ ECHO (3.0 V) → D6',
+              title: 'ต่อจุดกึ่งกลาง 3.0V (a19) เข้าขา D6 — พร้อมทำ Lab 6.1!',
+              desc: 'เสียบสายสีเหลืองจากรู a19 (ฝั่งซ้ายของร่องกลางที่เป็น 3.0 V แล้ว) ไปยังขา D6 (GPIO12) ของ NodeMCU ตรวจความเรียบร้อยแล้วเสียบ USB อัปโหลด Lab6_1_Ultrasonic_Distance.ino',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig', 'divider', 'usEcho'],
+              activePins: ['D6'],
+              rows: ['L:19'],
+              rails: ['L+', 'L-', 'R+', 'R-'],
+              schActive: ['s51_echo'],
+              schDone: ['s51_rail', 's51_hcsr', 's51_trig', 's51_div'],
+              coords: [
+                { label: 'ECHO 3.0V (สายเหลือง)', value: 'a19 → NodeMCU D6', tone: 'amber' },
+                { label: 'โค้ดที่ใช้อัปโหลด', value: 'Lab6_1_Ultrasonic_Distance.ino', tone: 'green' }
+              ],
+              checklist: [
+                'สายสีเหลืองเสียบที่ a19 (ฝั่งซ้ายของ R1) ไม่ใช่ f19!',
+                'R2 (3.3 kΩ) เชื่อมจาก d19 ลง d22 และต่อ a22 ลง L- (GND) แล้ว',
+                'ทดลองเลื่อน Distance Slider และปุ่ม NO_ECHO ในแผงจำลองด้านซ้ายล่างได้เลย!'
+              ],
+              callout: {
+                type: 'ok',
+                html: '<strong>เสร็จสมบูรณ์ 5.1!</strong> คุณสามารถปล่อยวงจร HC-SR04 นี้ค้างไว้บน Breadboard แล้วไปต่อ <strong>5.2 PIR</strong> เพิ่มต่อยอดได้เลยโดยไม่ต้องรื้อสาย!'
+              },
+              camPos: [0.3, 11.4, 12.6], camTarget: [0.4, 0.8, 0.5]
+            }
+          ]
+        },
+
+        m52: {
+          title: 'ผังวงจร 2D • วงจรที่ 5.2 (Lab 6.2: PIR HC-SR501)',
+          allSchIds: ['s52_pir', 's52_pwr', 's52_out'],
+          camPresets: {
+            overview: { pos: [1.4, 10.8, 11.8], target: [1.2, 0.9, -1.0] },
+            top:      { pos: [1.2, 15.2, -0.5], target: [1.2, 0.7, -1.0] },
+            divider:  { pos: [5.4, 5.2, 2.2],   target: [5.4, 0.9, -1.9] },
+            nodemcu:  { pos: [-4.1, 6.2, 5.6],  target: [-4.2, 0.8, 0.2] }
+          },
+          steps: [
+            {
+              badge: '5.2 • STEP 0 / 3 • เตรียม PIR HC-SR501',
+              title: 'ตรวจฉลากขาและตัวปรับ Sensitivity / Time-Delay',
+              desc: 'ถอดสาย USB ก่อนต่อสาย แกะฝาโดมสีขาวเบา ๆ เพื่อเช็กตำแหน่งขา VCC / OUT / GND บนแผ่น PCB จริง และจดตำแหน่งเริ่มต้นของตัวปรับสีส้มทั้งสองตัว',
+              parts: ['pirMod'],
+              activePins: [],
+              rows: [],
+              rails: [],
+              schActive: ['s52_pir'],
+              schDone: [],
+              coords: [
+                { label: 'ไฟเลี้ยง PIR', value: '5 V จากขา VV (มี Regulator 3.3V ในตัว)', tone: 'red' },
+                { label: 'สัญญาณออก OUT', value: '3.3 V Digital (ต่อ D7 ได้ตรงไม่ต้องแบ่งแรงดัน)', tone: 'purple' }
+              ],
+              callout: {
+                type: 'warn',
+                html: '<strong>ทริกทดสอบไว:</strong> แนะนำหมุนปุ่ม <strong>Time-Delay</strong> ทวนเข็มนาฬิกา (CCW) ไปทางต่ำสุด (~3–5 วินาที) เพื่อให้เห็นการเปลี่ยน HIGH → LOW ชัดเจน แล้วค่อยหมุนเพิ่มตามเข็ม (CW) เพื่อเปรียบเทียบ!'
+              },
+              camPos: [5.4, 5.4, 2.5], camTarget: [5.4, 0.9, -1.9]
+            },
+            {
+              badge: '5.2 • STEP 1 / 3 • รางไฟ 5V (VV) & GND',
+              title: 'เชื่อมรางไฟ 5V (VV) และ Common GND',
+              desc: 'ใช้รางไฟ 5V (VV → L+ ↔ R+) และกราวด์ร่วม (GND → L- ↔ R-) เดิมจากวงจร 5.1 (หากต่อ Lab 6.2 เดี่ยว ๆ ให้ต่อตามขั้นนี้ก่อน)',
+              parts: ['vvRail', 'gndRail', 'pirMod'],
+              activePins: ['VV', 'GND'],
+              rows: [],
+              rails: ['L+', 'L-', 'R+', 'R-'],
+              schActive: ['s52_pwr'],
+              schDone: ['s52_pir'],
+              coords: [
+                { label: 'ไฟ 5V (แดง)', value: 'NodeMCU VV → L+ ↔ R+', tone: 'red' },
+                { label: 'กราวด์ (ดำ)', value: 'NodeMCU GND → L- ↔ R-', tone: 'dark' }
+              ],
+              camPos: [1.0, 10.6, 11.4], camTarget: [1.0, 0.9, -1.0]
+            },
+            {
+              badge: '5.2 • STEP 2 / 3 • ต่อสายไฟเลี้ยง PIR',
+              title: 'จ่ายไฟ 5V (R+) และ GND (R-) ให้ PIR HC-SR501',
+              desc: 'ต่อสายแดงจากรางขวา R+ (5V) ไปยังขา VCC ของ PIR และต่อสายดำจากรางขวา R- (GND) ไปยังขา GND ของ PIR',
+              parts: ['vvRail', 'gndRail', 'pirMod', 'pirPwr'],
+              activePins: [],
+              rows: [],
+              rails: ['R+', 'R-'],
+              schActive: ['s52_pwr'],
+              schDone: ['s52_pir'],
+              coords: [
+                { label: 'PIR VCC (แดง)', value: 'ราง R+ (5V) → PIR VCC', tone: 'red' },
+                { label: 'PIR GND (ดำ)', value: 'ราง R- (GND) → PIR GND', tone: 'dark' }
+              ],
+              camPos: [4.0, 6.8, 3.8], camTarget: [4.2, 0.9, -1.8]
+            },
+            {
+              badge: '5.2 • STEP 3 / 3 • สายสัญญาณ PIR OUT → D7',
+              title: 'เชื่อม PIR OUT เข้าขา D7 (GPIO13) — พร้อมทำ Lab 6.2!',
+              desc: 'ต่อสายสีม่วงจากขา OUT (ขากลาง) ของ PIR HC-SR501 ไปยังขา D7 (GPIO13) ของ NodeMCU เสียบ USB อัปโหลด Lab6_2_PIR_Motion.ino แล้วรอ Warm-up 60 วินาที',
+              parts: ['vvRail', 'gndRail', 'pirMod', 'pirPwr', 'pirOut'],
+              activePins: ['D7'],
+              rows: [],
+              rails: ['R+', 'R-'],
+              schActive: ['s52_out'],
+              schDone: ['s52_pir', 's52_pwr'],
+              coords: [
+                { label: 'PIR OUT (สายม่วง)', value: 'PIR OUT → NodeMCU D7', tone: 'purple' },
+                { label: 'โค้ดที่ใช้อัปโหลด', value: 'Lab6_2_PIR_Motion.ino', tone: 'green' }
+              ],
+              checklist: [
+                'รอช่วง Warm-up 60 วินาทีแรก (Serial ขึ้น WARMUP ทุก 5 วินาที)',
+                'ทดลองกดปุ่ม WARM และ PIR ในแผงจำลองด้านซ้ายล่างเพื่อดูโดม PIR เรืองแสงสีส้มบน 3D'
+              ],
+              callout: {
+                type: 'ok',
+                html: '<strong>เสร็จสมบูรณ์ 5.2!</strong> ปล่อย PIR ค้างไว้ตำแหน่งเดิมได้เลย ไม่ชนกับ 5.1 และ 5.3'
+              },
+              camPos: [1.4, 10.8, 11.8], camTarget: [1.2, 0.9, -1.0]
+            }
+          ]
+        },
+
+        m53: {
+          title: 'ผังวงจร 2D • วงจรที่ 5.3 (Lab 6.3: Tilt Switch SW-520D)',
+          allSchIds: ['s53_gnd', 's53_tilt', 's53_d2'],
+          camPresets: {
+            overview: { pos: [-0.8, 9.6, 10.4], target: [-0.8, 0.8, -0.4] },
+            top:      { pos: [-0.6, 13.8, -0.2], target: [-0.6, 0.7, -0.4] },
+            divider:  { pos: [0.8, 4.8, 3.6],   target: [0.6, 0.9, -0.4] },
+            nodemcu:  { pos: [-4.1, 6.2, 5.6],  target: [-4.2, 0.8, -0.5] }
+          },
+          steps: [
+            {
+              badge: '5.3 • STEP 0 / 3 • เตรียม Tilt Switch 2 ขา',
+              title: 'ทำความรู้จัก SW-520D และการต่อแบบ INPUT_PULLUP',
+              desc: 'Tilt Switch แบบ 2 ขา (SW-520D) มีลูกบอลโลหะกลิ้งเปิด-ปิดหน้าสัมผัสตามแรงโน้มถ่วง ไม่แยกขั้วบวก/ลบ ต่อเพียง 2 เส้นคือขา D2 และ GND (ใช้ตัวต้านทาน Pull-up ภายใน NodeMCU)',
+              parts: [],
+              activePins: [],
+              rows: [],
+              rails: [],
+              schActive: [],
+              schDone: [],
+              coords: [
+                { label: 'สวิตช์เอียง', value: 'Tilt Switch SW-520D (2 ขา ไม่แยกขั้ว)', tone: 'blue' },
+                { label: 'โหมดขา D2', value: 'pinMode(D2, INPUT_PULLUP)', tone: 'green' }
+              ],
+              callout: {
+                type: 'ok',
+                html: '<strong>ทิปใช้งานจริง:</strong> หากต้องการเอียงหมุน Tilt Switch 90° สะดวกโดยไม่ต้องยกทั้ง Breadboard สามารถต่อสาย Jumper M–F ยาวออกมาจากรู <code>e13</code> และ <code>e15</code> ได้เลย!'
+              },
+              camPos: [-0.8, 9.6, 10.4], camTarget: [-0.8, 0.8, -0.4]
+            },
+            {
+              badge: '5.3 • STEP 1 / 3 • เชื่อมกราวด์ GND',
+              title: 'เชื่อมขา GND ของ NodeMCU ลงรางน้ำเงิน L-',
+              desc: 'ต่อสายดำจาก NodeMCU GND มายังรางน้ำเงิน L- เพื่อเป็นจุดกราวด์ร่วมสำหรับสวิตช์เอียง (หากต่อสะสมจาก 5.1–5.2 มีสายนี้อยู่แล้ว)',
+              parts: ['gndLeft'],
+              activePins: ['GND'],
+              rows: [],
+              rails: ['L-'],
+              schActive: ['s53_gnd'],
+              schDone: [],
+              coords: [
+                { label: 'กราวด์ร่วม (ดำ)', value: 'NodeMCU GND → ราง L-', tone: 'dark' }
+              ],
+              camPos: [-1.4, 8.6, 8.8], camTarget: [-1.2, 0.8, -0.5]
+            },
+            {
+              badge: '5.3 • STEP 2 / 3 • เสียบ Tilt Switch SW-520D',
+              title: 'เสียบ Tilt Switch คร่อมแถว 13 และ 15 (e13 – e15)',
+              desc: 'เสียบขาทั้งสองของ SW-520D ลงที่รู e13 และ e15 คนละแถวกัน (ห้ามเสียบแถวเดียวกันเพราะจะลัดวงจรติดตลอดเวลา)',
+              parts: ['gndLeft', 'tiltMod'],
+              activePins: [],
+              rows: ['L:13', 'L:15'],
+              rails: ['L-'],
+              schActive: ['s53_tilt'],
+              schDone: ['s53_gnd'],
+              coords: [
+                { label: 'ขาที่ 1 (ฝั่ง D2)', value: 'รู e13', tone: 'blue' },
+                { label: 'ขาที่ 2 (ฝั่ง GND)', value: 'รู e15', tone: 'dark' }
+              ],
+              camPos: [0.8, 4.8, 3.6], camTarget: [0.6, 0.9, -0.4]
+            },
+            {
+              badge: '5.3 • STEP 3 / 3 • สายสัญญาณ D2 & GND',
+              title: 'ต่อ a13 → D2 และ a15 → L- — พร้อมทำ Lab 6.3!',
+              desc: 'ต่อสายสีน้ำเงินจาก a13 ไปยังขา D2 (GPIO4) และสายสีดำจาก a15 ลงราง L- (GND) อัปโหลด Lab6_3_Tilt_Debounce.ino แล้วทดสอบเอียง 90° และส่งคำสั่ง C',
+              parts: ['gndLeft', 'tiltMod', 'tiltWires'],
+              activePins: ['D2'],
+              rows: ['L:13', 'L:15'],
+              rails: ['L-'],
+              schActive: ['s53_d2'],
+              schDone: ['s53_gnd', 's53_tilt'],
+              coords: [
+                { label: 'Tilt Signal (น้ำเงิน)', value: 'a13 → NodeMCU D2 (INPUT_PULLUP)', tone: 'blue' },
+                { label: 'Tilt GND (ดำ)', value: 'a15 → ราง L- (GND)', tone: 'dark' },
+                { label: 'โค้ดที่ใช้อัปโหลด', value: 'Lab6_3_Tilt_Debounce.ino', tone: 'green' }
+              ],
+              checklist: [
+                'กดปุ่ม "TILT: 0°" ในแผงจำลองด้านซ้ายล่างเพื่อดู Tilt Switch เอียงหมุน 90° บนฉาก 3D!',
+                'กดปุ่ม "ส่ง C" เพื่อบันทึกตำแหน่งใหม่เป็น Reference (Changed กลับเป็น 0)'
+              ],
+              camPos: [-0.8, 9.6, 10.4], camTarget: [-0.8, 0.8, -0.4]
+            }
+          ]
+        },
+
+        m54: {
+          title: 'ผังวงจร 2D • วงจรที่ 5.4 (Lab 6.4: Integrated Alert)',
+          allSchIds: ['s54_sensors', 's54_red', 's54_grn', 's54_buzz'],
+          camPresets: {
+            overview: { pos: [0.5, 12.6, 14.0], target: [0.5, 0.8, 0.1] },
+            top:      { pos: [0.5, 16.8, 0.2],  target: [0.5, 0.7, 0.1] },
+            divider:  { pos: [1.2, 5.2, 5.8],   target: [0.95, 0.9, 1.1] },
+            nodemcu:  { pos: [-4.1, 6.2, 5.6],  target: [-4.2, 0.8, 0.2] }
+          },
+          steps: [
+            {
+              badge: '5.4 • STEP 0 / 6 • คงเซนเซอร์ 5.1 + 5.2 + 5.3 เดิมไว้ครบ',
+              title: 'รวม 3 เซนเซอร์เดิม (ไม่ต้องรื้อสาย!) เตรียมเพิ่มชุดแจ้งเตือน',
+              desc: 'ถอดสาย USB ตัดไฟก่อน! ตรวจสอบว่า HC-SR04 (D5/D6 + Divider), PIR (D7), และ Tilt Switch (D2) เสียบแน่นครบแล้ว ขั้นต่อไปเราจะเสียบ LED แดง (D1), LED เขียว (D8) และ Active Buzzer (D0) เพิ่มลงโซนที่เว้นว่างไว้',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig', 'divider', 'usEcho', 'pirMod', 'pirPwr', 'pirOut', 'tiltMod', 'tiltWires'],
+              activePins: ['VV', 'GND', 'D2', 'D5', 'D6', 'D7'],
+              rows: ['L:13', 'L:15', 'L:19', 'L:22', 'R:17', 'R:18', 'R:19', 'R:20'],
+              rails: ['L+', 'L-', 'R+', 'R-'],
+              schActive: ['s54_sensors'],
+              schDone: [],
+              coords: [
+                { label: 'HC-SR04 (5.1)', value: 'TRIG=D5, ECHO(3V)=D6', tone: 'orange' },
+                { label: 'PIR HC-SR501 (5.2)', value: 'OUT=D7 (5V จาก VV)', tone: 'purple' },
+                { label: 'Tilt SW-520D (5.3)', value: 'D2 ↔ GND (INPUT_PULLUP)', tone: 'blue' }
+              ],
+              camPos: [0.5, 12.6, 14.0], camTarget: [0.5, 0.8, 0.1]
+            },
+            {
+              badge: '5.4 • STEP 1 / 6 • ตัวต้านทาน R4 (330 Ω) + สาย D1',
+              title: 'วาง R4 (330 Ω) แถว 7→9 และเชื่อมขา D1 สำหรับ LED แดง',
+              desc: 'เสียบตัวต้านทาน R4 (330 Ω หรือ 220 Ω) จาก d7 ไป d9 แล้วต่อสายสีชมพูแดงจาก NodeMCU D1 (GPIO5) มายังรู a7 เพื่อจำกัดกระแสให้ LED สีแดง',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig', 'divider', 'usEcho', 'pirMod', 'pirPwr', 'pirOut', 'tiltMod', 'tiltWires', 'redRes'],
+              activePins: ['D1'],
+              rows: ['L:7', 'L:9'],
+              rails: [],
+              schActive: ['s54_red'],
+              schDone: ['s54_sensors'],
+              coords: [
+                { label: 'R4 (330 Ω)', value: 'd7 → d9', tone: 'rose' },
+                { label: 'สายสัญญาณ LED แดง', value: 'NodeMCU D1 → a7', tone: 'rose' }
+              ],
+              resistor: {
+                title: 'R4 = 330 Ω (ส้ม-ส้ม-น้ำตาล-ทอง) หรือ 220 Ω (แดง-แดง-น้ำตาล-ทอง)',
+                detail: 'ห้ามต่อ LED ตรงเข้าขา GPIO โดยไม่ผ่านตัวต้านทานจำกัดกระแส',
+                bands: ['#f97316', '#f97316', '#78350f', '#d4af37']
+              },
+              camPos: [-0.8, 6.2, 4.4], camTarget: [0.1, 0.9, -1.8]
+            },
+            {
+              badge: '5.4 • STEP 2 / 6 • LED สีแดง + กราวด์',
+              title: 'เสียบ LED สีแดง (ขายาว b9 / ขาสั้น b11) และต่อลง GND',
+              desc: 'เสียบขายาว (+) ของ LED แดงที่รู b9 (แถวเดียวกับปลาย R4) และขาสั้น/ขอบเรียบ (-) ที่รู b11 แล้วต่อสายดำจาก a11 ลงราง L- (GND)',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig', 'divider', 'usEcho', 'pirMod', 'pirPwr', 'pirOut', 'tiltMod', 'tiltWires', 'redRes', 'redLed'],
+              activePins: ['D1'],
+              rows: ['L:9', 'L:11'],
+              rails: ['L-'],
+              schActive: ['s54_red'],
+              schDone: ['s54_sensors'],
+              coords: [
+                { label: 'LED แดง ขายาว (+)', value: 'รู b9 (ร่วมแถว R4 d9)', tone: 'rose' },
+                { label: 'LED แดง ขาสั้น (-)', value: 'รู b11 + สายดำ a11 → L-', tone: 'dark' }
+              ],
+              camPos: [-0.6, 5.8, 4.0], camTarget: [0.2, 0.9, -1.4]
+            },
+            {
+              badge: '5.4 • STEP 3 / 6 • ตัวต้านทาน R3 (330 Ω) + สาย D8',
+              title: 'วาง R3 (330 Ω) แถว 25→27 และเชื่อมขา D8 สำหรับ LED เขียว',
+              desc: 'เสียบตัวต้านทาน R3 (330 Ω) จาก d25 ไป d27 แล้วต่อสายสีเขียวมะนาวจาก NodeMCU D8 (GPIO15) มายังรู a25',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig', 'divider', 'usEcho', 'pirMod', 'pirPwr', 'pirOut', 'tiltMod', 'tiltWires', 'redRes', 'redLed', 'grnRes'],
+              activePins: ['D8'],
+              rows: ['L:25', 'L:27'],
+              rails: [],
+              schActive: ['s54_grn'],
+              schDone: ['s54_sensors', 's54_red'],
+              coords: [
+                { label: 'R3 (330 Ω)', value: 'd25 → d27', tone: 'green' },
+                { label: 'สายสัญญาณ LED เขียว', value: 'NodeMCU D8 → a25', tone: 'green' }
+              ],
+              callout: {
+                type: 'ok',
+                html: '<strong>หมายเหตุขา D8 (GPIO15):</strong> D8 เป็น Boot-strapping pin ที่ต้องเป็น LOW ตอนบูต ซึ่งการต่อผ่าน R3 + LED ลง GND ช่วยดึง D8 เป็น LOW อัตโนมัติ จึงบูตได้ปลอดภัย (ห้ามต่อ Pull-up ขึ้นไฟบวกที่ D8)'
+              },
+              camPos: [-0.8, 6.2, 7.6], camTarget: [0.1, 0.9, 2.7]
+            },
+            {
+              badge: '5.4 • STEP 4 / 6 • LED สีเขียว + กราวด์',
+              title: 'เสียบ LED สีเขียว (ขายาว b27 / ขาสั้น b29) และต่อลง GND',
+              desc: 'เสียบขายาว (+) ของ LED เขียวที่รู b27 และขาสั้น (-) ที่รู b29 แล้วต่อสายดำจาก a29 ลงราง L- (GND)',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig', 'divider', 'usEcho', 'pirMod', 'pirPwr', 'pirOut', 'tiltMod', 'tiltWires', 'redRes', 'redLed', 'grnRes', 'grnLed'],
+              activePins: ['D8'],
+              rows: ['L:27', 'L:29'],
+              rails: ['L-'],
+              schActive: ['s54_grn'],
+              schDone: ['s54_sensors', 's54_red'],
+              coords: [
+                { label: 'LED เขียว ขายาว (+)', value: 'รู b27 (ร่วมแถว R3 d27)', tone: 'green' },
+                { label: 'LED เขียว ขาสั้น (-)', value: 'รู b29 + สายดำ a29 → L-', tone: 'dark' }
+              ],
+              camPos: [-0.6, 5.8, 7.8], camTarget: [0.2, 0.9, 3.0]
+            },
+            {
+              badge: '5.4 • STEP 5 / 6 • Active Buzzer (2 ขา) + สาย D0',
+              title: 'เสียบ Active Buzzer แถว d2 (+)/d5 (-) เชื่อม D0 และ GND',
+              desc: 'เสียบขาบวก (+) ของ Active Buzzer (สังเกตเครื่องหมาย + บนฝา) ที่รู d2 และขาลบ (-) ที่รู d5 จากนั้นต่อสายฟ้าอมเขียวจาก NodeMCU D0 (GPIO16) ไป a2 และสายดำจาก a5 ลงราง L- (GND)',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig', 'divider', 'usEcho', 'pirMod', 'pirPwr', 'pirOut', 'tiltMod', 'tiltWires', 'redRes', 'redLed', 'grnRes', 'grnLed', 'buzzer'],
+              activePins: ['D0'],
+              rows: ['L:2', 'L:5'],
+              rails: ['L-'],
+              schActive: ['s54_buzz'],
+              schDone: ['s54_sensors', 's54_red', 's54_grn'],
+              coords: [
+                { label: 'Active Buzzer (+)', value: 'รู d2 + สายฟ้าอมเขียว NodeMCU D0 → a2', tone: 'blue' },
+                { label: 'Active Buzzer (-)', value: 'รู d5 + สายดำ a5 → L- (GND)', tone: 'dark' }
+              ],
+              camPos: [-0.8, 6.2, 2.2], camTarget: [0.1, 1.0, -3.1]
+            },
+            {
+              badge: '5.4 • STEP 6 / 6 • ตรวจวงจรครบชุด & ทดสอบ 8 เคส!',
+              title: 'วงจร Lab 6.4 ครบสมบูรณ์ — พร้อมเสียบ USB และทดสอบ',
+              desc: 'ตรวจเช็กรายการความปลอดภัยด้านล่างให้ครบก่อนเสียบสาย USB อัปโหลด Lab6_4_Integrated_Alert.ino และลองกดปุ่ม Preset 1–8 ในแผง Live Simulator ด้านซ้ายล่างเพื่อดูการทำงานครบทั้ง 8 แถวของตารางผล 6.4!',
+              parts: ['vvRail', 'gndRail', 'hcsr04', 'usPwrTrig', 'divider', 'usEcho', 'pirMod', 'pirPwr', 'pirOut', 'tiltMod', 'tiltWires', 'redRes', 'redLed', 'grnRes', 'grnLed', 'buzzer'],
+              activePins: ['VV', 'GND', 'D0', 'D1', 'D2', 'D5', 'D6', 'D7', 'D8'],
+              rows: [],
+              rails: ['L+', 'L-', 'R+', 'R-'],
+              schActive: [],
+              schDone: ['s54_sensors', 's54_red', 's54_grn', 's54_buzz'],
+              coords: [
+                { label: 'โค้ดที่ใช้อัปโหลด', value: 'Lab6_4_Integrated_Alert.ino', tone: 'green' },
+                { label: 'คำสั่ง Serial (115200)', value: 'A = รับทราบ (ACK) | C = ตั้งแนว Tilt', tone: 'blue' }
+              ],
+              checklist: [
+                'HC-SR04 ECHO ผ่าน R1 (2.2 kΩ f19→e19) + R2 (3.3 kΩ d19→d22→GND) เข้า D6 แล้ว',
+                'สายไฟ 5V (VV) ต่อเฉพาะ HC-SR04 VCC และ PIR VCC ไม่ชนขา GPIO ใด ๆ',
+                'ขั้ว LED แดง/เขียว (+ ขายาวฝั่งตัวต้านทาน) และ Active Buzzer (+ ฝั่ง D0) ถูกต้อง',
+                'ทดสอบกด Preset 1–8 ในแผงจำลอง 3D (Warm-up, Near/PIR/Tilt, No Echo, ACK, Capture C)'
+              ],
+              callout: {
+                type: 'ok',
+                html: '<strong>พร้อมลุย Lab 6.4!</strong> เงื่อนไขเตือน: <code>Warmed (60s) AND Near (&lt;60 cm) AND (PIR OR Tilt)</code> ค้างต่อเนื่อง <strong>≥ 750 ms</strong> → LED แดงกะพริบ + Buzzer ดัง 0.8 วินาที'
+              },
+              camPos: [0.5, 12.6, 14.0], camTarget: [0.5, 0.8, 0.1]
+            }
+          ]
+        }
+      };
+
+      // =========================================================================
+      // 8. INTERACTIVE LIVE SIMULATOR ENGINE (Matches Lab 6.1 – 6.4 Logic 100%)
+      // =========================================================================
+      const simState = {
+        distCm: 35,
+        noEcho: false,
+        pirHigh: false,
+        tiltPhysical: false,   // false = upright (CLOSED/LOW), true = tilted 90 deg (OPEN/HIGH)
+        tiltRef: false,
+        tiltDebouncingUntil: 0,
+        tiltStable: false,
+        warmed: true,          // true = warmed up (>= 60s), false = in WARMUP
+        alarmLatched: false,
+        armed: true,
+        candidateSince: 0,
+        clearSince: 0,
+        alarmSince: 0,
+        lastSerialNote: '',
+        lastSerialNoteUntil: 0
+      };
+
+      let audioCtx = null;
+      let lastBeepTrigger = 0;
+
+      function playShortBeep() {
+        const audioEl = document.getElementById('audioToggle');
+        if (!audioEl || !audioEl.checked) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'square';
+          osc.frequency.value = 2400;
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } catch (err) {
+          // Ignore browser autoplay restrictions silently
+        }
+      }
+
+      const simDistSlider = document.getElementById('simDistSlider');
+      const simDistReadout = document.getElementById('simDistReadout');
+      const simUltrasonicBlock = document.getElementById('simUltrasonicBlock');
+      const simNoEchoBtn = document.getElementById('simNoEchoBtn');
+      const simPirBtn = document.getElementById('simPirBtn');
+      const simTiltBtn = document.getElementById('simTiltBtn');
+      const simCaptureBtn = document.getElementById('simCaptureBtn');
+      const simWarmupBtn = document.getElementById('simWarmupBtn');
+      const simAckBtn = document.getElementById('simAckBtn');
+      const simReadingText = document.getElementById('simReadingText');
+      const simStateBadge = document.getElementById('simStateBadge');
+      const simProgressTrack = document.getElementById('simProgressTrack');
+      const simProgressFill = document.getElementById('simProgressFill');
+      const simSerialBox = document.getElementById('simSerialBox');
+      const simPresetGrid = document.getElementById('simPresetGrid');
+      const simExplainText = document.getElementById('simExplainText');
+      const simLiveDot = document.getElementById('simLiveDot');
+
+      function setSerialFlash(msg, now, durationMs = 2200) {
+        simState.lastSerialNote = msg;
+        simState.lastSerialNoteUntil = now + durationMs;
+      }
+
+      function syncSimControlsUI() {
+        const echoUs = Math.round((simState.distCm * 2.0) / 0.0343);
+        simDistSlider.value = String(simState.distCm);
+        simDistReadout.textContent = simState.noEcho
+          ? 'NO_ECHO (0 µs)'
+          : `${simState.distCm.toFixed(1)} cm (${echoUs} µs)`;
+
+        simNoEchoBtn.classList.toggle('active', simState.noEcho);
+        simPirBtn.classList.toggle('active', simState.pirHigh);
+        simPirBtn.innerHTML = simState.pirHigh
+          ? '<strong>PIR: HIGH</strong><span>พบการเคลื่อนไหว</span>'
+          : '<strong>PIR: LOW</strong><span>ไม่มีการเคลื่อนไหว</span>';
+
+        simTiltBtn.classList.toggle('active', simState.tiltPhysical);
+        simTiltBtn.innerHTML = simState.tiltPhysical
+          ? '<strong>TILT: 90°</strong><span>เอียงจากแนวตั้ง</span>'
+          : '<strong>TILT: 0°</strong><span>แนวตั้งเริ่มต้น</span>';
+
+        simWarmupBtn.classList.toggle('active', !simState.warmed);
+        simWarmupBtn.innerHTML = simState.warmed
+          ? '<strong>WARM: OK</strong><span>ครบ 60 วิ (กดทดสอบ)</span>'
+          : '<strong>WARMUP</strong><span>กำลังอุ่น 0–60 วิ</span>';
+
+        // Tailor visible controls per mode
+        const is51 = currentModeKey === 'm51';
+        const is52 = currentModeKey === 'm52';
+        const is53 = currentModeKey === 'm53';
+        const is54 = currentModeKey === 'm54';
+
+        simUltrasonicBlock.style.display = (is51 || is54) ? 'block' : 'none';
+        simNoEchoBtn.style.display = (is51 || is54) ? 'flex' : 'none';
+        simPirBtn.style.display = (is52 || is54) ? 'flex' : 'none';
+        simWarmupBtn.style.display = (is52 || is54) ? 'flex' : 'none';
+        simTiltBtn.style.display = (is53 || is54) ? 'flex' : 'none';
+        simCaptureBtn.style.display = (is53 || is54) ? 'flex' : 'none';
+        simAckBtn.style.display = is54 ? 'flex' : 'none';
+        simProgressTrack.style.display = is54 ? 'block' : 'none';
+        simPresetGrid.style.display = is54 ? 'grid' : 'none';
+      }
+
+      simDistSlider.addEventListener('input', () => {
+        simState.distCm = Number(simDistSlider.value);
+        simState.noEcho = false;
+        syncSimControlsUI();
+      });
+
+      simNoEchoBtn.addEventListener('click', () => {
+        simState.noEcho = !simState.noEcho;
+        syncSimControlsUI();
+      });
+
+      simPirBtn.addEventListener('click', () => {
+        simState.pirHigh = !simState.pirHigh;
+        syncSimControlsUI();
+      });
+
+      simTiltBtn.addEventListener('click', () => {
+        simState.tiltPhysical = !simState.tiltPhysical;
+        simState.tiltDebouncingUntil = performance.now() + 80;
+        syncSimControlsUI();
+      });
+
+      simCaptureBtn.addEventListener('click', () => {
+        const now = performance.now();
+        simState.tiltRef = simState.tiltStable;
+        simState.candidateSince = 0;
+        setSerialFlash(currentModeKey === 'm53' ? 'REFERENCE_CAPTURED' : 'TILT_REFERENCE_CAPTURED', now);
+        syncSimControlsUI();
+      });
+
+      simWarmupBtn.addEventListener('click', () => {
+        simState.warmed = !simState.warmed;
+        if (!simState.warmed) {
+          simState.alarmLatched = false;
+          simState.candidateSince = 0;
+          simState.armed = true;
+        }
+        syncSimControlsUI();
+      });
+
+      simAckBtn.addEventListener('click', () => {
+        const now = performance.now();
+        if (simState.alarmLatched) {
+          simState.alarmLatched = false;
+          setSerialFlash('ACK: condition must clear before re-alarm', now, 2800);
+        } else {
+          setSerialFlash('INFO: ไม่มี ALERT ค้างให้รับทราบ (ACK)', now, 1800);
+        }
+        syncSimControlsUI();
+      });
+
+      // 8 Preset Scenarios matching Lab 6.4 Table
+      document.querySelectorAll('.sim-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const now = performance.now();
+          const p = btn.dataset.preset;
+          document.querySelectorAll('.sim-preset-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          if (p === 'warmup') {
+            simState.warmed = false;
+            simState.distCm = 35; simState.noEcho = false;
+            simState.pirHigh = true; simState.tiltPhysical = false; simState.tiltStable = false; simState.tiltRef = false;
+            simState.alarmLatched = false; simState.armed = true; simState.candidateSince = 0;
+            simExplainText.innerHTML = '<strong>เคส 1 (ช่วง PIR Warm-up):</strong> แม้ระยะใกล้และ PIR=1 ระบบต้องแสดง <code>WARMUP</code> และ<strong>ไม่แจ้งเตือน</strong>';
+          } else if (p === 'far_pir') {
+            simState.warmed = true; simState.distCm = 90; simState.noEcho = false;
+            simState.pirHigh = true; simState.tiltPhysical = false; simState.tiltStable = false; simState.tiltRef = false;
+            simState.alarmLatched = false; simState.armed = true; simState.candidateSince = 0;
+            simExplainText.innerHTML = '<strong>เคส 2 (Near=0, PIR=1, Tilt=0):</strong> วัตถุไกล ≥ 60 cm → แสดง <code>READY</code> ไม่แจ้งเตือน';
+          } else if (p === 'near_idle') {
+            simState.warmed = true; simState.distCm = 35; simState.noEcho = false;
+            simState.pirHigh = false; simState.tiltPhysical = false; simState.tiltStable = false; simState.tiltRef = false;
+            simState.alarmLatched = false; simState.armed = true; simState.candidateSince = 0;
+            simExplainText.innerHTML = '<strong>เคส 3 (Near=1, PIR=0, Tilt=0):</strong> อยู่ใกล้แต่ไม่ขยับและไม่เอียง → แสดง <code>READY</code> ไม่แจ้งเตือน';
+          } else if (p === 'near_pir') {
+            simState.warmed = true; simState.distCm = 35; simState.noEcho = false;
+            simState.pirHigh = true; simState.tiltPhysical = false; simState.tiltStable = false; simState.tiltRef = false;
+            simState.alarmLatched = false; simState.armed = true; simState.candidateSince = now;
+            simExplainText.innerHTML = '<strong>เคส 4 (Near=1, PIR=1, Tilt=0):</strong> กำลังนับยืนยัน 750 ms → เข้าสู่ <code>ALERT</code> (LED แดงกะพริบ + Buzzer 0.8s)';
+          } else if (p === 'near_tilt') {
+            simState.warmed = true; simState.distCm = 35; simState.noEcho = false;
+            simState.pirHigh = false; simState.tiltPhysical = true; simState.tiltStable = true; simState.tiltRef = false;
+            simState.alarmLatched = false; simState.armed = true; simState.candidateSince = now;
+            simExplainText.innerHTML = '<strong>เคส 5 (Near=1, PIR=0, Tilt=1):</strong> เอียงสวิตช์ค้าง ≥ 750 ms ในระยะใกล้ → เข้าสู่ <code>ALERT</code>';
+          } else if (p === 'no_echo') {
+            simState.warmed = true; simState.noEcho = true;
+            simState.pirHigh = false; simState.alarmLatched = false; simState.armed = true; simState.candidateSince = 0;
+            simExplainText.innerHTML = '<strong>เคส 6 (No Echo):</strong> ขึ้น <code>SENSOR_FAULT</code> (DIST_CM=INVALID ไม่ตีเป็น 0 cm!), LED แดงติดค้าง, Buzzer เงียบ';
+          } else if (p === 'ack') {
+            simState.warmed = true; simState.distCm = 35; simState.noEcho = false;
+            simState.pirHigh = true;
+            if (!simState.alarmLatched) {
+              simState.alarmLatched = true; simState.armed = false; simState.alarmSince = now - 400;
+            }
+            simState.alarmLatched = false;
+            setSerialFlash('ACK: condition must clear before re-alarm', now, 3000);
+            simExplainText.innerHTML = '<strong>เคส 7 (ส่ง A เมื่อ ALERT):</strong> ยกเลิก Alarm แล้ว แต่ <code>armed=false</code> ต้องยกเลิกเงื่อนไข ≥ 1 วินาทีจึงจะ Re-arm';
+          } else if (p === 'capture') {
+            simState.warmed = true; simState.tiltPhysical = true; simState.tiltStable = true;
+            simState.tiltRef = true; simState.candidateSince = 0;
+            setSerialFlash('TILT_REFERENCE_CAPTURED', now, 2800);
+            simExplainText.innerHTML = '<strong>เคส 8 (ส่ง C):</strong> บันทึกแนวเอียงปัจจุบันเป็นแนวอ้างอิงใหม่ → <code>TILT_CHANGE = 0</code>';
+          }
+          syncSimControlsUI();
+        });
+      });
+
+      document.getElementById('simCollapseBtn').addEventListener('click', (e) => {
+        const dock = document.getElementById('simDock');
+        dock.classList.toggle('collapsed');
+        e.currentTarget.textContent = dock.classList.contains('collapsed') ? '+' : '–';
+      });
+
+      function tickSimulator(now) {
+        // 80ms Tilt Debounce
+        if (simState.tiltStable !== simState.tiltPhysical && now >= simState.tiltDebouncingUntil) {
+          simState.tiltStable = simState.tiltPhysical;
+        }
+        const tiltChanged = simState.tiltStable !== simState.tiltRef;
+        const distValid = !simState.noEcho && simState.distCm >= 2 && simState.distCm <= 400;
+        const near = distValid && simState.distCm < 60;
+        const echoUs = Math.round((simState.distCm * 2.0) / 0.0343);
+
+        // Lab 6.4 Integrated FSM
+        const condition = simState.warmed && near && (simState.pirHigh || tiltChanged);
+        let progressPct = 0;
+        let progressColor = '#f59e0b';
+
+        if (condition) {
+          simState.clearSince = 0;
+          if (simState.candidateSince === 0) simState.candidateSince = now;
+          const elapsed = now - simState.candidateSince;
+          if (simState.armed && !simState.alarmLatched) {
+            progressPct = Math.min(100, (elapsed / 750) * 100);
+            progressColor = '#f59e0b';
+            if (elapsed >= 750) {
+              simState.alarmLatched = true;
+              simState.alarmSince = now;
+              simState.armed = false;
+              setSerialFlash('ALERT : near AND (PIR or tilt changed)', now, 2500);
+              if (now - lastBeepTrigger > 1000) {
+                lastBeepTrigger = now;
+                playShortBeep();
+              }
+            }
+          } else if (simState.alarmLatched) {
+            progressPct = 100;
+            progressColor = '#ef4444';
+          }
+        } else {
+          simState.candidateSince = 0;
+          if (simState.clearSince === 0) simState.clearSince = now;
+          if (!simState.alarmLatched && !simState.armed) {
+            const cElapsed = now - simState.clearSince;
+            progressPct = Math.min(100, (cElapsed / 1000) * 100);
+            progressColor = '#10b981';
+            if (cElapsed >= 1000) simState.armed = true;
+          }
+        }
+
+        simProgressFill.style.width = progressPct.toFixed(0) + '%';
+        simProgressFill.style.background = progressColor;
+
+        // Update mode-specific readouts & badges
+        const showFlash = now < simState.lastSerialNoteUntil && simState.lastSerialNote;
+        if (currentModeKey === 'm51') {
+          simReadingText.textContent = simState.noEcho ? 'NO_ECHO (Timeout)' : `Dist: ${simState.distCm.toFixed(1)} cm | ${near ? 'NEAR <60' : 'FAR ≥60'}`;
+          simStateBadge.className = 'sim-state-badge ' + (simState.noEcho ? 'fault' : near ? 'alert' : 'normal');
+          simStateBadge.textContent = simState.noEcho ? 'NO_ECHO' : (near ? 'NEAR' : 'OK');
+          simSerialBox.textContent = simState.noEcho
+            ? 'NO_ECHO | Timeout, not 0 cm'
+            : `Echo_us = ${echoUs} | Distance_cm = ${simState.distCm.toFixed(1)}`;
+          simLiveDot.style.background = simState.noEcho ? '#ef4444' : '#10b981';
+        } else if (currentModeKey === 'm52') {
+          simReadingText.textContent = !simState.warmed ? 'กำลังอุ่น PIR (0–60s)' : (simState.pirHigh ? 'PIR = MOTION/HIGH' : 'PIR = NO_MOTION/LOW');
+          simStateBadge.className = 'sim-state-badge ' + (!simState.warmed ? 'warmup' : simState.pirHigh ? 'alert' : 'normal');
+          simStateBadge.textContent = !simState.warmed ? 'WARMUP' : (simState.pirHigh ? 'MOTION' : 'IDLE');
+          simSerialBox.textContent = !simState.warmed
+            ? 'WARMUP: wait before testing'
+            : `t_ms = ${Math.floor(now + 60000)} | PIR = ${simState.pirHigh ? 'MOTION/HIGH' : 'NO_MOTION/LOW'}`;
+          simLiveDot.style.background = !simState.warmed ? '#f59e0b' : (simState.pirHigh ? '#f97316' : '#10b981');
+        } else if (currentModeKey === 'm53') {
+          const swTxt = simState.tiltStable ? 'OPEN' : 'CLOSED';
+          simReadingText.textContent = `State = ${swTxt} | Changed = ${tiltChanged ? '1' : '0'}`;
+          simStateBadge.className = 'sim-state-badge ' + (tiltChanged ? 'alert' : 'normal');
+          simStateBadge.textContent = tiltChanged ? 'CHANGED' : 'REF OK';
+          simSerialBox.textContent = showFlash
+            ? simState.lastSerialNote
+            : `State = ${swTxt} | Changed = ${tiltChanged ? '1' : '0'}`;
+          simLiveDot.style.background = tiltChanged ? '#f59e0b' : '#10b981';
+        } else {
+          // Mode 5.4 Integrated
+          const stateStr = !simState.warmed ? 'WARMUP'
+            : simState.alarmLatched ? 'ALERT'
+            : !distValid ? 'SENSOR_FAULT'
+            : 'READY';
+          simReadingText.textContent = `Near:${near ? 1 : 0} PIR:${simState.pirHigh ? 1 : 0} Tilt:${tiltChanged ? 1 : 0}${!simState.armed && !simState.alarmLatched ? ' (Re-arm...)' : ''}`;
+          simStateBadge.className = 'sim-state-badge ' + (
+            stateStr === 'WARMUP' ? 'warmup' :
+            stateStr === 'ALERT' ? 'alert' :
+            stateStr === 'SENSOR_FAULT' ? 'fault' : 'normal'
+          );
+          simStateBadge.textContent = stateStr;
+          simSerialBox.textContent = showFlash
+            ? simState.lastSerialNote
+            : `PIR=${simState.pirHigh ? 1 : 0} TILT_CHANGE=${tiltChanged ? 1 : 0} DIST_CM=${distValid ? simState.distCm.toFixed(1) : 'INVALID'} STATE=${stateStr}`;
+          simLiveDot.style.background = stateStr === 'ALERT' || stateStr === 'SENSOR_FAULT' ? '#ef4444' : (stateStr === 'WARMUP' ? '#f59e0b' : '#10b981');
+        }
+
+        // Drive 3D hardware visuals!
+        const usActive = (currentModeKey === 'm51' && currentStep >= 5) || currentModeKey === 'm54';
+        hcsr04Obj.updateTarget(simState.distCm, simState.noEcho, usActive, now);
+
+        const pirActive = (currentModeKey === 'm52' && currentStep >= 3) || currentModeKey === 'm54';
+        pirObj.setMotion(pirActive && simState.pirHigh, pirActive && !simState.warmed, now);
+
+        tiltObj.updateTilt(simState.tiltPhysical, tiltChanged);
+
+        // LEDs & Buzzer (Mode 5.4 only when wired at relevant step)
+        if (currentModeKey === 'm54') {
+          const fault = simState.warmed && !distValid;
+          const greenOn = currentStep >= 4 && !simState.alarmLatched && !fault;
+          const redOn = currentStep >= 2 && (simState.alarmLatched ? (Math.floor(now / 250) % 2 === 1) : fault);
+          const buzzOn = currentStep >= 5 && simState.alarmLatched && (now - simState.alarmSince < 800);
+          greenLedObj.setLit(greenOn);
+          redLedObj.setLit(redOn);
+          buzzerObj.updateBuzz(buzzOn, now);
+        } else {
+          greenLedObj.setLit(false);
+          redLedObj.setLit(false);
+          buzzerObj.updateBuzz(false, now);
+        }
+      }
+
+      // =========================================================================
+      // 9. UI CONTROLLER (Step Navigation, Camera Lerp, Popovers, Theme)
+      // =========================================================================
+      let currentModeKey = 'm51';
+      let currentStep = 0;
+      let camAnim = null;
+
+      const hudStepText = document.getElementById('hudStepText');
+      const schematicTitleEl = document.getElementById('schematicTitle');
+      const schematicSvgEl = document.getElementById('schematic-svg');
+      const stepContentEl = document.getElementById('stepContent');
+      const dotsBarEl = document.getElementById('dotsBar');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const autoFocusToggle = document.getElementById('autoFocusToggle');
+      const traceToggle = document.getElementById('traceToggle');
+      const labelToggle = document.getElementById('labelToggle');
+
+      function animateCameraTo(posArr, targetArr, duration = 680) {
+        camAnim = {
+          startTime: performance.now(),
+          duration,
+          fromPos: camera.position.clone(),
+          toPos: new THREE.Vector3(...posArr),
+          fromTarget: controls.target.clone(),
+          toTarget: new THREE.Vector3(...targetArr)
+        };
+      }
+
+      controls.addEventListener('start', () => { camAnim = null; });
+
+      function updateTraces() {
+        const show = traceToggle.checked;
+        const s = MODES[currentModeKey].steps[currentStep];
+        for (const [k, mesh] of Object.entries(rowTraceMeshes)) {
+          mesh.visible = show && s.rows.includes(k);
+        }
+        for (const [k, mesh] of Object.entries(railTraceMeshes)) {
+          mesh.visible = show && s.rails.includes(k);
+        }
+      }
+
+      traceToggle.addEventListener('change', updateTraces);
+      labelToggle.addEventListener('change', () => {
+        labelsEnabled = labelToggle.checked;
+        allLabelSprites.forEach(sp => { sp.visible = labelsEnabled; });
+      });
+
+      function switchMode(modeKey) {
+        if (!MODES[modeKey]) return;
+        currentModeKey = modeKey;
+        currentStep = 0;
+
+        document.querySelectorAll('.g3d-mode-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === modeKey);
+        });
+
+        const mode = MODES[modeKey];
+        schematicTitleEl.textContent = mode.title;
+        schematicSvgEl.innerHTML = SVG_SCHEMATICS[modeKey];
+
+        // Rebuild step dots
+        dotsBarEl.innerHTML = mode.steps.map((_, i) =>
+          `<button type="button" class="step-dot-btn" data-step="${i}" title="Step ${i}" aria-label="ไปยังขั้นตอนที่ ${i}"></button>`
+        ).join('');
+        dotsBarEl.querySelectorAll('.step-dot-btn').forEach(b => {
+          b.addEventListener('click', () => goToStep(Number(b.dataset.step)));
+        });
+
+        syncSimControlsUI();
+        goToStep(0, true);
+      }
+
+      function goToStep(stepIdx, forceCamera = false) {
+        const mode = MODES[currentModeKey];
+        const maxIdx = mode.steps.length - 1;
+        currentStep = Math.max(0, Math.min(maxIdx, stepIdx));
+        const s = mode.steps[currentStep];
+
+        // 1. Toggle 3D Parts visibility
+        const visibleSet = new Set();
+        s.parts.forEach(pKey => {
+          (PARTS[pKey] || []).forEach(m => visibleSet.add(m));
+        });
+        allPartMeshes.forEach(m => { m.visible = visibleSet.has(m); });
+
+        // 2. Pin rings & traces
+        updateTraces();
+        for (const [pinKey, ring] of Object.entries(mcuObj.pinRings)) {
+          ring.visible = s.activePins.includes(pinKey);
+        }
+
+        // 3. 2D SVG schematic highlight states
+        mode.allSchIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.remove('sch-dim', 'sch-done', 'sch-active');
+          if (s.schActive.includes(id)) el.classList.add('sch-active');
+          else if (s.schDone.includes(id)) el.classList.add('sch-done');
+          else el.classList.add('sch-dim');
+        });
+
+        // 4. HUD & Stepper Controls
+        hudStepText.textContent = s.badge;
+        dotsBarEl.querySelectorAll('.step-dot-btn').forEach((b, i) => {
+          b.classList.remove('active', 'done');
+          if (i === currentStep) b.classList.add('active');
+          else if (i < currentStep) b.classList.add('done');
+        });
+
+        prevBtn.disabled = currentStep === 0;
+        nextBtn.disabled = currentStep === maxIdx;
+        nextBtn.textContent = currentStep === maxIdx ? 'ครบทุกขั้นแล้ว ✓' : 'ขั้นถัดไป →';
+
+        // 5. Instruction Card
+        let html = `
+          <div class="step-header">
+            <span class="step-tag">${s.badge}</span>
+          </div>
+          <h2 class="step-title">${s.title}</h2>
+          <p class="step-desc">${s.desc}</p>
+          <div class="coord-box">
+            ${s.coords.map(c => `
+              <div class="coord-row">
+                <span class="coord-label">${c.label}</span>
+                <span class="pin-chip ${c.tone}">${c.value}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        if (s.resistor) {
+          html += `
+            <div class="resistor-bands">
+              <div class="resistor-graphic">
+                ${s.resistor.bands.map(b => `<span class="band" style="background:${b}"></span>`).join('')}
+              </div>
+              <div class="band-text">
+                <strong>${s.resistor.title}</strong>
+                ${s.resistor.detail}
+              </div>
+            </div>
+          `;
+        }
+
+        if (s.checklist) {
+          html += `
+            <ul class="checklist">
+              ${s.checklist.map(item => `<li><span class="check-icon">✓</span><span>${item}</span></li>`).join('')}
+            </ul>
+          `;
+        }
+
+        if (s.callout) {
+          html += `<div class="callout ${s.callout.type === 'warn' ? 'warn' : s.callout.type === 'ok' ? 'ok' : ''}">${s.callout.html}</div>`;
+        }
+
+        stepContentEl.innerHTML = html;
+        stepContentEl.scrollTop = 0;
+
+        // 6. Auto-Focus Camera
+        if (autoFocusToggle.checked || forceCamera) {
+          document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+          if (currentStep === 0) {
+            document.querySelector('.cam-btn[data-cam="overview"]')?.classList.add('active');
+          }
+          animateCameraTo(s.camPos, s.camTarget);
+        }
+      }
+
+      // Event bindings
+      document.querySelectorAll('.g3d-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+      });
+      prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+      nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+
+      document.querySelectorAll('.cam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = MODES[currentModeKey].camPresets[btn.dataset.cam];
+          if (!preset) return;
+          document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          animateCameraTo(preset.pos, preset.target);
+        });
+      });
+
+      // Popovers
+      const optionsToggleBtn = document.getElementById('optionsToggleBtn');
+      const displayOptionsPopover = document.getElementById('displayOptionsPopover');
+      const legendToggleBtn = document.getElementById('legendToggleBtn');
+      const wireLegendPopover = document.getElementById('wireLegendPopover');
+
+      function setPopoverOpen(btn, pop, open) {
+        if (!btn || !pop) return;
+        pop.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      function closeAllPopovers() {
+        setPopoverOpen(optionsToggleBtn, displayOptionsPopover, false);
+        setPopoverOpen(legendToggleBtn, wireLegendPopover, false);
+      }
+
+      optionsToggleBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = displayOptionsPopover.hidden;
+        closeAllPopovers();
+        setPopoverOpen(optionsToggleBtn, displayOptionsPopover, willOpen);
+      });
+      legendToggleBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = wireLegendPopover.hidden;
+        closeAllPopovers();
+        setPopoverOpen(legendToggleBtn, wireLegendPopover, willOpen);
+      });
+      displayOptionsPopover?.addEventListener('click', (e) => e.stopPropagation());
+      wireLegendPopover?.addEventListener('click', (e) => e.stopPropagation());
+      document.addEventListener('click', closeAllPopovers);
+
+      document.getElementById('resetCamBtn')?.addEventListener('click', () => {
+        const p = MODES[currentModeKey].camPresets.overview;
+        if (p) {
+          document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+          document.querySelector('.cam-btn[data-cam="overview"]')?.classList.add('active');
+          animateCameraTo(p.pos, p.target);
+        }
+      });
+
+      // Theme sync
+      function applySceneTheme(theme) {
+        const isDark = theme === 'dark';
+        scene.background.setHex(isDark ? 0x131720 : 0xf3f5f9);
+        if (desk && desk.material) desk.material.color.setHex(isDark ? 0x1a202c : 0xe6edf5);
+        if (grid && grid.material) {
+          grid.material.transparent = isDark;
+          grid.material.opacity = isDark ? 0.24 : 1;
+        }
+      }
+      applySceneTheme(window.IOMT_THEME ? window.IOMT_THEME.get() : 'light');
+      window.addEventListener('iomt-theme-change', (e) => {
+        applySceneTheme(e?.detail?.theme || 'light');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'Escape') closeAllPopovers();
+        if (e.key === 'ArrowRight') goToStep(currentStep + 1);
+        if (e.key === 'ArrowLeft') goToStep(currentStep - 1);
+        if (e.key === '1') switchMode('m51');
+        if (e.key === '2') switchMode('m52');
+        if (e.key === '3') switchMode('m53');
+        if (e.key === '4') switchMode('m54');
+      });
+
+      // =========================================================================
+      // 10. RESIZE & ANIMATION LOOP
+      // =========================================================================
+      function handleResize() {
+        const parent = canvas.parentElement;
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+      }
+      window.addEventListener('resize', handleResize);
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(handleResize).observe(canvas.parentElement);
+      }
+      handleResize();
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+
+        if (camAnim) {
+          const t = Math.min(1, (now - camAnim.startTime) / camAnim.duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
+          controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, ease);
+          if (t >= 1) camAnim = null;
+        }
+
+        // Pulse active NodeMCU pin rings
+        const pulse = 1 + 0.14 * Math.sin(now * 0.006);
+        for (const ring of Object.values(mcuObj.pinRings)) {
+          if (ring.visible) ring.scale.set(pulse, pulse, 1);
+        }
+
+        tickSimulator(now);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      // Boot into Mode 5.1 Step 0
+      switchMode('m51');
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

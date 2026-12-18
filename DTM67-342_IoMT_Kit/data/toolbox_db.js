@@ -11,11 +11,11 @@
   window.IOMT_KIT.toolbox = {
     categories: [
       { id: 'diagnostics', label: 'Layer A: ตรวจฮาร์ดแวร์ 30 วิ (Diagnostics)' },
-      { id: 'sensors',     label: 'Layer B: เซนเซอร์ & อินพุต (M01–M02, M04)' },
+      { id: 'sensors',     label: 'Layer B: เซนเซอร์ & อินพุต (M01–M02, M04, M09–M10)' },
       { id: 'outputs',     label: 'Layer B: จอแสดงผล & แจ้งเตือน (M03, M05–M06)' },
       { id: 'logic',       label: 'Layer B: ลอจิก & Serial Parser (M07–M08)' },
       { id: 'starter',     label: 'Layer C: โครงโค้ดเริ่มสอบ (Exam Starter)' },
-      { id: 'future',      label: 'Future Lab 6–10 (Wi-Fi / HTTP / MQTT)' }
+      { id: 'future',      label: 'Future Lab 7–10 (Wi-Fi / HTTP / MQTT)' }
     ],
 
     recipes: [
@@ -567,16 +567,40 @@ void loop() { pollSerialCommands(); }`
 // ดูฉบับเต็มที่ผ่านการ Compile-Verify 100% ได้จาก arduino_toolbox/02_Exam_Starter_Template/Exam_Starter_Template/Exam_Starter_Template.ino`
       },
       {
-        id: 'm09_future_wifi_mqtt',
-        title: 'M09+ (Future Lab 6–10) — แนวทาง Non-Blocking Wi-Fi / HTTP / MQTT สำหรับใบงานอนาคต',
+        id: 'm09_ultrasonic_hcsr04',
+        title: 'M09_Ultrasonic_HCSR04 — วัดระยะอัลตราโซนิกพร้อมตรวจ NO_ECHO (Lab 6.1 & 6.4)',
+        category: 'sensors',
+        labs: ['Lab 6'],
+        pins: ['D5 (TRIG)', 'D6 (ECHO 3.0V ผ่าน 2.2kΩ/3.3kΩ)', 'VV (5V)', 'GND'],
+        libraries: ['ESP8266 Core (Built-in)'],
+        relPath: 'arduino_toolbox/01_Modules/M09_Ultrasonic_HCSR04/M09_Ultrasonic_HCSR04.ino',
+        whenToUse: 'ใช้ตรวจวัดระยะวัตถุ (2–400 cm) แบบ Non-blocking interval ทุก 250 ms พร้อมเช็กเกณฑ์ใกล้ < 60 cm และแยกกรณี NO_ECHO ออกจากระยะ 0 cm',
+        gotcha: 'ห้ามต่อขา ECHO 5V ของ HC-SR04 เข้า D6 ตรง ๆ ต้องผ่าน Voltage Divider R1=2.2kΩ + R2=3.3kΩ เหลือ 3.0V และถ้า echoUs==0 ต้องรายงาน INVALID/NO_ECHO ห้ามตีเป็น 0 cm!',
+        code: `// Synced automatically from arduino_toolbox/01_Modules/M09_Ultrasonic_HCSR04/M09_Ultrasonic_HCSR04.ino`
+      },
+      {
+        id: 'm10_pir_tilt_debounce',
+        title: 'M10_PIR_Tilt_Debounce — PIR Warm-up 60s + Tilt Switch Debounce 80ms (Lab 6.2–6.4)',
+        category: 'sensors',
+        labs: ['Lab 6'],
+        pins: ['D7 (PIR OUT 3.3V)', 'D2 (Tilt INPUT_PULLUP)', 'VV (5V)', 'GND'],
+        libraries: ['ESP8266 Core (Built-in)'],
+        relPath: 'arduino_toolbox/01_Modules/M10_PIR_Tilt_Debounce/M10_PIR_Tilt_Debounce.ino',
+        whenToUse: 'ใช้รวมการตรวจจับการเคลื่อนไหวอินฟราเรด (PIR HC-SR501) ที่มีช่วง Warm-up 60s กับ Tilt Switch SW-520D ที่กรอง Switch Bounce 80 ms และรองรับคำสั่ง C จับแนวอ้างอิงใหม่',
+        gotcha: 'PIR ต้องรอ Warm-up 60 วินาทีและอาจค้าง HIGH ตาม Time-Delay; Tilt Switch ต้องใช้ INPUT_PULLUP ป้องกันขา Floating และเทียบกับ referenceState',
+        code: `// Synced automatically from arduino_toolbox/01_Modules/M10_PIR_Tilt_Debounce/M10_PIR_Tilt_Debounce.ino`
+      },
+      {
+        id: 'm11_future_wifi_mqtt',
+        title: 'M11+ (Future Lab 7–10) — แนวทาง Non-Blocking Wi-Fi / HTTP / MQTT สำหรับใบงานอนาคต',
         category: 'future',
-        labs: ['Lab 6–10'],
+        labs: ['Lab 7–10'],
         pins: ['Internal ESP8266 Wi-Fi (0 GPIO pins)'],
         libraries: ['ESP8266WiFi.h (Built-in)', 'PubSubClient.h / ESP8266HTTPClient.h / ESP8266WebServer.h'],
         relPath: 'docs/ADD_NEW_LAB_GUIDE.md',
-        whenToUse: 'ใช้เป็นพิมพ์เขียวเมื่ออาจารย์แจก Lab 6–10 (Wi-Fi Station, HTTP REST, MQTT Broker หรือ Web Dashboard)',
+        whenToUse: 'ใช้เป็นพิมพ์เขียวเมื่ออาจารย์แจก Lab 7–10 (Wi-Fi Station, HTTP REST, MQTT Broker หรือ Web Dashboard)',
         gotcha: 'ESP8266 รองรับเฉพาะ Wi-Fi 2.4 GHz เท่านั้น! ห้ามใช้ while(WiFi.status()!=WL_CONNECTED) ค้างถาวรใน loop() ให้ใช้ Reconnect Timer ด้วย millis() เพื่อไม่ให้หน้าจอ/ปุ่มกดค้าง',
-        code: `// M09_WiFi_Reconnect_Skeleton (Blueprint for Lab 6-10)
+        code: `// M11_WiFi_Reconnect_Skeleton (Blueprint for Lab 7-10)
 // 1. ESP8266 รองรับเฉพาะคลื่น 2.4 GHz (ไม่รองรับ 5 GHz)
 // 2. ใช้ non-blocking reconnect timer เพื่อไม่ให้หยุดการอ่านเซนเซอร์/แจ้งเตือนเฉพาะที่
 #include <ESP8266WiFi.h>

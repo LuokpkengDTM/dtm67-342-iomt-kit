@@ -21,8 +21,10 @@
     bundlesById: {},     // { 1: { id, referenceMarkdown, sketches: [{ name, relPath, code }], reports: [{ name, relPath, ext }], has3DGuide }, ... }
     resistors: [
       { value: '220 Ω', bands: ['แดง', 'แดง', 'น้ำตาล', 'ทอง'], colors: ['#dc2626', '#dc2626', '#92400e', '#eab308'], use: 'จำกัดกระแส LED (ESP8266 3.3V)' },
-      { value: '330 Ω', bands: ['ส้ม', 'ส้ม', 'น้ำตาล', 'ทอง'], colors: ['#ea580c', '#ea580c', '#92400e', '#eab308'], use: 'จำกัดกระแส LED แดง/เขียว (มาตรฐาน Lab 2 & Lab 5)' },
+      { value: '330 Ω', bands: ['ส้ม', 'ส้ม', 'น้ำตาล', 'ทอง'], colors: ['#ea580c', '#ea580c', '#92400e', '#eab308'], use: 'จำกัดกระแส LED แดง/เขียว (มาตรฐาน Lab 2, Lab 5 & Lab 6)' },
       { value: '1 kΩ',  bands: ['น้ำตาล', 'ดำ', 'แดง', 'ทอง'],  colors: ['#92400e', '#171717', '#dc2626', '#eab308'], use: 'R1 ตัวบน Voltage Divider จำกัดแรงดันเข้า A0 (Lab 3 & Lab 4)' },
+      { value: '2.2 kΩ', bands: ['แดง', 'แดง', 'แดง', 'ทอง'],   colors: ['#dc2626', '#dc2626', '#dc2626', '#eab308'], use: 'R1 ตัวบน Voltage Divider ขา ECHO ของ HC-SR04 (Lab 6: 5V → 3.0V)' },
+      { value: '3.3 kΩ', bands: ['ส้ม', 'ส้ม', 'แดง', 'ทอง'],   colors: ['#ea580c', '#ea580c', '#dc2626', '#eab308'], use: 'R2 ตัวล่าง Voltage Divider ขา ECHO ลง GND (Lab 6: 5V → 3.0V)' },
       { value: '10 kΩ', bands: ['น้ำตาล', 'ดำ', 'ส้ม', 'ทอง'],  colors: ['#92400e', '#171717', '#ea580c', '#eab308'], use: 'R2 ตัวล่าง Voltage Divider / Pull-down (Lab 3 & Lab 4)' }
     ],
 

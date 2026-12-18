@@ -1253,7 +1253,7 @@
       html += '<details class="disclosure-panel">';
       html += '  <summary class="disclosure-summary">';
       html += '    <span class="disclosure-summary-left">';
-      html += '      <span>แผนใบงานในอนาคต (Lab 6–10)</span>';
+      html += '      <span>แผนใบงานในอนาคต (Lab 7–10)</span>';
       html += '      <span class="badge mono">' + planned.length + ' Slots</span>';
       html += '    </span>';
       html += '    <span class="disclosure-summary-right">';
@@ -1551,7 +1551,7 @@
     html += '</section>';
 
     html += '<section class="panel">';
-    html += '  <div class="panel-header"><h2 class="panel-title">ผังแบ่งโซน Breadboard มาตรฐาน (Lab 1–5)</h2></div>';
+    html += '  <div class="panel-header"><h2 class="panel-title">ผังแบ่งโซน Breadboard มาตรฐาน (Lab 1–6)</h2></div>';
     html += '  <div class="panel-body">';
     html += '    <div class="table-wrap"><table class="data-table"><thead><tr><th>แถว (Rows)</th><th>อุปกรณ์</th><th>จุดเชื่อมต่อ</th></tr></thead><tbody>';
     (db.breadboardZones || []).forEach(function (z) {
@@ -1754,7 +1754,7 @@
 
     // 4-Band Resistors
     html += '<section class="panel">';
-    html += '  <div class="panel-header"><h2 class="panel-title">ตารางแถบสีตัวต้านทาน 4 แถบ (ใช้จริงใน Lab 1–5)</h2></div>';
+    html += '  <div class="panel-header"><h2 class="panel-title">ตารางแถบสีตัวต้านทาน 4 แถบ (ใช้จริงใน Lab 1–6)</h2></div>';
     html += '  <div class="panel-body">';
     html += '    <div class="grid-4">';
     resistors.forEach(function (res) {
@@ -1840,7 +1840,7 @@
 
     // All Course Formulas Table
     html += '<section class="panel">';
-    html += '  <div class="panel-header"><h2 class="panel-title">รวมสูตรคำนวณ &amp; เกณฑ์ตัดสินใจทั้งหมดในคอร์ส (Lab 1–5)</h2></div>';
+    html += '  <div class="panel-header"><h2 class="panel-title">รวมสูตรคำนวณ &amp; เกณฑ์ตัดสินใจทั้งหมดในคอร์ส (Lab 1–6)</h2></div>';
     html += '  <div class="panel-body">';
     if (formulas.length > 0) {
       html += '    <div class="table-wrap"><table class="data-table"><thead><tr><th style="width:76px;">Lab</th><th style="width:24%;">หัวข้อ</th><th style="width:36%;">สูตร / เกณฑ์</th><th>คำอธิบาย / ข้อควรระวัง</th></tr></thead><tbody>';
@@ -1886,11 +1886,11 @@
 
       pHtml += '<section class="panel"><div class="panel-header"><h2 class="panel-title">วิธีเพิ่ม ' + escHtml(lab.code) + ' เข้า Offline Hub ภายใน 5 นาที</h2></div>';
       pHtml += '<div class="panel-body"><div class="stack">';
-      pHtml += '  <p style="margin:0;">ระบบนี้ถูกออกแบบให้เพิ่ม Lab 6–10 ได้อัตโนมัติโดยไม่ต้องแก้โค้ดหน้าเว็บเอง ทำตาม 4 ขั้นตอนด้านล่าง:</p>';
+      pHtml += '  <p style="margin:0;">ระบบนี้ถูกออกแบบให้เพิ่ม Lab 7–10 ได้อัตโนมัติโดยไม่ต้องแก้โค้ดหน้าเว็บเอง ทำตาม 4 ขั้นตอนด้านล่าง:</p>';
       pHtml += '  <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;">';
-      pHtml += '    <li>สร้างโฟลเดอร์ <code class="mono">d:\\Aduino\\' + escHtml(lab.folderName) + '\\</code> แล้ววางไฟล์ <code>Lab' + lab.id + '_Reference_Guide.md</code>, โค้ด <code>.ino</code>, ไฟล์ใบงาน PDF/DOCX และสื่อ 3D <code>Lab' + lab.id + '_3D_Wiring_Guide.html</code> (คัดลอกจาก <code>templates/LabX_3D_Wiring_Guide_Template.html</code>)</li>';
+      pHtml += '    <li>สร้างโฟลเดอร์ <code class="mono">D:\\IoMT2569\\' + escHtml(lab.folderName) + '\\</code> แล้ววางไฟล์ <code>Lab' + lab.id + '_Reference_Guide.md</code>, โค้ด <code>.ino</code>, ไฟล์ใบงาน PDF/DOCX และสื่อ 3D <code>Lab' + lab.id + '_3D_Wiring_Guide.html</code> (คัดลอกจาก <code>templates/LabX_3D_Wiring_Guide_Template.html</code>)</li>';
       pHtml += '    <li>คัดลอกไฟล์ <code>data/labs/_lab_template.js</code> เป็น <code>data/labs/lab' + String(lab.id).padStart(2, '0') + '.js</code> แล้วกรอกข้อมูลสรุป/พิน/สูตร/คำสั่ง Serial (รองรับ <code>networkConfig</code> สำหรับ Wi-Fi/MQTT)</li>';
-      pHtml += '    <li>รันคำสั่งซิงค์ใน PowerShell ที่โฟลเดอร์ <code>d:\\Aduino\\DTM67-342_IoMT_Kit</code>: <code class="mono" style="background:var(--bg-subtle);padding:2px 6px;border-radius:3px;">' + escHtml(syncCmd) + '</code> <button type="button" class="btn btn--xs btn--primary" data-copy-id="' + copyId + '">คัดลอกคำสั่ง</button></li>';
+      pHtml += '    <li>รันคำสั่งซิงค์ใน PowerShell ที่โฟลเดอร์ <code>D:\\IoMT2569\\DTM67-342_IoMT_Kit</code>: <code class="mono" style="background:var(--bg-subtle);padding:2px 6px;border-radius:3px;">' + escHtml(syncCmd) + '</code> <button type="button" class="btn btn--xs btn--primary" data-copy-id="' + copyId + '">คัดลอกคำสั่ง</button></li>';
       pHtml += '    <li>รีเฟรชหน้านี้: ระบบจะแสดงคู่มือฉบับเต็ม, สื่อ 3D, โค้ด <code>.ino</code> และใบงานของ ' + escHtml(lab.code) + ' อัตโนมัติ พร้อมอัปเดตแผ่นพิมพ์ A4!</li>';
       pHtml += '  </ol>';
       pHtml += '  <div class="lab-meta-row">';

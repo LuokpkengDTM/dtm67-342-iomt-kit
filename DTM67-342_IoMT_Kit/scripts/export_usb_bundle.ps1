@@ -11,7 +11,7 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$Destination = 'd:\Aduino\_EXPORT_EXAM_USB\DTM67-342_IoMT_ExamBundle'
+  [string]$Destination = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -27,6 +27,9 @@ function Write-Utf8Text([string]$Path, [string]$Content) {
 
 $KitRoot       = Split-Path -Parent $PSScriptRoot
 $WorkspaceRoot = Split-Path -Parent $KitRoot
+if ([string]::IsNullOrWhiteSpace($Destination)) {
+  $Destination = Join-Path $WorkspaceRoot '_EXPORT_EXAM_USB\DTM67-342_IoMT_ExamBundle'
+}
 $LibrariesRoot = Join-Path $WorkspaceRoot 'libraries'
 $SyncScript    = Join-Path $PSScriptRoot 'sync_kit.ps1'
 
@@ -166,6 +169,7 @@ $readmeContent = @"
    - ห้ามจ่ายไฟ 5V เข้าขา A0 หรือ GPIO ของ ESP8266 ตรง ๆ
    - ห้ามต่อ LED ตรงเข้า GPIO โดยไม่มีตัวต้านทาน 220–330 Ohm
    - ใช้ HW-228 เลี้ยงจอ LCD 5V เฉพาะชุดพินซ้าย (5V OUT / GND) + ต่อ Common GND เสมอ
+   - Lab 6 (HC-SR04): ขา ECHO ส่ง 5V ห้ามต่อตรงเข้า D6 ต้องผ่าน Voltage Divider R1=2.2kΩ + R2=3.3kΩ (ลดเหลือ 3.0V) เสมอ
    - ระวังขา D5 ชนกันเมื่อรวม DHT11 (Lab 5) + ปุ่มกด ISR (Lab 2) — ใช้ตัวเช็กขาชนใน index.html
 
 ------------------------------------------------------------------------
